@@ -1,0 +1,74 @@
+import type { Metadata, Viewport } from "next";
+import { Barlow_Condensed, Inter } from "next/font/google";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { getContent } from "@/lib/content";
+import { img } from "@/lib/images";
+import "./globals.css";
+
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://speedycarwash.com.my"),
+  title: {
+    default: "Speedy Car Wash Sabah | Auto Drive-Thru Car Wash from RM9",
+    template: "%s | Speedy Car Wash Sabah",
+  },
+  description:
+    "Fast, cheap & clean drive-thru car wash in Kota Kinabalu, Penampang, Putatan, Kepayan, Likas, Tuaran and Telipok. Open daily 8AM to 8PM, from RM9.",
+  openGraph: {
+    siteName: "Speedy Car Wash",
+    locale: "en_MY",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1b3784",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { settings, outlets } = await getContent();
+
+  return (
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+      <head>
+        {/* Marks JS as available so reveal-on-scroll can hide items before animating them. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className="pb-action-bar flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:font-bold"
+        >
+          Skip to content
+        </a>
+        <Header
+          logoSrc={img("logo-square")}
+          phoneTel={settings.phoneTel}
+          phoneDisplay={settings.phoneDisplay}
+        />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer settings={settings} outlets={outlets} />
+        <MobileActionBar phoneTel={settings.phoneTel} whatsappUrl={settings.whatsappUrl} />
+      </body>
+    </html>
+  );
+}

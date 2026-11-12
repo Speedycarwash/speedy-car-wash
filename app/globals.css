@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Speedy Car Wash design tokens (LOCKED - shared by every page)
+   Brand: royal blue + sunny yellow + white foam, from the logo.
+   Use the Tailwind utilities these generate (bg-brand, text-ink,
+   bg-sun, font-display, ...) - never raw hex in components.
+   ============================================================ */
+@theme {
+  --color-brand: #2f55b8; /* primary royal blue (white text 6.4:1) */
+  --color-brand-deep: #1b3784; /* hero / footer background */
+  --color-brand-ink: #0b1a3a; /* headings + body text */
+  --color-brand-soft: #eef3ff; /* tinted section background */
+  --color-brand-line: #d4def7; /* borders on light surfaces */
+  --color-sun: #ffd21f; /* CTA yellow - always ink text on it */
+  --color-sun-deep: #f2b705; /* CTA hover */
+  --color-foam: #ffffff;
+  --color-muted: #4a5878; /* secondary text on white (7:1) */
+  --color-rain-red: #e63946;
+  --color-rain-yellow: #ffd21f;
+  --color-rain-blue: #2f6fed;
+  --color-success: #138a52;
+  --color-danger: #c62828;
+
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(11 26 58 / 0.06), 0 8px 24px -8px rgb(11 26 58 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 26 58 / 0.08), 0 18px 40px -12px rgb(11 26 58 / 0.3);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-foam text-brand-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold italic leading-[1.02] tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Reveal-on-scroll: hidden only when JS is running AND motion is allowed.
+   <html class="js"> is set by an inline script in app/layout.tsx; the
+   <Reveal> component animates [data-reveal] children back to visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  /* Home hero intro elements start hidden; HeroStage animates them in. */
+  .js [data-hero-fade],
+  .js [data-hero-line],
+  .js [data-hero-badge],
+  .js [data-hero-car] {
+    opacity: 0;
+  }
+}
+
+/* Utility: speed lines echoing the logo */
+.speed-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    rgb(255 255 255 / 0.55) 10px 13px
+  );
+}
+
+/* Utility: the Rainbow Shampoo gradient (use only on Rainbow Wash UI) */
+.rainbow-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-rain-red),
+    var(--color-rain-yellow) 50%,
+    var(--color-rain-blue)
+  );
+}
+
+/* Leave room for the fixed mobile action bar so it never covers content */
+.pb-action-bar {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .pb-action-bar {
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "outlets": [
+    {
+      "slug": "putatan",
+      "name": "Putatan",
+      "address": "Mile 7, Jalan Putatan, Kampung Pasir Putih, 88100 Kota Kinabalu, Sabah",
+      "lat": 5.901491,
+      "lng": 116.048433,
+      "mapsUrl": "https://goo.gl/maps/B6WugEpz78ZY7JXi9",
+      "wazeUrl": "https://ul.waze.com/ul?place=ChIJzdOFQ_FnOzIRkfisRPOtDmM&ll=5.90149100%2C116.04843300&navigate=yes",
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-putatan",
+      "expressLane": false,
+      "sort": 1
+    },
+    {
+      "slug": "likas",
+      "name": "Likas",
+      "address": "Lot 452 Taman Public, Jalan Tuaran, Kampung Likas, 88450 Kota Kinabalu, Sabah",
+      "lat": 5.9820572,
+      "lng": 116.1027732,
+      "mapsUrl": "https://goo.gl/maps/hy2qVztUgDqE74Pt7",
+      "wazeUrl": "https://ul.waze.com/ul?place=ChIJy8bIG4lpOzIR-SDW2OZltOA&ll=5.98205720%2C116.10277320&navigate=yes",
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-likas",
+      "expressLane": true,
+      "sort": 2
+    },
+    {
+      "slug": "kepayan",
+      "name": "Kepayan",
+      "address": "Jalan Kepayan, Kampung Ganang, 88100 Kota Kinabalu, Sabah",
+      "lat": 5.9192834,
+      "lng": 116.0609544,
+      "mapsUrl": "https://goo.gl/maps/r8ieCdiKz39BrkME6",
+      "wazeUrl": "https://ul.waze.com/ul?place=ChIJ32MF8QxoOzIRrqQsbHg4pB0&ll=5.91928340%2C116.06095440&navigate=yes",
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-kepayan",
+      "expressLane": false,
+      "sort": 3
+    },
+    {
+      "slug": "tuaran",
+      "name": "Tuaran",
+      "address": "Kampung Berungis, Jalan Tuaran, 89200 Tuaran, Sabah",
+      "lat": 6.1534059,
+      "lng": 116.2213927,
+      "mapsUrl": "https://goo.gl/maps/iLDxi7uhiSrVmyYe9",
+      "wazeUrl": "https://ul.waze.com/ul?place=ChIJI0L5XuYROzIRsq5zvq6902A&ll=6.15340590%2C116.22139270&navigate=yes",
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-tuaran",
+      "expressLane": false,
+      "sort": 4
+    },
+    {
+      "slug": "penampang",
+      "name": "Penampang",
+      "address": "KM 7, Jalan Penampang, Penampang, 88300 Kota Kinabalu, Sabah",
+      "lat": 5.9173888,
+      "lng": 116.0976702,
+      "mapsUrl": "https://goo.gl/maps/C4ineSSvYiBxRbVp6",
+      "wazeUrl": "https://ul.waze.com/ul?place=ChIJsWk5MpZpOzIRXFjHcDEpcS8&ll=5.91738880%2C116.09767020&navigate=yes",
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-penampang",
+      "expressLane": false,
+      "sort": 5
+    },
+    {
+      "slug": "telipok",
+      "name": "Telipok",
+      "address": "Jalan Tuaran-Kota Kinabalu Telipok, 88450 Kota Kinabalu, Sabah",
+      "lat": null,
+      "lng": null,
+      "mapsUrl": "https://maps.app.goo.gl/trshUEoXPvZSgPz26?g_st=iw",
+      "wazeUrl": null,
+      "hours": "Daily 8AM - 8PM",
+      "image": "outlet-telipok",
+      "expressLane": false,
+      "sort": 6
+    }
+  ],
+  "prices": [
+    {
+      "id": "normal-wash-small-car",
+      "category": "car-wash",
+      "name": "Normal Wash Small Car",
+      "price": "RM9",
+      "amount": 9,
+      "sort": 1
+    },
+    {
+      "id": "normal-wash-big-car",
+      "category": "car-wash",
+      "name": "Normal Wash Big Car",
+      "price": "RM11",
+      "amount": 11,
+      "sort": 2
+    },
+    {
+      "id": "machine-wash-only-small-car",
+      "category": "car-wash",
+      "name": "Machine Wash Only (Small Car)",
+      "price": "RM6",
+      "amount": 6,
+      "sort": 3
+    },
+    {
+      "id": "machine-wash-only-big-car",
+      "category": "car-wash",
+      "name": "Machine Wash Only (Big Car)",
+      "price": "RM8",
+      "amount": 8,
+      "sort": 4
+    },
+    {
+      "id": "high-roof-van-normal-shampoo",
+      "category": "car-wash",
+      "name": "High Roof Van (Normal Shampoo)",
+      "price": "RM12",
+      "amount": 12,
+      "sort": 5
+    },
+    {
+      "id": "high-roof-van-colour-shampoo",
+      "category": "car-wash",
+      "name": "High Roof Van (Colour Shampoo)",
+      "price": "RM15",
+      "amount": 15,
+      "sort": 6
+    },
+    {
+      "id": "rainbow-wash-small-car",
+      "category": "car-wash",
+      "name": "Rainbow/Colour Wash Small Car",
+      "price": "RM10",
+      "amount": 10,
+      "sort": 7
+    },
+    {
+      "id": "rainbow-wash-big-car",
+      "category": "car-wash",
+      "name": "Rainbow/Colour Wash Big Car",
+      "price": "RM12",
+      "amount": 12,
+      "sort": 8
+    },
+    {
+      "id": "wash-motor-normal-shampoo",
+      "category": "motor",
+      "name": "Wash Motor (normal shampoo)",
+      "price": "RM6",
+      "amount": 6,
+      "sort": 9
+    },
+    {
+      "id": "wash-motor-colour-shampoo",
+      "category": "motor",
+      "name": "Wash Motor (colour shampoo)",
+      "price": "RM8",
+      "amount": 8,
+      "sort": 10
+    },
+    {
+      "id": "vacuum-small-car",
+      "category": "vacuum",
+      "name": "Vacuum Small Car",
+      "price": "RM9",
+      "amount": 9,
+      "sort": 11
+    },
+    {
+      "id": "vacuum-big-car",
+      "category": "vacuum",
+      "name": "Vacuum Big Car",
+      "price": "RM11",
+      "amount": 11,
+      "sort": 12
+    },
+    {
+      "id": "clean-carpet",
+      "category": "other",
+      "name": "Clean Carpet",
+      "price": "from RM50 onwards",
+      "amount": null,
+      "sort": 13
+    },
+    {
+      "id": "water-coating-small-car",
+      "category": "add-on",
+      "name": "Water Coating Small Car",
+      "price": "RM12",
+      "amount": 12,
+      "sort": 14
+    },
+    {
+      "id": "water-coating-big-car",
+      "category": "add-on",
+      "name": "Water Coating Big Car",
+      "price": "RM15",
+      "amount": 15,
+      "sort": 15
+    },
+    {
+      "id": "wax-tyre-small-car",
+      "category": "add-on",
+      "name": "Wax Tyre Small Car",
+      "price": "RM1",
+      "amount": 1,
+      "sort": 16
+    },
+    {
+      "id": "wax-tyre-big-car",
+      "category": "add-on",
+      "name": "Wax Tyre Big Car",
+      "price": "RM2",
+      "amount": 2,
+      "sort": 17
+    },
+    {
+      "id": "polish-body",
+      "category": "add-on",
+      "name": "Polish Body",
+      "price": "from RM220",
+      "amount": null,
+      "sort": 18
+    },
+    {
+      "id": "wax-body",
+      "category": "add-on",
+      "name": "Wax Body",
+      "price": "from RM90",
+      "amount": null,
+      "sort": 19
+    },
+    {
+      "id": "anti-bacteria-fogging",
+      "category": "add-on",
+      "name": "Anti Bacteria (Fogging)",
+      "price": "RM25 onwards",
+      "amount": null,
+      "sort": 20
+    },
+    {
+      "id": "wash-cushion",
+      "category": "add-on",
+      "name": "Wash Cushion",
+      "price": "from RM250",
+      "amount": null,
+      "sort": 21
+    },
+    {
+      "id": "polish-glass-coating-windscreen",
+      "category": "add-on",
+      "name": "Polish & Glass Coating (Windscreen Only)",
+      "price": "from RM100",
+      "amount": null,
+      "sort": 22
+    },
+    {
+      "id": "polish-glass-coating-all",
+      "category": "add-on",
+      "name": "Polish & Glass Coating (All)",
+      "price": "from RM200",
+      "amount": null,
+      "sort": 23
+    },
+    {
+      "id": "iron-remover",
+      "category": "add-on",
+      "name": "Iron Remover",
+      "price": "from RM15",
+      "amount": null,
+      "sort": 24
+    },
+    {
+      "id": "gtm-windscreen-cleaner",
+      "category": "retail",
+      "name": "GTM Windscreen Cleaner",
+      "price": "RM10",
+      "amount": 10,
+      "sort": 25
+    },
+    {
+      "id": "perfume",
+      "category": "retail",
+      "name": "Perfume",
+      "price": "RM10",
+      "amount": 10,
+      "sort": 26
+    },
+    {
+      "id": "dr-fresh",
+      "category": "retail",
+      "name": "Dr Fresh (Cockroaches, insect and bacteria killer)",
+      "price": "RM42",
+      "amount": 42,
+      "sort": 27
+    },
+    {
+      "id": "car-soft-wiper",
+      "category": "retail",
+      "name": "Car Soft Wiper",
+      "price": "RM7 per piece",
+      "amount": null,
+      "sort": 28
+    },
+    {
+      "id": "silicone-coated-wiper",
+      "category": "retail",
+      "name": "Silicone coated wiper",
+      "price": "RM15 per piece",
+      "amount": null,
+      "sort": 29
+    },
+    {
+      "id": "microfiber-towel",
+      "category": "retail",
+      "name": "Microfiber Towel",
+      "price": "from RM8 onwards",
+      "amount": null,
+      "sort": 30
+    },
+    {
+      "id": "car-battery",
+      "category": "battery",
+      "name": "Yokohama, Yokobatt & Amaron brand",
+      "price": "Call to enquire",
+      "amount": null,
+      "sort": 31
+    }
+  ],
+  "services": [
+    {
+      "slug": "rainbow-wash",
+      "name": "Rainbow Wash",
+      "description": "Using imported high quality shampoo with added wax content, helps your car's coat to be shinier and smoother after the wash. The three main colours are red, blue and yellow. Rest assured that these colours will not stain your car after washing.",
+      "image": "svc-rainbow",
+      "sort": 1
+    },
+    {
+      "slug": "water-coating",
+      "name": "Water Coating",
+      "description": "A water-repellent coating helps to protect the car's paint from UV damage and preserve your car's shine.",
+      "image": "svc-water-coating",
+      "sort": 2
+    },
+    {
+      "slug": "gtm-windscreen-cleaner",
+      "name": "GTM Windscreen Cleaner",
+      "description": "Effectively removes bird droppings, bug residue and oil from the surface of your car. Provides excellent driving visibility during the day and night.",
+      "image": "svc-gtm",
+      "sort": 3
+    },
+    {
+      "slug": "anti-bacteria",
+      "name": "Anti Bacteria",
+      "description": "Kills 99.9% of bacteria while helping to purify and deodorize your car.",
+      "image": "svc-anti-bacteria",
+      "sort": 4
+    },
+    {
+      "slug": "vacuum",
+      "name": "Vacuum",
+      "description": "Car seats vacuuming, carpet, windows and dashboard cleaning, car drying and tyre waxing.",
+      "image": "svc-vacuum",
+      "sort": 5
+    },
+    {
+      "slug": "wash-cushion",
+      "name": "Wash Cushion",
+      "description": "Our car seat cleaning method removes stains, germs and bad odor from your car's interior.",
+      "image": "svc-cushion",
+      "sort": 6
+    },
+    {
+      "slug": "glass-coating",
+      "name": "Glass Coating",
+      "description": "A water-repellent coating that protects your glass from water spots. The coating reduces the need for wipers and gives you better visibility, even during heavy rain.",
+      "image": "svc-glass-coating",
+      "sort": 7
+    },
+    {
+      "slug": "polish-body",
+      "name": "Polish Body",
+      "description": "Eliminate surface scratches, swirls, oxidation, dirt, and other minor imperfections.",
+      "image": "svc-polish-body",
+      "sort": 8
+    },
+    {
+      "slug": "wax-body",
+      "name": "Wax Body",
+      "description": "A layer of protective material to keep your vehicle shiny and protect car paint from UV.",
+      "image": "svc-wax-body",
+      "sort": 9
+    },
+    {
+      "slug": "clean-carpet",
+      "name": "Clean Carpet",
+      "description": "Price will be determined by length, width and thickness.",
+      "image": "svc-carpet",
+      "sort": 10
+    },
+    {
+      "slug": "polish-glass",
+      "name": "Polish Glass (All Glass)",
+      "description": "Oil, dirt and water mark removal.",
+      "image": "svc-polish-glass",
+      "sort": 11
+    },
+    {
+      "slug": "perfume",
+      "name": "Perfume",
+      "description": "Fresh air for a pleasant drive.",
+      "image": "svc-perfume",
+      "sort": 12
+    },
+    {
+      "slug": "dr-fresh",
+      "name": "Dr Fresh",
+      "description": "The best insect (especially cockroaches) and bacteria killer in the market.",
+      "image": "svc-dr-fresh-photo",
+      "sort": 13
+    }
+  ],
+  "promotions": [
+    {
+      "id": "service-water-coating-small-car",
+      "kind": "service",
+      "item": "Water Coating (Small Car)",
+      "normalPrice": "RM12",
+      "memberPrice": "RM10",
+      "sort": 1
+    },
+    {
+      "id": "service-water-coating-big-car",
+      "kind": "service",
+      "item": "Water Coating (Big Car)",
+      "normalPrice": "RM15",
+      "memberPrice": "RM12",
+      "sort": 2
+    },
+    {
+      "id": "service-anti-bacteria-fogging-small-car",
+      "kind": "service",
+      "item": "Anti Bacteria Fogging (Small Car)",
+      "normalPrice": "RM25",
+      "memberPrice": "RM20",
+      "sort": 3
+    },
+    {
+      "id": "service-anti-bacteria-fogging-big-car",
+      "kind": "service",
+      "item": "Anti Bacteria Fogging (Big Car)",
+      "normalPrice": "RM30",
+      "memberPrice": "RM25",
+      "sort": 4
+    },
+    {
+      "id": "product-dr-fresh",
+      "kind": "product",
+      "item": "Dr Fresh",
+      "normalPrice": "RM42",
+      "memberPrice": "RM35",
+      "sort": 5
+    },
+    {
+      "id": "product-microfiber-blue-towel",
+      "kind": "product",
+      "item": "Microfiber Blue Towel",
+      "normalPrice": "RM25",
+      "memberPrice": "RM23",
+      "sort": 6
+    },
+    {
+      "id": "product-microfiber-pink-towel",
+      "kind": "product",
+      "item": "Microfiber Pink Towel",
+      "normalPrice": "RM14",
+      "memberPrice": "RM12",
+      "sort": 7
+    },
+    {
+      "id": "product-microfiber-coffee-towel",
+      "kind": "product",
+      "item": "Microfiber Coffee Towel",
+      "normalPrice": "RM9",
+      "memberPrice": "RM7",
+      "sort": 8
+    },
+    {
+      "id": "product-microfiber-red-towel",
+      "kind": "product",
+      "item": "Microfiber Red Towel",
+      "normalPrice": "RM9",
+      "memberPrice": "RM7",
+      "sort": 9
+    },
+    {
+      "id": "product-microfiber-silver-towel",
+      "kind": "product",
+      "item": "Microfiber Silver Towel",
+      "normalPrice": "RM8",
+      "memberPrice": "RM6",
+      "sort": 10
+    },
+    {
+      "id": "product-tyre-wax-holder",
+      "kind": "product",
+      "item": "Tyre Wax Holder",
+      "normalPrice": "RM15",
+      "memberPrice": "RM12",
+      "sort": 11
+    },
+    {
+      "id": "product-tyre-wax-oil-500ml",
+      "kind": "product",
+      "item": "Tyre Wax Oil 500ML",
+      "normalPrice": "RM15",
+      "memberPrice": "RM12",
+      "sort": 12
+    },
+    {
+      "id": "product-car-soft-wiper",
+      "kind": "product",
+      "item": "Car Soft Wiper",
+      "normalPrice": "RM7",
+      "memberPrice": "RM6",
+      "sort": 13
+    },
+    {
+      "id": "product-perfume-box",
+      "kind": "product",
+      "item": "Perfume Box",
+      "normalPrice": "RM10",
+      "memberPrice": "RM9",
+      "sort": 14
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-daryl-chin",
+      "author": "Daryl Chin",
+      "date": "2022-03-14",
+      "text": "Pro: The team here are more thorough when cleaning/vacuuming the interior. Con: The exterior car wash machine is wearing down. The top brush didn't come down to wash my car's roof.",
+      "featured": false,
+      "sort": 1
+    },
+    {
+      "id": "review-connie-frederick",
+      "author": "Connie Frederick",
+      "date": "2019-03-23",
+      "text": "Very convenient and immediate solution for your dirty car.",
+      "featured": true,
+      "sort": 2
+    },
+    {
+      "id": "review-arthur",
+      "author": "Arthur",
+      "date": "2019-01-11",
+      "text": "good place for easy, fast car wash and service is about moderate but overall is good.",
+      "featured": true,
+      "sort": 3
+    }
+  ],
+  "settings": {
+    "phoneDisplay": "016-583 5885",
+    "phoneTel": "tel:+60165835885",
+    "whatsappUrl": "https://wa.me/60165835885",
+    "email": "speedycarwashkk@gmail.com",
+    "hours": "Daily 8AM - 8PM",
+    "facebookUrl": "https://www.facebook.com/SpeedyCarWashKK/",
+    "googleRating": 4.1,
+    "googleReviewCount": 156,
+    "googleReviewsUrl": "https://maps.google.com/?cid=3418558884473165916",
+    "googleWriteReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJsWk5MpZpOzIRXFjHcDEpcS8",
+    "appStoreUrl": null,
+    "playStoreUrl": null,
+    "companyName": "Speedy Seven Sdn. Bhd.",
+    "companyReg": "201801001423 (1263436-P)",
+    "foundedYear": 2015
+  }
+}
