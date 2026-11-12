@@ -96,6 +96,36 @@
     opacity: 0;
     transform: translateY(22px);
   }
+  /* Home hero intro: hidden until the hero timeline plays it in. */
+  .js [data-intro] {
+    opacity: 0;
+  }
+}
+
+/* ---------- Home scenes: pinned only when JS runs and motion is allowed ----------
+   Without JS or with reduced motion every scene is a normal, complete block. */
+.motion-only {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .motion-only {
+    display: block;
+  }
+  .js .static-only {
+    display: none;
+  }
+  .js .scene-hero {
+    height: 230svh;
+  }
+  .js .scene-foam {
+    height: 420svh;
+  }
+  .js .scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
 }
 
 /* ---------- Grounds: hard cuts, each one restates its ink ---------- */
@@ -217,6 +247,19 @@
 @media (min-width: 768px) {
   .pb-action-bar {
     padding-bottom: 0;
+  }
+}
+
+/* The exit ticket pins on tablets and up only; phones get a normal block. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .js .scene-exit {
+    height: 175svh;
+  }
+  .js .scene-stage-md {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
   }
 }
 

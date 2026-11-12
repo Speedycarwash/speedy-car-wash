@@ -1,18 +1,22 @@
 import { getContent } from "@/lib/content";
-import { Hero } from "@/components/home/Hero";
-import { TrustStrip } from "@/components/home/TrustStrip";
-import { WhySpeedy } from "@/components/home/WhySpeedy";
-import { RainbowSpotlight } from "@/components/home/RainbowSpotlight";
-import { PopularPrices } from "@/components/home/PopularPrices";
-import { OutletsTeaser } from "@/components/home/OutletsTeaser";
-import { Reviews } from "@/components/home/Reviews";
-import { AppSection } from "@/components/home/AppSection";
-import { ClosingCta } from "@/components/home/ClosingCta";
-import { findPrice, startingPrice } from "@/components/home/data";
+import { img } from "@/lib/images";
 import { callLines } from "@/lib/phones";
+import { WashLane } from "@/components/home/WashLane";
+import { ArriveHero } from "@/components/home/ArriveHero";
+import { DriveOn } from "@/components/home/DriveOn";
+import { LightsDown } from "@/components/home/LightsDown";
+import { FoamTunnel } from "@/components/home/FoamTunnel";
+import { OutStation } from "@/components/home/OutStation";
+import { PriceBoard } from "@/components/home/PriceBoard";
+import { OutletExits } from "@/components/home/OutletExits";
+import { ExitTicket } from "@/components/home/ExitTicket";
+import { AppSection } from "@/components/home/AppSection";
+import { findPrice, startingPrice } from "@/components/home/data";
 
+// The home page is a drive-thru wash tunnel: each scene is a station
+// (see components/home/stations.ts), with the wash clock lane on top.
 export default async function Home() {
-  const { settings, outlets, prices, services, reviews } = await getContent();
+  const { settings, outlets, prices, reviews } = await getContent();
   const start = startingPrice(prices);
 
   const groups = [
@@ -35,19 +39,30 @@ export default async function Home() {
 
   return (
     <>
-      <Hero price={start} whatsappUrl={settings.whatsappUrl} />
-      <TrustStrip settings={settings} outletCount={outlets.length} />
-      <WhySpeedy startPrice={start} />
-      <RainbowSpotlight
-        service={services.find((s) => s.slug === "rainbow-wash")}
-        small={groups[1].small}
-        big={groups[1].big}
+      <WashLane />
+      <ArriveHero
+        price={start}
+        whatsappUrl={settings.whatsappUrl}
+        plateSrc={img("hero-lane")}
+        carSrc={img("hero-car-rear")}
       />
-      <PopularPrices groups={groups} />
-      <OutletsTeaser outlets={outlets} />
-      <Reviews reviews={reviews} settings={settings} />
+      <DriveOn />
+      <LightsDown />
+      <FoamTunnel
+        frames={{
+          dusty: img("wash-dusty"),
+          foam: img("hero-car"),
+          rinse: img("wash-rinse"),
+          shine: img("wash-shine"),
+        }}
+        rainbowSmall={groups[1].small?.price}
+        rainbowBig={groups[1].big?.price}
+      />
+      <OutStation price={start} reviews={reviews} settings={settings} />
+      <PriceBoard groups={groups} />
+      <OutletExits outlets={outlets} settings={settings} />
       <AppSection settings={settings} />
-      <ClosingCta settings={settings} callLines={callLines(outlets)} />
+      <ExitTicket settings={settings} outlets={outlets} callLines={callLines(outlets)} price={start} />
     </>
   );
 }

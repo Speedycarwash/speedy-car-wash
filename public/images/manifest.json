@@ -12,6 +12,8 @@
   "feature-likas": "/images/feature-likas.jpg",
   "feature-technology": "/images/feature-technology.jpg",
   "hero-car": "/images/hero-car.jpg",
+  "hero-car-rear": "/images/hero-car-rear.webp",
+  "hero-lane": "/images/hero-lane.jpg",
   "logo": "/images/logo.jpg",
   "logo-square": "/images/logo-square.jpg",
   "outlet-kepayan": "/images/outlet-kepayan.jpg",
@@ -41,5 +43,8 @@
   "svc-vacuum": "/images/svc-vacuum.jpg",
   "svc-wash-vacuum": "/images/svc-wash-vacuum.jpg",
   "svc-water-coating": "/images/svc-water-coating.jpg",
-  "svc-wax-body": "/images/svc-wax-body.jpg"
+  "svc-wax-body": "/images/svc-wax-body.jpg",
+  "wash-dusty": "/images/wash-dusty.jpg",
+  "wash-rinse": "/images/wash-rinse.jpg",
+  "wash-shine": "/images/wash-shine.jpg"
 }
