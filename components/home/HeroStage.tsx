@@ -21,31 +21,9 @@ export function HeroStage({ price, children }: { price: number; children: ReactN
         .fromTo("[data-hero-line]", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.14 }, 0.15)
         .fromTo(
           "[data-hero-car]",
-          { x: -460, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.95 },
-          0.1,
-        )
-        .to(
-          "[data-hero-car]",
-          {
-            scaleX: 1.05,
-            scaleY: 0.95,
-            transformOrigin: "50% 100%",
-            duration: 0.12,
-            ease: "power1.in",
-          },
-          ">-0.05",
-        )
-        .to(
-          "[data-hero-car]",
-          { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.45)" },
-          ">",
-        )
-        .fromTo(
-          "[data-hero-speed]",
-          { scaleX: 0, opacity: 0, transformOrigin: "100% 50%" },
-          { scaleX: 1, opacity: 1, duration: 0.5, stagger: 0.07 },
-          0.35,
+          { x: 80, opacity: 0, scale: 1.04 },
+          { x: 0, opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" },
+          0.05,
         )
         .fromTo(
           "[data-hero-badge]",
@@ -70,28 +48,11 @@ export function HeroStage({ price, children }: { price: number; children: ReactN
         );
       }
 
-      // Ambient loops start once the intro has settled.
-      tl.add(() => {
-        gsap.to("[data-hero-speed]", {
-          x: -26,
-          opacity: 0.35,
-          duration: 0.55,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-          stagger: { each: 0.12, repeat: -1, yoyo: true },
-        });
-        gsap.utils.toArray<SVGElement>("[data-hero-bubble]").forEach((b) => {
-          gsap.to(b, {
-            y: -gsap.utils.random(28, 60),
-            opacity: gsap.utils.random(0.35, 0.7),
-            duration: gsap.utils.random(2.6, 4.2),
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-            delay: gsap.utils.random(0, 1.5),
-          });
-        });
+      // Depth: the photo drifts a little slower than the page as you scroll away.
+      gsap.to("[data-hero-parallax]", {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
       });
     },
     { scope: ref, dependencies: [price] },

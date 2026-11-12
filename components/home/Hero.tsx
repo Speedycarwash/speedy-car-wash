@@ -1,7 +1,7 @@
 import { MessageCircle, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { HeroStage } from "./HeroStage";
-import { HeroArt } from "./HeroArt";
+import { HeroPhoto } from "./HeroPhoto";
 
 type Props = { price: number; whatsappUrl: string };
 
@@ -12,6 +12,7 @@ export function Hero({ price, whatsappUrl }: Props) {
         aria-hidden
         className="speed-lines pointer-events-none absolute -left-10 top-[58%] h-28 w-56 opacity-20 md:w-96"
       />
+      <HeroPhoto variant="desktop" />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-6">
         <div>
           <p
@@ -63,9 +64,7 @@ export function Hero({ price, whatsappUrl }: Props) {
           </div>
         </div>
 
-        <div className="flex justify-center md:justify-end">
-          <HeroArt />
-        </div>
+        <HeroPhoto variant="mobile" />
       </div>
     </HeroStage>
   );
