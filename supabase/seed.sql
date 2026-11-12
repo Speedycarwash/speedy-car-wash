@@ -1,13 +1,13 @@
 -- Speedy Car Wash seed data. Mirrors content/fallback.json.
 begin;
 
-insert into public.outlets (slug, name, address, lat, lng, maps_url, waze_url, hours, image, express_lane, sort) values
-  ('putatan', 'Putatan', 'Mile 7, Jalan Putatan, Kampung Pasir Putih, 88100 Kota Kinabalu, Sabah', 5.901491, 116.048433, 'https://goo.gl/maps/B6WugEpz78ZY7JXi9', 'https://ul.waze.com/ul?place=ChIJzdOFQ_FnOzIRkfisRPOtDmM&ll=5.90149100%2C116.04843300&navigate=yes', 'Daily 8AM - 8PM', 'outlet-putatan', false, 1),
-  ('likas', 'Likas', 'Lot 452 Taman Public, Jalan Tuaran, Kampung Likas, 88450 Kota Kinabalu, Sabah', 5.9820572, 116.1027732, 'https://goo.gl/maps/hy2qVztUgDqE74Pt7', 'https://ul.waze.com/ul?place=ChIJy8bIG4lpOzIR-SDW2OZltOA&ll=5.98205720%2C116.10277320&navigate=yes', 'Daily 8AM - 8PM', 'outlet-likas', true, 2),
-  ('kepayan', 'Kepayan', 'Jalan Kepayan, Kampung Ganang, 88100 Kota Kinabalu, Sabah', 5.9192834, 116.0609544, 'https://goo.gl/maps/r8ieCdiKz39BrkME6', 'https://ul.waze.com/ul?place=ChIJ32MF8QxoOzIRrqQsbHg4pB0&ll=5.91928340%2C116.06095440&navigate=yes', 'Daily 8AM - 8PM', 'outlet-kepayan', false, 3),
-  ('tuaran', 'Tuaran', 'Kampung Berungis, Jalan Tuaran, 89200 Tuaran, Sabah', 6.1534059, 116.2213927, 'https://goo.gl/maps/iLDxi7uhiSrVmyYe9', 'https://ul.waze.com/ul?place=ChIJI0L5XuYROzIRsq5zvq6902A&ll=6.15340590%2C116.22139270&navigate=yes', 'Daily 8AM - 8PM', 'outlet-tuaran', false, 4),
-  ('penampang', 'Penampang', 'KM 7, Jalan Penampang, Penampang, 88300 Kota Kinabalu, Sabah', 5.9173888, 116.0976702, 'https://goo.gl/maps/C4ineSSvYiBxRbVp6', 'https://ul.waze.com/ul?place=ChIJsWk5MpZpOzIRXFjHcDEpcS8&ll=5.91738880%2C116.09767020&navigate=yes', 'Daily 8AM - 8PM', 'outlet-penampang', false, 5),
-  ('telipok', 'Telipok', 'Jalan Tuaran-Kota Kinabalu Telipok, 88450 Kota Kinabalu, Sabah', null, null, 'https://maps.app.goo.gl/trshUEoXPvZSgPz26?g_st=iw', null, 'Daily 8AM - 8PM', 'outlet-telipok', false, 6);
+insert into public.outlets (slug, name, address, lat, lng, maps_url, waze_url, hours, image, express_lane, phone_display, phone_tel, sort) values
+  ('putatan', 'Putatan', 'Mile 7, Jalan Putatan, Kampung Pasir Putih, 88100 Kota Kinabalu, Sabah', 5.901491, 116.048433, 'https://goo.gl/maps/B6WugEpz78ZY7JXi9', 'https://ul.waze.com/ul?place=ChIJzdOFQ_FnOzIRkfisRPOtDmM&ll=5.90149100%2C116.04843300&navigate=yes', 'Daily 8AM - 8PM', 'outlet-putatan', false, '012-397 8046', 'tel:+60123978046', 1),
+  ('likas', 'Likas', 'Lot 452 Taman Public, Jalan Tuaran, Kampung Likas, 88450 Kota Kinabalu, Sabah', 5.9820572, 116.1027732, 'https://goo.gl/maps/hy2qVztUgDqE74Pt7', 'https://ul.waze.com/ul?place=ChIJy8bIG4lpOzIR-SDW2OZltOA&ll=5.98205720%2C116.10277320&navigate=yes', 'Daily 8AM - 8PM', 'outlet-likas', true, '012-234 7263', 'tel:+60122347263', 2),
+  ('kepayan', 'Kepayan', 'Jalan Kepayan, Kampung Ganang, 88100 Kota Kinabalu, Sabah', 5.9192834, 116.0609544, 'https://goo.gl/maps/r8ieCdiKz39BrkME6', 'https://ul.waze.com/ul?place=ChIJ32MF8QxoOzIRrqQsbHg4pB0&ll=5.91928340%2C116.06095440&navigate=yes', 'Daily 8AM - 8PM', 'outlet-kepayan', false, '012-397 8046', 'tel:+60123978046', 3),
+  ('tuaran', 'Tuaran', 'Kampung Berungis, Jalan Tuaran, 89200 Tuaran, Sabah', 6.1534059, 116.2213927, 'https://goo.gl/maps/iLDxi7uhiSrVmyYe9', 'https://ul.waze.com/ul?place=ChIJI0L5XuYROzIRsq5zvq6902A&ll=6.15340590%2C116.22139270&navigate=yes', 'Daily 8AM - 8PM', 'outlet-tuaran', false, '017-624 6608', 'tel:+60176246608', 4),
+  ('penampang', 'Penampang', 'KM 7, Jalan Penampang, Penampang, 88300 Kota Kinabalu, Sabah', 5.9173888, 116.0976702, 'https://goo.gl/maps/C4ineSSvYiBxRbVp6', 'https://ul.waze.com/ul?place=ChIJsWk5MpZpOzIRXFjHcDEpcS8&ll=5.91738880%2C116.09767020&navigate=yes', 'Daily 8AM - 8PM', 'outlet-penampang', false, '012-234 7263', 'tel:+60122347263', 5),
+  ('telipok', 'Telipok', 'Jalan Tuaran-Kota Kinabalu Telipok, 88450 Kota Kinabalu, Sabah', null, null, 'https://maps.app.goo.gl/trshUEoXPvZSgPz26?g_st=iw', null, 'Daily 8AM - 8PM', 'outlet-telipok', false, '017-624 6608', 'tel:+60176246608', 6);
 
 insert into public.service_prices (id, category, name, price, amount, sort) values
   ('normal-wash-small-car', 'car-wash', 'Normal Wash Small Car', 'RM9', 9, 1),
@@ -79,9 +79,8 @@ insert into public.reviews (id, author, review_date, text, featured, sort) value
   ('review-arthur', 'Arthur', '2019-01-11', 'good place for easy, fast car wash and service is about moderate but overall is good.', true, 3);
 
 insert into public.settings (key, value) values
-  ('phone_display', '016-583 5885'),
-  ('phone_tel', 'tel:+60165835885'),
   ('whatsapp_url', 'https://wa.me/60165835885'),
+  ('whatsapp_display', '016-583 5885'),
   ('email', 'speedycarwashkk@gmail.com'),
   ('hours', 'Daily 8AM - 8PM'),
   ('facebook_url', 'https://www.facebook.com/SpeedyCarWashKK/'),

@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/outlets/ContactForm";
 import { getContent } from "@/lib/content";
+import { callLines } from "@/lib/phones";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -33,17 +34,10 @@ export default async function ContactsPage() {
       key: "whatsapp",
       href: settings.whatsappUrl,
       label: "WhatsApp",
-      detail: settings.phoneDisplay,
+      detail: `${settings.whatsappDisplay} · customer service`,
       icon: <MessageCircle className="size-7" aria-hidden />,
       external: true,
       primary: true,
-    },
-    {
-      key: "call",
-      href: settings.phoneTel,
-      label: "Call us",
-      detail: settings.phoneDisplay,
-      icon: <Phone className="size-7" aria-hidden />,
     },
     {
       key: "email",
@@ -93,6 +87,26 @@ export default async function ContactsPage() {
                     {o.label}
                   </span>
                   <span className="mt-1 block break-words text-base font-medium">{o.detail}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </Reveal>
+
+        <h2 className="mt-12 text-4xl">Call an outlet</h2>
+        <p className="mt-2 text-muted">Each pair of outlets has its own line.</p>
+        <Reveal as="ul" className="mt-6 grid list-none gap-4 sm:grid-cols-3">
+          {callLines(outlets).map((l) => (
+            <li key={l.tel} data-reveal>
+              <a href={l.tel} className={`${cardBase} bg-white text-brand-ink`}>
+                <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                  <Phone className="size-7" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-2xl font-extrabold italic leading-none">
+                    {l.label}
+                  </span>
+                  <span className="mt-1 block text-base font-medium tabular-nums">{l.display}</span>
                 </span>
               </a>
             </li>

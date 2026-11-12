@@ -23,7 +23,7 @@ export default async function OutletsPage() {
         intro={`${outlets.length} drive-thru outlets across Sabah. ${settings.hours}.`}
       />
       <Section tone="soft">
-        <OutletsExplorer outlets={views} phoneTel={settings.phoneTel} />
+        <OutletsExplorer outlets={views} />
       </Section>
     </>
   );

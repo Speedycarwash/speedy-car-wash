@@ -12,7 +12,7 @@ const act =
 // First two comma-separated parts of the address, e.g. "Mile 7, Jalan Putatan"
 const shortAddress = (a: string) => a.split(",").slice(0, 2).join(",").trim();
 
-export function OutletsTeaser({ outlets, phoneTel }: { outlets: Outlet[]; phoneTel: string }) {
+export function OutletsTeaser({ outlets }: { outlets: Outlet[] }) {
   const sorted = [...outlets].sort((a, b) => a.sort - b.sort);
   return (
     <Section
@@ -60,7 +60,7 @@ export function OutletsTeaser({ outlets, phoneTel }: { outlets: Outlet[]; phoneT
                     <span className="sr-only"> for {o.name}</span>
                   </a>
                 )}
-                <a href={phoneTel} className={act}>
+                <a href={o.phoneTel} className={act}>
                   <Phone size={16} aria-hidden /> Call
                 </a>
               </div>

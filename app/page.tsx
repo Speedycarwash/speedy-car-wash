@@ -9,6 +9,7 @@ import { Reviews } from "@/components/home/Reviews";
 import { AppSection } from "@/components/home/AppSection";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { findPrice, startingPrice } from "@/components/home/data";
+import { callLines } from "@/lib/phones";
 
 export default async function Home() {
   const { settings, outlets, prices, services, reviews } = await getContent();
@@ -43,10 +44,10 @@ export default async function Home() {
         big={groups[1].big}
       />
       <PopularPrices groups={groups} />
-      <OutletsTeaser outlets={outlets} phoneTel={settings.phoneTel} />
+      <OutletsTeaser outlets={outlets} />
       <Reviews reviews={reviews} settings={settings} />
       <AppSection settings={settings} />
-      <ClosingCta settings={settings} />
+      <ClosingCta settings={settings} callLines={callLines(outlets)} />
     </>
   );
 }

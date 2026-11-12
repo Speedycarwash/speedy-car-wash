@@ -43,7 +43,7 @@ const linkBase =
 const linkOutline = `${linkBase} border-2 border-brand text-brand hover:bg-brand hover:text-white`;
 const linkSun = `${linkBase} bg-sun text-brand-ink shadow-card hover:bg-sun-deep`;
 
-export function OutletsExplorer({ outlets, phoneTel }: { outlets: OutletView[]; phoneTel: string }) {
+export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
   const [status, setStatus] = useState<LocateStatus>("idle");
   const [selected, setSelected] = useState<string | null>(
@@ -223,9 +223,9 @@ export function OutletsExplorer({ outlets, phoneTel }: { outlets: OutletView[]; 
                       Waze
                     </a>
                   )}
-                  <a href={phoneTel} className={`${linkSun} col-span-2`}>
+                  <a href={o.phoneTel} className={`${linkSun} col-span-2`}>
                     <Phone className="size-5" aria-hidden />
-                    Call us
+                    Call {o.phoneDisplay}
                   </a>
                 </div>
 

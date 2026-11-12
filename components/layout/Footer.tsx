@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Clock, Mail, Phone } from "lucide-react";
+import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import type { Outlet, Settings } from "@/lib/types";
+import { callLines } from "@/lib/phones";
 import { NAV } from "@/lib/nav";
 
 type Props = { settings: Settings; outlets: Outlet[] };
@@ -18,11 +19,26 @@ export function Footer({ settings, outlets }: Props) {
           </p>
           <ul className="mt-6 space-y-3">
             <li>
-              <a href={settings.phoneTel} className="inline-flex min-h-11 items-center gap-3 hover:text-sun">
-                <Phone className="size-5 text-sun" aria-hidden />
-                {settings.phoneDisplay}
+              <a
+                href={settings.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-3 hover:text-sun"
+              >
+                <MessageCircle className="size-5 text-sun" aria-hidden />
+                WhatsApp {settings.whatsappDisplay}
               </a>
             </li>
+            {callLines(outlets).map((l) => (
+              <li key={l.tel}>
+                <a href={l.tel} className="inline-flex min-h-11 items-center gap-3 hover:text-sun">
+                  <Phone className="size-5 text-sun" aria-hidden />
+                  <span>
+                    {l.display} <span className="text-white/60">({l.label})</span>
+                  </span>
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={`mailto:${settings.email}`}

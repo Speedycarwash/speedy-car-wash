@@ -11,6 +11,8 @@ create table public.outlets (
   hours text not null default 'Daily 8AM - 8PM',
   image text not null,
   express_lane boolean not null default false,
+  phone_display text not null,
+  phone_tel text not null,
   sort int not null default 0
 );
 

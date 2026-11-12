@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/Section";
 import { CategoryNav } from "@/components/pricing/CategoryNav";
 import { PriceGroup } from "@/components/pricing/PriceGroup";
 import { SizeGuide } from "@/components/pricing/SizeGuide";
+import { callLines } from "@/lib/phones";
 
 export const metadata: Metadata = {
   title: "Services & Prices",
@@ -29,7 +30,7 @@ const ORDER: { id: PriceCategory; label: string }[] = [
 ];
 
 export default async function ServicesPage() {
-  const { prices, services, settings } = await getContent();
+  const { prices, services, settings, outlets } = await getContent();
 
   const groups = ORDER.map((c) => ({
     ...c,
@@ -69,8 +70,7 @@ export default async function ServicesPage() {
               id={g.id}
               label={g.label}
               items={g.items}
-              phoneTel={settings.phoneTel}
-              phoneDisplay={settings.phoneDisplay}
+              callLines={callLines(outlets)}
             />
           ))}
         </div>

@@ -1,7 +1,7 @@
 // One category of the price list: a clean card list, name left, price right.
 import { Phone } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import type { ServicePrice } from "@/lib/types";
+import type { CallLine, ServicePrice } from "@/lib/types";
+import { CallChooser } from "@/components/layout/CallChooser";
 
 const RAINBOW = /rainbow|colou?r/i;
 
@@ -9,11 +9,10 @@ type Props = {
   id: string;
   label: string;
   items: ServicePrice[];
-  phoneTel: string;
-  phoneDisplay: string;
+  callLines: CallLine[];
 };
 
-export function PriceGroup({ id, label, items, phoneTel, phoneDisplay }: Props) {
+export function PriceGroup({ id, label, items, callLines }: Props) {
   const headingId = `heading-${id}`;
   return (
     <section
@@ -44,15 +43,14 @@ export function PriceGroup({ id, label, items, phoneTel, phoneDisplay }: Props) 
                 {isBattery && <p className="text-sm text-muted">{p.price}</p>}
               </div>
               {isBattery ? (
-                <Button
-                  href={phoneTel}
-                  variant="outline"
-                  icon={<Phone aria-hidden className="size-4" />}
-                  aria-label={`Call ${phoneDisplay} to enquire about ${p.name}`}
-                  className="shrink-0"
+                <CallChooser
+                  lines={callLines}
+                  aria-label={`Call an outlet to enquire about ${p.name}`}
+                  className="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-brand px-6 font-semibold text-brand transition-colors duration-200 hover:bg-brand hover:text-white"
                 >
+                  <Phone aria-hidden className="size-4" />
                   Call
-                </Button>
+                </CallChooser>
               ) : (
                 <p className="shrink-0 text-right text-lg font-bold tabular-nums text-brand-deep">
                   {p.price}

@@ -31,6 +31,8 @@ function mapOutlet(r: Row): Outlet {
     hours: r.hours as string,
     image: r.image as string,
     expressLane: Boolean(r.express_lane),
+    phoneDisplay: r.phone_display as string,
+    phoneTel: r.phone_tel as string,
     sort: r.sort as number,
   };
 }
@@ -85,9 +87,8 @@ function mapSettings(rows: Row[]): Settings {
   const s = FALLBACK.settings;
   const str = (k: string, d: string) => (kv[k] ?? d) as string;
   return {
-    phoneDisplay: str("phone_display", s.phoneDisplay),
-    phoneTel: str("phone_tel", s.phoneTel),
     whatsappUrl: str("whatsapp_url", s.whatsappUrl),
+    whatsappDisplay: str("whatsapp_display", s.whatsappDisplay),
     email: str("email", s.email),
     hours: str("hours", s.hours),
     facebookUrl: str("facebook_url", s.facebookUrl),

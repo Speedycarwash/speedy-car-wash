@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
+import { callLines } from "@/lib/phones";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -44,6 +45,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { settings, outlets } = await getContent();
+  const lines = callLines(outlets);
 
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
@@ -59,16 +61,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header
-          logoSrc={img("logo-square")}
-          phoneTel={settings.phoneTel}
-          phoneDisplay={settings.phoneDisplay}
-        />
+        <Header logoSrc={img("logo-square")} callLines={lines} />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer settings={settings} outlets={outlets} />
-        <MobileActionBar phoneTel={settings.phoneTel} whatsappUrl={settings.whatsappUrl} />
+        <MobileActionBar callLines={lines} whatsappUrl={settings.whatsappUrl} />
       </body>
     </html>
   );

@@ -11,7 +11,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-putatan",
       "expressLane": false,
-      "sort": 1
+      "sort": 1,
+      "phoneDisplay": "012-397 8046",
+      "phoneTel": "tel:+60123978046"
     },
     {
       "slug": "likas",
@@ -24,7 +26,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-likas",
       "expressLane": true,
-      "sort": 2
+      "sort": 2,
+      "phoneDisplay": "012-234 7263",
+      "phoneTel": "tel:+60122347263"
     },
     {
       "slug": "kepayan",
@@ -37,7 +41,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-kepayan",
       "expressLane": false,
-      "sort": 3
+      "sort": 3,
+      "phoneDisplay": "012-397 8046",
+      "phoneTel": "tel:+60123978046"
     },
     {
       "slug": "tuaran",
@@ -50,7 +56,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-tuaran",
       "expressLane": false,
-      "sort": 4
+      "sort": 4,
+      "phoneDisplay": "017-624 6608",
+      "phoneTel": "tel:+60176246608"
     },
     {
       "slug": "penampang",
@@ -63,7 +71,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-penampang",
       "expressLane": false,
-      "sort": 5
+      "sort": 5,
+      "phoneDisplay": "012-234 7263",
+      "phoneTel": "tel:+60122347263"
     },
     {
       "slug": "telipok",
@@ -76,7 +86,9 @@
       "hours": "Daily 8AM - 8PM",
       "image": "outlet-telipok",
       "expressLane": false,
-      "sort": 6
+      "sort": 6,
+      "phoneDisplay": "017-624 6608",
+      "phoneTel": "tel:+60176246608"
     }
   ],
   "prices": [
@@ -563,9 +575,8 @@
     }
   ],
   "settings": {
-    "phoneDisplay": "016-583 5885",
-    "phoneTel": "tel:+60165835885",
     "whatsappUrl": "https://wa.me/60165835885",
+    "whatsappDisplay": "016-583 5885",
     "email": "speedycarwashkk@gmail.com",
     "hours": "Daily 8AM - 8PM",
     "facebookUrl": "https://www.facebook.com/SpeedyCarWashKK/",

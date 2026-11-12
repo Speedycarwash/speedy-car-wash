@@ -21,6 +21,8 @@ export interface Outlet {
   hours: string; // "Daily 8AM - 8PM"
   image: string; // image key
   expressLane: boolean;
+  phoneDisplay: string; // outlet call line, e.g. "012-234 7263"
+  phoneTel: string; // "tel:+60122347263"
   sort: number;
 }
 
@@ -60,9 +62,8 @@ export interface Review {
 }
 
 export interface Settings {
-  phoneDisplay: string; // "016-583 5885"
-  phoneTel: string; // "tel:+60165835885"
-  whatsappUrl: string; // "https://wa.me/60165835885"
+  whatsappUrl: string; // customer service WhatsApp, "https://wa.me/60165835885"
+  whatsappDisplay: string; // "016-583 5885" (WhatsApp only, not a call line)
   email: string;
   hours: string; // "Daily 8AM - 8PM"
   facebookUrl: string;
@@ -84,4 +85,11 @@ export interface SiteContent {
   promotions: Promotion[];
   reviews: Review[];
   settings: Settings;
+}
+
+/** One phone line shared by one or more outlets (calls go to outlets, not head office). */
+export interface CallLine {
+  label: string; // "Penampang & Likas"
+  display: string; // "012-234 7263"
+  tel: string; // "tel:+60122347263"
 }

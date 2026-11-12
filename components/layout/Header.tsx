@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV } from "@/lib/nav";
+import type { CallLine } from "@/lib/types";
+import { CallChooser } from "./CallChooser";
 
 
-type Props = { logoSrc: string; phoneTel: string; phoneDisplay: string };
+type Props = { logoSrc: string; callLines: CallLine[] };
 
-export function Header({ logoSrc, phoneTel, phoneDisplay }: Props) {
+export function Header({ logoSrc, callLines }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -72,13 +74,13 @@ export function Header({ logoSrc, phoneTel, phoneDisplay }: Props) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={phoneTel}
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-sun px-4 text-sm font-bold text-brand-ink transition-colors hover:bg-sun-deep md:inline-flex"
+          <CallChooser
+            lines={callLines}
+            className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-4 text-sm font-bold text-brand-ink transition-colors hover:bg-sun-deep md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />
-            {phoneDisplay}
-          </a>
+            Call an outlet
+          </CallChooser>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"

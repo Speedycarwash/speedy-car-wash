@@ -1,8 +1,12 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import type { Settings } from "@/lib/types";
+import type { CallLine, Settings } from "@/lib/types";
+import { CallChooser } from "@/components/layout/CallChooser";
 
-export function ClosingCta({ settings }: { settings: Settings }) {
+const ghost =
+  "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-white/70 px-6 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-brand-deep";
+
+export function ClosingCta({ settings, callLines }: { settings: Settings; callLines: CallLine[] }) {
   return (
     <section className="relative overflow-hidden bg-brand-deep py-16 text-white md:py-24">
       <div
@@ -20,9 +24,10 @@ export function ClosingCta({ settings }: { settings: Settings }) {
           >
             WhatsApp us
           </Button>
-          <Button href={settings.phoneTel} variant="ghost" icon={<Phone size={20} aria-hidden />}>
-            Call {settings.phoneDisplay}
-          </Button>
+          <CallChooser lines={callLines} className={ghost}>
+            <Phone size={20} aria-hidden />
+            Call an outlet
+          </CallChooser>
         </div>
       </div>
     </section>
