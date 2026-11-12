@@ -1,6 +1,7 @@
 "use client";
 // Sticky row of category chips. Scrolls horizontally inside itself on mobile,
 // and highlights the group currently in view (IntersectionObserver).
+// Sits on the dark price-list ground: night bar, white chips, sun-yellow active chip.
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/gsap";
 
@@ -42,11 +43,11 @@ export function CategoryNav({ items }: { items: NavItem[] }) {
   return (
     <nav
       aria-label="Price categories"
-      className="sticky top-16 z-40 -mx-4 mb-8 border-b border-brand-line bg-brand-soft/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:top-20"
+      className="ground-night sticky top-16 z-40 -mx-4 mb-10 border-y-2 border-white/10 px-4 py-2.5 sm:-mx-6 sm:px-6 md:top-20 md:mx-0 md:rounded-full md:border-2 md:px-3"
     >
       <ul
         ref={rowRef}
-        className="relative flex gap-2 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative flex gap-2 overflow-x-auto overscroll-x-contain py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((i) => {
           const on = i.id === active;
@@ -56,10 +57,10 @@ export function CategoryNav({ items }: { items: NavItem[] }) {
                 href={`#cat-${i.id}`}
                 data-chip={i.id}
                 aria-current={on ? "true" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-full border-2 px-5 text-sm font-semibold transition-[background-color,color,border-color] duration-200 motion-reduce:transition-none ${
+                className={`inline-flex min-h-11 items-center rounded-full px-5 text-base font-bold transition-[background-color,color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 ${
                   on
-                    ? "border-brand bg-brand text-white"
-                    : "border-brand-line bg-foam text-brand-ink hover:border-brand"
+                    ? "bg-sun text-brand-ink"
+                    : "bg-white/10 text-white hover:bg-white hover:text-brand-ink"
                 }`}
               >
                 {i.label}

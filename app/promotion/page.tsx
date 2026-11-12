@@ -4,7 +4,6 @@ import { getContent } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
 import { MemberCard } from "@/components/pricing/MemberCard";
 
 export const metadata: Metadata = {
@@ -20,14 +19,12 @@ export default async function PromotionPage() {
   const groups = [
     {
       id: "services",
-      eyebrow: "Services",
-      title: "Member prices on services",
+            title: "Member prices on services",
       items: sorted.filter((p) => p.kind === "service"),
     },
     {
       id: "products",
-      eyebrow: "Products",
-      title: "Member prices on products",
+            title: "Member prices on products",
       items: sorted.filter((p) => p.kind === "product"),
     },
   ].filter((g) => g.items.length > 0);
@@ -42,28 +39,35 @@ export default async function PromotionPage() {
         intro="Members pay less on selected services and products. Here is every member price next to the normal price."
       />
 
-      {groups.map((g, i) => (
-        <Section
-          key={g.id}
-          id={g.id}
-          tone={i % 2 === 0 ? "white" : "soft"}
-          eyebrow={g.eyebrow}
-          title={g.title}
-        >
-          <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((p) => (
-              <MemberCard
-                key={p.id}
-                item={p.item}
-                normalPrice={p.normalPrice}
-                memberPrice={p.memberPrice}
-              />
-            ))}
-          </Reveal>
-        </Section>
-      ))}
+      {groups.map((g, i) => {
+        const sun = i % 2 === 0;
+        return (
+          <section
+            key={g.id}
+            id={g.id}
+            className={`${sun ? "ground-sun" : "ground-blue"} py-16 sm:py-20 md:py-28`}
+          >
+            <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+              <h2 className="mb-12 max-w-3xl text-5xl sm:text-6xl md:mb-16 md:text-7xl">{g.title}</h2>
+              <Reveal as="ul" className="grid list-none gap-x-8 gap-y-9 md:grid-cols-2">
+                {g.items.map((p) => (
+                  <li key={p.id} className="md:odd:-rotate-[0.6deg] md:even:rotate-[0.6deg]">
+                    <MemberCard
+                      item={p.item}
+                      normalPrice={p.normalPrice}
+                      memberPrice={p.memberPrice}
+                    />
+                  </li>
+                ))}
+              </Reveal>
+            </div>
+          </section>
+        );
+      })}
 
-      <Section tone="deep" align="center" title="Become a member">
+      <section className="ground-night py-16 text-center sm:py-20 md:py-28">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-6 text-5xl sm:text-6xl md:text-7xl">Become a member</h2>
         {hasStore ? (
           <>
             <p className="mx-auto mb-6 max-w-xl text-lg text-white/85">
@@ -107,7 +111,8 @@ export default async function PromotionPage() {
             </div>
           </>
         )}
-      </Section>
+        </div>
+      </section>
     </>
   );
 }

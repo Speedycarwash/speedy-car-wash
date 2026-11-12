@@ -10,8 +10,8 @@ type OutletOption = { slug: string; name: string };
 const initialState: ContactState = { status: "idle" };
 
 const inputCls =
-  "block min-h-12 w-full rounded-xl border-2 border-brand-line bg-white px-4 py-3 text-base text-brand-ink " +
-  "placeholder:text-muted focus-visible:border-brand focus-visible:outline-brand " +
+  "block min-h-12 w-full rounded-xl border-2 border-brand-ink/25 bg-white px-4 py-3 transition-[border-color,box-shadow] duration-150 hover:border-brand-ink/50 motion-reduce:transition-none text-base text-brand-ink " +
+  "placeholder:text-muted focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_var(--color-sun)] focus-visible:outline-none " +
   "aria-[invalid=true]:border-danger";
 
 export function ContactForm({
@@ -41,7 +41,7 @@ export function ContactForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-(--radius-card) border-2 border-success bg-white p-6 shadow-card outline-none focus-visible:outline-brand"
+        className="rounded-(--radius-card) border-[3px] border-success bg-white p-6 outline-none focus-visible:outline-brand"
       >
         <p className="flex items-center gap-2 font-display text-3xl font-extrabold italic text-success">
           <CircleCheck className="size-7" aria-hidden />
@@ -93,7 +93,7 @@ export function ContactForm({
       )}
 
       <div>
-        <label htmlFor="name" className="mb-1.5 block text-base font-semibold">
+        <label htmlFor="name" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
           Your name
         </label>
         <input
@@ -111,7 +111,7 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="phone" className="mb-1.5 block text-base font-semibold">
+        <label htmlFor="phone" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
           Phone number
         </label>
         <input
@@ -130,7 +130,7 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-1.5 block text-base font-semibold">
+        <label htmlFor="email" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
           Email <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
@@ -147,7 +147,7 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="outlet" className="mb-1.5 block text-base font-semibold">
+        <label htmlFor="outlet" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
           Which outlet is this about?
         </label>
         <select
@@ -168,7 +168,7 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-base font-semibold">
+        <label htmlFor="message" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
           Your message
         </label>
         <textarea
@@ -211,7 +211,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-sun px-6 text-base font-semibold text-brand-ink shadow-card transition-[transform,background-color,box-shadow] duration-200 hover:bg-sun-deep hover:shadow-lift active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:scale-100 sm:w-auto"
+        className="bevel inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-sun px-8 text-lg font-bold text-brand-ink transition-[transform,background-color] duration-150 hover:bg-sun-deep active:translate-y-px active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:scale-100 sm:w-auto"
       >
         {pending ? (
           <>

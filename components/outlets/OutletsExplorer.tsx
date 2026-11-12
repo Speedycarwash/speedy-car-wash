@@ -37,11 +37,19 @@ function haversineKm(aLat: number, aLng: number, bLat: number, bLng: number) {
 }
 
 const linkBase =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-base font-semibold " +
-  "transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.97] " +
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-base font-bold " +
+  "transition-[transform,background-color,color,box-shadow,border-color] duration-150 active:translate-y-px active:scale-[0.97] " +
   "motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer";
-const linkOutline = `${linkBase} border-2 border-brand text-brand hover:bg-brand hover:text-white`;
-const linkSun = `${linkBase} bg-sun text-brand-ink shadow-card hover:bg-sun-deep`;
+const linkGhost = `${linkBase} border-2 border-white/80 text-white hover:border-white hover:bg-white hover:text-brand-deep`;
+const linkSun = `${linkBase} bg-sun text-brand-ink hover:bg-sun-deep`;
+
+// Desktop rhythm for the sign grid (6 columns): wide, narrow, narrow, wide, half, half.
+const WIDE_PATTERN = [4, 2, 2, 4, 3, 3] as const;
+const SPAN: Record<number, string> = {
+  4: "lg:col-span-4",
+  2: "lg:col-span-2",
+  3: "lg:col-span-3",
+};
 
 export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
@@ -118,7 +126,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
           type="button"
           onClick={locate}
           disabled={status === "locating"}
-          className={`${linkSun} self-start disabled:cursor-wait disabled:opacity-70`}
+          className={`${linkSun} bevel self-start disabled:cursor-wait disabled:opacity-70`}
         >
           <LocateFixed className="size-5" aria-hidden />
           {status === "locating" ? "Finding you…" : "Find my nearest outlet"}
@@ -126,15 +134,16 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
         <p
           role="status"
           aria-live="polite"
-          className={`text-base ${status === "ok" ? "text-success" : "text-muted"}`}
+          className={`text-base font-medium ${status === "ok" ? "text-success" : "text-muted"}`}
         >
           {message}
         </p>
       </div>
 
+      {/* The map: a framed road-sign panel with a yellow caption strip. */}
       <div
         ref={mapRef}
-        className="mt-8 scroll-mt-24 overflow-hidden rounded-(--radius-card) bg-white shadow-card"
+        className="ground-blue mt-8 scroll-mt-24 overflow-hidden rounded-(--radius-card) p-2 sm:p-3"
       >
         {current && current.lat !== null && current.lng !== null ? (
           <>
@@ -144,70 +153,89 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
               src={`https://www.google.com/maps?q=${current.lat},${current.lng}&z=15&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block aspect-[4/3] w-full border-0 sm:aspect-[16/7]"
+              className="block aspect-[4/3] w-full rounded-xl border-0 bg-white sm:aspect-[16/7]"
             />
-            <p className="flex items-center gap-2 px-4 py-3 text-base font-semibold">
-              <MapPin className="size-5 text-brand" aria-hidden />
+            <p className="flex items-center gap-2 px-2 pb-1 pt-3 text-base font-bold text-white sm:px-3">
+              <MapPin className="size-5 text-sun" aria-hidden />
               Showing Speedy Car Wash {current.name}
             </p>
           </>
         ) : (
-          <p className="p-6 text-base text-muted">
+          <p className="p-6 text-base text-white/90">
             Choose an outlet with &ldquo;Show on map&rdquo; to see it here.
           </p>
         )}
       </div>
 
-      <Reveal as="ul" className="mt-8 grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {ordered.map((o) => {
+      <Reveal
+        as="ul"
+        className="mt-10 grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6"
+      >
+        {ordered.map((o, idx) => {
           const km = distances.get(o.slug);
           const hasCoords = o.lat !== null && o.lng !== null;
           const isSelected = selected === o.slug;
+          const wide = WIDE_PATTERN[idx % WIDE_PATTERN.length] === 4;
           return (
             <li
               key={o.slug}
               data-reveal
-              className="flex flex-col overflow-hidden rounded-(--radius-card) bg-white shadow-card"
+              className={`ground-blue relative flex flex-col overflow-hidden rounded-(--radius-card) ${
+                SPAN[WIDE_PATTERN[idx % WIDE_PATTERN.length]]
+              } ${wide ? "lg:flex-row" : ""}`}
             >
-              <div className="relative aspect-[16/10] bg-brand-soft">
+              {/* sign border: a white rounded line inset from the edge */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-2 z-10 rounded-[0.9rem] border-2 border-white/90"
+              />
+              <div
+                className={`relative aspect-[16/10] shrink-0 bg-brand-deep ${
+                  wide ? "lg:aspect-auto lg:w-[44%]" : "lg:aspect-[16/9]"
+                }`}
+              >
                 <Image
                   src={o.imageSrc}
                   alt={`Speedy Car Wash ${o.name} outlet`}
                   fill
-                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                  sizes={
+                    wide
+                      ? "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+                      : "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  }
                   className="object-cover"
                 />
                 {o.expressLane && (
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-sm font-bold text-brand-ink shadow-card">
+                  <span className="absolute left-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-sm font-extrabold uppercase tracking-wide text-brand-ink">
                     <Zap className="size-4" aria-hidden />
                     Express Lane
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className={`flex flex-1 flex-col p-6 sm:p-7 ${wide ? "lg:justify-center" : ""}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-3xl">{o.name}</h3>
+                  <h3 className="text-5xl text-white">{o.name}</h3>
                   {km !== undefined && (
-                    <span className="mt-1 shrink-0 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-deep">
+                    <span className="num mt-1 shrink-0 rounded-full bg-sun px-3 py-1 text-sm font-extrabold text-brand-ink">
                       {km.toFixed(1)} km away
                     </span>
                   )}
                 </div>
-                <p className="mt-2 flex gap-2 text-base text-muted">
-                  <MapPin className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+                <p className="mt-3 flex gap-2 text-base text-white/90">
+                  <MapPin className="mt-0.5 size-5 shrink-0 text-sun" aria-hidden />
                   <span>{o.address}</span>
                 </p>
-                <p className="mt-2 flex items-center gap-2 text-base text-muted">
-                  <Clock className="size-5 shrink-0 text-brand" aria-hidden />
+                <p className="mt-2 flex items-center gap-2 text-base text-white/90">
+                  <Clock className="size-5 shrink-0 text-sun" aria-hidden />
                   {o.hours}
                 </p>
 
-                <div className="mt-5 grid grid-cols-2 gap-2">
+                <div className={`grid grid-cols-2 gap-2 pt-5 ${wide ? "lg:mt-0" : "mt-auto"}`}>
                   <a
                     href={o.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${linkOutline} ${o.wazeUrl ? "" : "col-span-2"}`}
+                    className={`${linkGhost} ${o.wazeUrl ? "" : "col-span-2"}`}
                   >
                     <Navigation className="size-5" aria-hidden />
                     Google Maps
@@ -217,13 +245,13 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                       href={o.wazeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={linkOutline}
+                      className={linkGhost}
                     >
                       <Navigation className="size-5" aria-hidden />
                       Waze
                     </a>
                   )}
-                  <a href={o.phoneTel} className={`${linkSun} col-span-2`}>
+                  <a href={o.phoneTel} className={`${linkSun} bevel col-span-2`}>
                     <Phone className="size-5" aria-hidden />
                     Call {o.phoneDisplay}
                   </a>
@@ -234,9 +262,9 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                     type="button"
                     onClick={() => showOnMap(o.slug)}
                     aria-pressed={isSelected}
-                    className="mt-3 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full text-base font-semibold text-brand underline-offset-4 hover:underline"
+                    className="mt-2 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full text-base font-bold text-white underline-offset-4 hover:underline hover:decoration-sun active:opacity-80"
                   >
-                    <MapIcon className="size-5" aria-hidden />
+                    <MapIcon className="size-5 text-sun" aria-hidden />
                     {isSelected ? "Shown on map" : "Show on map"}
                   </button>
                 )}

@@ -22,7 +22,7 @@ export default async function OutletsPage() {
         title="Our outlets"
         intro={`${outlets.length} drive-thru outlets across Sabah. ${settings.hours}.`}
       />
-      <Section tone="soft">
+      <Section tone="white">
         <OutletsExplorer outlets={views} />
       </Section>
     </>

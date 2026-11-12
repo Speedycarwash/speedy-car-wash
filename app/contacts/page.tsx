@@ -21,24 +21,15 @@ function FacebookMark() {
   );
 }
 
-const cardBase =
-  "flex min-h-24 items-center gap-4 rounded-(--radius-card) p-5 shadow-card transition-[transform,box-shadow,background-color] " +
-  "duration-200 ease-(--ease-out-soft) hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] " +
-  "motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100";
+const tile =
+  "group flex items-center gap-4 rounded-(--radius-card) p-5 transition-[transform,background-color] " +
+  "duration-150 ease-(--ease-out-soft) active:translate-y-px active:scale-[0.98] " +
+  "motion-reduce:transition-none motion-reduce:active:scale-100";
 
 export default async function ContactsPage() {
   const { settings, outlets } = await getContent();
 
   const options = [
-    {
-      key: "whatsapp",
-      href: settings.whatsappUrl,
-      label: "WhatsApp",
-      detail: `${settings.whatsappDisplay} · customer service`,
-      icon: <MessageCircle className="size-7" aria-hidden />,
-      external: true,
-      primary: true,
-    },
     {
       key: "email",
       href: `mailto:${settings.email}`,
@@ -64,49 +55,72 @@ export default async function ContactsPage() {
         intro={`Questions about a service or an outlet? Message us, or send an enquiry below. We are open ${settings.hours.replace(/^Daily\s+/i, "daily ")}.`}
       />
 
-      <Section tone="soft">
-        <Reveal as="ul" className="grid list-none gap-4 sm:grid-cols-2">
-          {options.map((o) => (
-            <li key={o.key} data-reveal>
-              <a
-                href={o.href}
-                {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`${cardBase} ${
-                  o.primary ? "bg-sun text-brand-ink hover:bg-sun-deep" : "bg-white text-brand-ink"
-                }`}
-              >
-                <span
-                  className={`inline-flex size-14 shrink-0 items-center justify-center rounded-full ${
-                    o.primary ? "bg-brand-ink text-sun" : "bg-brand text-white"
-                  }`}
-                >
-                  {o.icon}
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-3xl font-extrabold italic leading-none">
-                    {o.label}
-                  </span>
-                  <span className="mt-1 block break-words text-base font-medium">{o.detail}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </Reveal>
+      <Section tone="white">
+        <Reveal className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
+          <a
+            data-reveal
+            href={settings.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ground-sun bevel group flex flex-col justify-between gap-10 rounded-(--radius-card) p-7 transition-[transform,background-color] duration-150 ease-(--ease-out-soft) hover:bg-sun-deep active:translate-y-px active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 md:min-h-72 md:p-10"
+          >
+            <span className="inline-flex size-16 items-center justify-center rounded-full bg-brand-ink text-sun">
+              <MessageCircle className="size-8" aria-hidden />
+            </span>
+            <span>
+              <span className="block font-display text-6xl font-black italic leading-[0.95] md:text-8xl">
+                WhatsApp
+              </span>
+              <span className="mt-3 block text-lg font-bold">
+                {settings.whatsappDisplay} · customer service
+              </span>
+              <span className="mt-1 block text-base">The quickest way to get an answer.</span>
+            </span>
+          </a>
 
-        <h2 className="mt-12 text-4xl">Call an outlet</h2>
-        <p className="mt-2 text-muted">Each pair of outlets has its own line.</p>
-        <Reveal as="ul" className="mt-6 grid list-none gap-4 sm:grid-cols-3">
+          <ul className="grid list-none gap-5 lg:grid-rows-2 lg:gap-6">
+            {options.map((o) => (
+              <li key={o.key} data-reveal className="flex">
+                <a
+                  href={o.href}
+                  {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`${tile} ground-blue w-full hover:bg-brand-deep`}
+                >
+                  <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-sun text-brand-ink">
+                    {o.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-4xl font-extrabold italic leading-none">
+                      {o.label}
+                    </span>
+                    <span className="mt-1 block break-words text-base font-medium text-white/90">
+                      {o.detail}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </Section>
+
+      <Section tone="deep" title="Call an outlet" intro="Each pair of outlets has its own line.">
+        <Reveal
+          as="ul"
+          className="list-none [&>li]:border-t-[3px] [&>li]:border-dashed [&>li]:border-white/30"
+        >
           {callLines(outlets).map((l) => (
             <li key={l.tel} data-reveal>
-              <a href={l.tel} className={`${cardBase} bg-white text-brand-ink`}>
-                <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <Phone className="size-7" aria-hidden />
+              <a
+                href={l.tel}
+                className="group flex min-h-20 flex-col gap-1 py-5 transition-colors duration-150 hover:text-sun active:opacity-80 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+              >
+                <span className="font-display text-3xl font-extrabold italic leading-none md:text-4xl">
+                  {l.label}
                 </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-2xl font-extrabold italic leading-none">
-                    {l.label}
-                  </span>
-                  <span className="mt-1 block text-base font-medium tabular-nums">{l.display}</span>
+                <span className="num inline-flex items-center gap-3 font-display text-4xl font-black italic leading-none text-sun md:text-6xl">
+                  <Phone className="size-7 md:size-9" aria-hidden />
+                  {l.display}
                 </span>
               </a>
             </li>
@@ -114,20 +128,23 @@ export default async function ContactsPage() {
         </Reveal>
       </Section>
 
-      <Section
-        eyebrow="Send an enquiry"
-        title="Ask us anything"
-        intro={
-          process.env.SUPABASE_URL
-            ? "Fill in the form and we will reply. For the quickest answer, use WhatsApp."
-            : "Fill in the form and tap send. Your message opens in WhatsApp, ready to send to our team."
-        }
-      >
-        <div className="max-w-2xl">
-          <ContactForm
-            outlets={outlets.map((o) => ({ slug: o.slug, name: o.name }))}
-            whatsappUrl={settings.whatsappUrl}
-          />
+      <Section tone="soft">
+        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div>
+            <h2 className="text-5xl sm:text-6xl md:text-7xl">Ask us anything</h2>
+            <p className="mt-5 max-w-[46ch] text-lg text-muted md:text-xl">
+              {process.env.SUPABASE_URL
+                ? "Fill in the form and we will reply. For the quickest answer, use WhatsApp."
+                : "Fill in the form and tap send. Your message opens in WhatsApp, ready to send to our team."}
+            </p>
+            <div aria-hidden className="rainbow-bands mt-8 h-2.5 w-32 rounded-full" />
+          </div>
+          <div className="rounded-(--radius-card) bg-paper p-5 shadow-card ring-1 ring-brand-line paper-grain sm:p-8">
+            <ContactForm
+              outlets={outlets.map((o) => ({ slug: o.slug, name: o.name }))}
+              whatsappUrl={settings.whatsappUrl}
+            />
+          </div>
         </div>
       </Section>
     </>
