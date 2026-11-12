@@ -55,7 +55,7 @@ insert into public.service_info (slug, name, description, image, sort) values
   ('clean-carpet', 'Clean Carpet', 'Price will be determined by length, width and thickness.', 'svc-carpet', 10),
   ('polish-glass', 'Polish Glass (All Glass)', 'Oil, dirt and water mark removal.', 'svc-polish-glass', 11),
   ('perfume', 'Perfume', 'Fresh air for a pleasant drive.', 'svc-perfume', 12),
-  ('dr-fresh', 'Dr Fresh', 'The best insect (especially cockroaches) and bacteria killer in the market.', 'svc-dr-fresh-photo', 13);
+  ('dr-fresh', 'Dr Fresh', 'The best insect (especially cockroaches) and bacteria killer in the market.', 'svc-dr-fresh', 13);
 
 insert into public.promotions (id, kind, item, normal_price, member_price, sort) values
   ('service-water-coating-small-car', 'service', 'Water Coating (Small Car)', 'RM12', 'RM10', 1),
