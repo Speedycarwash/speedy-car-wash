@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { OutletsExplorer } from "@/components/outlets/OutletsExplorer";
@@ -6,9 +7,10 @@ import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Outlets",
+  title: "Car Wash Outlets in Kota Kinabalu & Tuaran",
   description:
-    "Find a Speedy Car Wash drive-thru outlet in Putatan, Likas, Kepayan, Tuaran, Penampang or Telipok, Sabah. Open daily 8AM to 8PM.",
+    "6 drive-thru car wash outlets: Putatan, Likas, Kepayan, Penampang, Tuaran and Telipok. Addresses, phone numbers, open daily 8AM to 8PM.",
+  alternates: alternatesFor("en", { en: "/outlets/", ms: "/ms/cawangan/" }),
 };
 
 export default async function OutletsPage() {

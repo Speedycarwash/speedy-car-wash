@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { Download, MessageCircle } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
@@ -8,9 +9,10 @@ import { Section } from "@/components/ui/Section";
 import { MemberCard } from "@/components/pricing/MemberCard";
 
 export const metadata: Metadata = {
-  title: "Member Prices",
+  title: "Car Wash Member Prices and Savings",
   description:
-    "Speedy members pay less on selected services and products. See the normal price, the member price and how much you save.",
+    "Speedy members pay less on selected car wash services and products. See the normal price, the member price and what you save.",
+  alternates: alternatesFor("en", { en: "/promotion/" }),
 };
 
 export default async function PromotionPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import Image from "next/image";
 import { ExternalLink, ShieldCheck, Star, Wallet, Zap } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
@@ -10,9 +11,10 @@ import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Drive-Thru Car Wash in Sabah Since 2015",
   description:
-    "Speedy Car Wash Sabah started in 2015 and now runs six drive-thru outlets across Sabah, with the most affordable, trustworthy and speedy car wash we can offer.",
+    "Speedy Car Wash started in 2015 and now runs 6 affordable drive-thru outlets across Kota Kinabalu, Penampang, Putatan, Tuaran and Telipok.",
+  alternates: alternatesFor("en", { en: "/about-us/" }),
 };
 
 const values = [

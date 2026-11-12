@@ -1,0 +1,160 @@
+{
+  "ui": {
+    "eyebrow": "Speedy Car Wash {name}",
+    "h1": "Cuci kereta di {area}, buka setiap hari 8 pagi hingga 8 malam",
+    "title": "Cuci Kereta di {area} dari RM9",
+    "description": "Cuci kereta pandu lalu di {area} dari RM9. Buka setiap hari 8 pagi hingga 8 malam, lebih kurang 4 minit. Telefon {phone}.",
+    "factsTitle": "Speedy Car Wash {name} sekali pandang",
+    "hoursValue": "Setiap hari, 8 pagi hingga 8 malam",
+    "photoAlt": "Cawangan pandu lalu Speedy Car Wash {name}, {address}",
+    "mapTitle": "Peta Speedy Car Wash {name}",
+    "aboutTitle": "Tentang cawangan {name}",
+    "pricesTitle": "Harga di {name}",
+    "pricesIntro": "Ini harga standard Speedy. Kereta kecil bermaksud sedan atau kereta padat, seperti Toyota Vios. Kereta besar bermaksud MPV, 4WD atau SUV, seperti Toyota Hilux.",
+    "normalWash": "Cuci Biasa",
+    "rainbowWash": "Cuci Rainbow",
+    "vacuum": "Vakum",
+    "small": "Kereta kecil",
+    "big": "Kereta besar",
+    "getTitle": "Apa yang anda dapat di {name}",
+    "get": [
+      {
+        "h": "Cuci pandu lalu",
+        "p": "Pandu masuk, duduk dalam kereta dan mesin siapkan kerja dalam lebih kurang 4 minit."
+      },
+      {
+        "h": "Syampu Rainbow",
+        "p": "Syampu import dengan kandungan wax, dalam warna merah, biru dan kuning. Cat kereta nampak lebih berkilat dan licin, dan warna syampu tidak meninggalkan kesan."
+      },
+      {
+        "h": "Flat conveyor",
+        "p": "Yang pertama di Malaysia. Sesuai untuk semua jenis kereta, termasuk kereta rendah (low chassis)."
+      },
+      {
+        "h": "Vakum",
+        "p": "Kerusi divakum, karpet, tingkap dan papan pemuka dibersihkan, kemudian kereta dikeringkan dan tayar diwax."
+      },
+      {
+        "h": "Perkhidmatan tambahan",
+        "p": "Salutan air (water coating), wax tayar, wax badan, polish dan fogging anti-bakteria ada dalam senarai harga. Untuk kerja lebih besar, telefon {phone} dahulu supaya anda pasti {name} boleh buat pada hari itu."
+      }
+    ],
+    "getExpress": {
+      "h": "Laluan Ekspres",
+      "p": "Singgah bila anda tergesa-gesa dan kereta berkilat dalam beberapa minit sahaja. Hanya Likas ada laluan ini."
+    },
+    "expressBadge": "Ada Laluan Ekspres",
+    "nearbyIntro": "Jarak ialah garisan lurus dari {name}, bukan jarak memandu.",
+    "nearbyNoDist": "Kami belum menanda lokasi {name} pada peta, jadi jarak tidak dipaparkan.",
+    "kmAway": "kira-kira {km} km dari sini",
+    "viewOutlet": "Lihat cawangan ini",
+    "faq": [
+      {
+        "q": "Berapa harga cuci kereta di Speedy Car Wash {name}?",
+        "a": "Cuci pandu lalu biasa ialah {normalSmall} untuk kereta kecil dan {normalBig} untuk kereta besar. Cuci Rainbow dengan syampu berwarna ialah {rainbowSmall} dan {rainbowBig}. Vakum pula {vacSmall} untuk kereta kecil dan {vacBig} untuk kereta besar."
+      },
+      {
+        "q": "Pukul berapa {name} buka, dan berapa lama satu basuhan?",
+        "a": "{name} buka setiap hari dari 8 pagi hingga 8 malam. Cuci pandu lalu mengambil masa lebih kurang 4 minit dan anda kekal dalam kereta. Vakum dan perkhidmatan tambahan dikenakan harga berasingan. Sebelum datang pada hari cuti umum, telefon {phone} untuk pastikan."
+      },
+      {
+        "q": "Boleh ke saya bawa kereta rendah ke {name}?",
+        "a": "Boleh. Speedy yang pertama di Malaysia menggunakan flat conveyor, yang sesuai untuk semua jenis kereta, termasuk yang casis rendah."
+      },
+      {
+        "q": "Nombor mana untuk telefon {name}, dan boleh WhatsApp?",
+        "a": "Telefon {phone} untuk cawangan ini. {sisterLine} Untuk soalan umum, anda boleh WhatsApp khidmat pelanggan di {wa}. Nombor itu untuk WhatsApp sahaja, bukan untuk panggilan."
+      }
+    ],
+    "faqSister": "Talian itu dikongsi dengan {sister}, jadi sebut anda bertanya tentang {name}.",
+    "faqExpressQ": "Adakah Laluan Ekspres di {name}?",
+    "faqExpressYes": "Ada. {name} ialah satu-satunya cawangan Speedy dengan Laluan Ekspres. Singgah di situ bila anda tergesa-gesa dan kereta siap dalam beberapa minit.",
+    "faqExpressNo": "Tiada. Laluan Ekspres hanya ada di cawangan Likas. {name} menawarkan cuci pandu lalu biasa yang mengambil masa lebih kurang 4 minit.",
+    "faqExpressNoDist": "Tiada. Laluan Ekspres hanya ada di cawangan Likas, kira-kira {likasKm} km dari {name} secara garisan lurus. {name} menawarkan cuci pandu lalu biasa yang mengambil masa lebih kurang 4 minit.",
+    "faqWhereQ": "Di mana sebenarnya Speedy Car Wash {name}?",
+    "faqWhereA": "{address}. Tekan butang Google Maps atau Waze di halaman ini untuk arah. Cawangan Speedy lain yang paling dekat ialah {nearest}, kira-kira {nearestKm} km secara garisan lurus."
+  },
+  "index": {
+    "title": "Cawangan Cuci Kereta Speedy di Sabah",
+    "description": "6 cawangan cuci kereta pandu lalu Speedy di Putatan, Likas, Kepayan, Tuaran, Penampang dan Telipok. Dari RM9, buka setiap hari 8 pagi hingga 8 malam.",
+    "eyebrow": "Cari kami",
+    "h1": "Cawangan cuci kereta Speedy di Sabah",
+    "intro": "Speedy Car Wash ada 6 cawangan pandu lalu di sekitar Kota Kinabalu dan Tuaran. Cuci kereta dari RM9, lebih kurang 4 minit, dan semua cawangan buka setiap hari 8 pagi hingga 8 malam.",
+    "areaTitle": "Pilih cawangan paling dekat dengan anda",
+    "areaIntro": "Putatan dan Kepayan ada di bahagian selatan Kota Kinabalu. Penampang terletak di KM 7 Jalan Penampang. Likas dan Telipok pula di Jalan Tuaran, ke utara bandar, manakala bandar Tuaran lebih jauh ke utara lagi.",
+    "linesTitle": "Talian telefon cawangan",
+    "linesIntro": "Setiap cawangan ada nombor panggilan sendiri, dan beberapa cawangan berkongsi satu talian. Untuk soalan umum, WhatsApp khidmat pelanggan di {wa}.",
+    "expressNote": "Laluan Ekspres hanya ada di Likas.",
+    "viewOutlet": "Lihat cawangan"
+  },
+  "outlets": {
+    "putatan": {
+      "area": "Putatan, Kota Kinabalu",
+      "intro": "Speedy Car Wash Putatan ialah cuci kereta pandu lalu di Batu 7, Jalan Putatan, bahagian selatan Kota Kinabalu. Cuci dari RM9 sahaja dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam. Telefon cawangan ini di {phone}.",
+      "paragraphs": [
+        "Cawangan Putatan terletak di Batu 7, Jalan Putatan, Kampung Pasir Putih, poskod 88100. Ini bahagian selatan Kota Kinabalu, jadi sesuai untuk pemandu yang tinggal atau bekerja sekitar Putatan dan mahu cuci kereta cepat tanpa perlu masuk ke bandar.",
+        "Putatan dan Kepayan berkongsi satu talian telefon, {phone}, jadi sebut cawangan mana yang anda maksudkan semasa menelefon. Antara cawangan kami yang lain, Kepayan paling dekat dengan Putatan, kemudian Penampang. Likas lebih jauh di Jalan Tuaran, dan bandar Tuaran paling jauh sekali.",
+        "Mulakan dengan cuci pandu lalu biasa, atau pilih Cuci Rainbow kalau anda suka syampu berwarna dan wax tambahan di dalamnya. Vakum ialah perkhidmatan berasingan untuk kereta kecil dan besar. Putatan tiada Laluan Ekspres kerana laluan itu hanya ada di Likas.",
+        "Kalau anda sedang memilih cawangan, fikirkan ke mana hari anda membawa anda. Putatan paling sesuai bila anda sudah berada di selatan, dekat dengan Kepayan dan tidak jauh dari Penampang. Pemandu di sebelah Jalan Tuaran, sama ada di Likas, Telipok atau Tuaran, ada cawangan sendiri, jadi tidak perlu merentas bandar."
+      ]
+    },
+    "likas": {
+      "area": "Likas, Kota Kinabalu",
+      "intro": "Speedy Car Wash Likas ialah cuci kereta pandu lalu di Lot 452, Taman Public, Jalan Tuaran, di utara Kota Kinabalu. Cuci dari RM9 dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam, dan Likas ada Laluan Ekspres. Telefon {phone}.",
+      "paragraphs": [
+        "Likas terletak di Jalan Tuaran, jalan yang menuju ke utara dari bandar. Alamatnya Lot 452, Taman Public, Kampung Likas, 88450 Kota Kinabalu. Kalau anda dalam perjalanan ke Telipok atau Tuaran, anda akan melalui jalan yang sama.",
+        "Inilah satu-satunya cawangan Speedy yang ada Laluan Ekspres. Laluan ini untuk pemandu yang mahu kereta bersih cepat dan tidak boleh menunggu lama. Kalau tidak tergesa-gesa, cuci pandu lalu biasa dan Cuci Rainbow pun ada di sini.",
+        "Likas berkongsi talian telefon, {phone}, dengan Penampang, jadi sebut cawangan mana yang anda tanya. Penampang ialah cawangan lain yang paling dekat, diikuti Kepayan. Telipok dan Tuaran lebih jauh lagi di sepanjang Jalan Tuaran.",
+        "Likas ialah tempat singgah yang paling sesuai untuk sesiapa di sebelah Jalan Tuaran, Kota Kinabalu. Cawangan selatan kami di Putatan dan Kepayan lebih jauh, dan Telipok serta Tuaran ialah cawangan seterusnya di sepanjang jalan itu. Kalau urusan anda sekitar Taman Public dan Kampung Likas, inilah cawangan yang patut anda guna."
+      ]
+    },
+    "kepayan": {
+      "area": "Kepayan, Kota Kinabalu",
+      "intro": "Speedy Car Wash Kepayan ialah cuci kereta pandu lalu di Jalan Kepayan, Kampung Ganang, bahagian selatan Kota Kinabalu. Cuci dari RM9 dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam. Telefon cawangan ini di {phone}.",
+      "paragraphs": [
+        "Cawangan Kepayan ada di Jalan Kepayan, Kampung Ganang, poskod 88100, di selatan Kota Kinabalu. Inilah cawangan kami yang paling dekat dengan Putatan, jadi pemandu di bahagian bandar ini ada dua cawangan Speedy dalam jarak yang singkat.",
+        "Kepayan berkongsi satu talian telefon dengan Putatan, {phone}. Bila menelefon, sebut anda bertanya tentang Kepayan supaya jawapannya untuk cawangan yang betul. Selepas Putatan, cawangan terdekat ialah Penampang, kemudian Likas di Jalan Tuaran.",
+        "Caranya sama seperti di cawangan lain: pandu masuk, duduk dalam kereta dan biarkan conveyor siapkan cucian. Kereta rendah tiada masalah kerana flat conveyor kami. Kepayan tiada Laluan Ekspres, yang hanya ada di Likas.",
+        "Kepayan, Putatan dan Penampang membentuk satu kumpulan yang rapat di selatan, jadi anda boleh pilih mana yang paling mudah dituju pada hari itu. Harga dan waktu operasi sama di semua cawangan. Kepayan paling sesuai kalau laluan anda melalui Jalan Kepayan atau Kampung Ganang."
+      ]
+    },
+    "tuaran": {
+      "area": "Tuaran, Sabah",
+      "intro": "Speedy Car Wash Tuaran ialah cuci kereta pandu lalu di Kampung Berungis, Jalan Tuaran, di bandar Tuaran, utara Kota Kinabalu. Cuci dari RM9 dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam. Telefon cawangan ini di {phone}.",
+      "paragraphs": [
+        "Tuaran ialah cawangan kami yang paling utara. Alamatnya Kampung Berungis, Jalan Tuaran, 89200 Tuaran, bermakna ia berada di bandar Tuaran sendiri dan bukan di Kota Kinabalu. Kalau anda tinggal di kawasan Tuaran, anda tidak perlu memandu turun ke bandar untuk cuci kereta pandu lalu.",
+        "Tuaran dan Telipok berkongsi satu talian telefon, {phone}, jadi sebut cawangan mana yang anda mahu semasa menelefon. Telipok dan Likas sama-sama di Jalan Tuaran, lebih dekat dengan bandar, manakala cawangan kami yang lain berada di selatan Kota Kinabalu.",
+        "Memandangkan inilah cawangan yang paling jauh dari bandar, rancang perjalanan anda mengikut waktu kami: buka setiap hari 8 pagi hingga 8 malam. Cucian sama sahaja, pandu lalu lebih kurang 4 minit, dengan flat conveyor yang boleh terima kereta rendah. Tiada Laluan Ekspres di sini kerana ia hanya ada di Likas.",
+        "Kalau anda kerap berulang-alik antara Tuaran dan bandar, anda boleh cuci di mana-mana hujung. Telipok dan Likas ialah cawangan seterusnya di Jalan Tuaran ke arah selatan, jadi ada tiga cawangan Speedy di laluan yang sama. Itu menjadikan cawangan Tuaran titik mula untuk seluruh laluan utara."
+      ]
+    },
+    "penampang": {
+      "area": "Penampang, Kota Kinabalu",
+      "intro": "Speedy Car Wash Penampang ialah cuci kereta pandu lalu di KM 7, Jalan Penampang, Penampang, Kota Kinabalu. Cuci dari RM9 dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam. Telefon cawangan ini di {phone}.",
+      "paragraphs": [
+        "Penampang terletak di KM 7, Jalan Penampang, poskod 88300, dan melayani daerah Penampang. Senarai Google kami untuk cawangan ini menunjukkan {rating} bintang daripada {reviews} ulasan.",
+        "Penampang berkongsi satu talian telefon dengan Likas, {phone}, jadi sebut cawangan mana yang anda maksudkan bila menelefon. Kepayan ialah cawangan lain yang paling dekat, kemudian Putatan dan Likas, dan bandar Tuaran paling jauh.",
+        "Pandu masuk di KM 7, duduk dalam kereta dan mesin akan siapkan cucian dalam lebih kurang 4 minit. Mahu bahagian dalam kereta dibersihkan juga? Tambah vakum. Laluan Ekspres hanya ada di Likas, jadi Penampang menggunakan cuci pandu lalu biasa.",
+        "Penampang ialah pilihan yang sesuai kalau anda tinggal atau bekerja di daerah Penampang, atau di sepanjang KM 7 sendiri. Cawangan selatan yang lain, Kepayan dan Putatan, hanya sekejap memandu, manakala Likas, yang berkongsi talian telefon dengan anda, terletak di seberang bandar di Jalan Tuaran."
+      ]
+    },
+    "telipok": {
+      "area": "Telipok, Kota Kinabalu",
+      "intro": "Speedy Car Wash Telipok ialah cuci kereta pandu lalu di jalan Tuaran-Kota Kinabalu, Telipok, utara bandar Kota Kinabalu. Cuci dari RM9 dan siap lebih kurang 4 minit, anda terus duduk dalam kereta. Kami buka setiap hari 8 pagi hingga 8 malam. Telefon {phone}.",
+      "paragraphs": [
+        "Telipok terletak di jalan Tuaran ke Kota Kinabalu, poskod 88450, di utara bandar. Ia di lebuh Jalan Tuaran yang sama dengan cawangan Likas, jadi inilah cawangan Speedy paling dekat untuk pemandu di Telipok.",
+        "Kami belum menanda lokasi tepat Telipok pada halaman ini, jadi tiada peta terbenam atau butang Waze di sini. Gunakan butang Google Maps di atas, dan telefon {phone} sebelum bertolak kalau anda tidak pasti di mana mahu masuk.",
+        "Telipok berkongsi satu talian telefon dengan Tuaran, jadi sebut anda bertanya tentang Telipok. Cucian sama seperti di tempat lain, pandu lalu lebih kurang 4 minit, dengan flat conveyor yang sesuai untuk kereta rendah. Laluan Ekspres hanya ada di Likas, yang juga di Jalan Tuaran.",
+        "Telipok terletak di Jalan Tuaran, utara bandar, dan melayani pemandu di kawasan ini yang jika tidak akan ke Likas atau Tuaran. Harga, waktu dan cucian sama seperti di setiap cawangan Speedy lain, jadi yang berbeza hanyalah jarak yang anda pandu."
+      ],
+      "nearbyOrder": [
+        "likas",
+        "tuaran",
+        "penampang",
+        "kepayan",
+        "putatan"
+      ],
+      "whereA": "{address}, di utara bandar. Kami belum ada pin peta untuk cawangan ini, jadi gunakan butang Google Maps di halaman ini, atau telefon {phone} kalau anda perlukan bantuan mencari kami."
+    }
+  }
+}

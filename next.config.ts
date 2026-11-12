@@ -11,7 +11,14 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async redirects() {
-    return [{ source: "/homepage-1/", destination: "/", permanent: true }];
+    return [
+      { source: "/homepage-1/", destination: "/", permanent: true },
+      { source: "/homepage-2/", destination: "/", permanent: true },
+      { source: "/services_group/steps/", destination: "/services/", permanent: true },
+      { source: "/services/756/", destination: "/outlets/putatan/", permanent: true },
+      { source: "/privacy-policy-2/", destination: "/privacy/", permanent: true },
+      { source: "/feed/", destination: "/blog/", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

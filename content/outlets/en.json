@@ -1,0 +1,147 @@
+{
+  "ui": {
+    "eyebrow": "Speedy Car Wash {name}",
+    "h1": "Car wash in {area}, open daily 8AM to 8PM",
+    "title": "Car Wash in {area} from RM9",
+    "description": "Drive-thru car wash in {area} from RM9. Open daily 8AM to 8PM, about 4 minutes in your car. Call {phone}.",
+    "factsTitle": "Speedy Car Wash {name} at a glance",
+    "hoursValue": "Daily, 8AM to 8PM",
+    "photoAlt": "Speedy Car Wash {name} drive-thru outlet, {address}",
+    "mapTitle": "Map of Speedy Car Wash {name}",
+    "aboutTitle": "About the {name} outlet",
+    "pricesTitle": "Prices at {name}",
+    "pricesIntro": "These are the standard Speedy prices. A small car is a sedan or compact, like a Toyota Vios. A big car is an MPV, 4WD or SUV, like a Toyota Hilux.",
+    "normalWash": "Normal Wash",
+    "rainbowWash": "Rainbow Wash",
+    "vacuum": "Vacuum",
+    "small": "Small car",
+    "big": "Big car",
+    "getTitle": "What you get at {name}",
+    "get": [
+      {
+        "h": "Drive-thru wash",
+        "p": "Drive in, stay in your car and the machine does the work in about 4 minutes."
+      },
+      {
+        "h": "Rainbow Shampoo",
+        "p": "Imported shampoo with added wax, in red, blue and yellow. The paint comes out shinier and smoother, and the colours do not stain."
+      },
+      {
+        "h": "Flat conveyor",
+        "p": "The first in Malaysia. It takes all types of cars, including low-chassis ones."
+      },
+      {
+        "h": "Vacuum",
+        "p": "Seats vacuumed, carpet, windows and dashboard cleaned, then the car is dried and the tyres waxed."
+      },
+      {
+        "h": "Add-ons",
+        "p": "Water coating, tyre wax, body wax, polish and anti-bacteria fogging are on the price list. For bigger jobs, call {phone} first to check that {name} can do it that day."
+      }
+    ],
+    "getExpress": {
+      "h": "Express Lane",
+      "p": "Drive up when you are in a hurry and the car is sparkling within minutes. Only Likas has it."
+    },
+    "expressBadge": "Express Lane available",
+    "nearbyIntro": "Distances are straight-line from {name}, not driving distance.",
+    "nearbyNoDist": "We have not pinned {name} on the map yet, so no distances are shown.",
+    "kmAway": "about {km} km away",
+    "viewOutlet": "See this outlet",
+    "faq": [
+      {
+        "q": "How much is a car wash at Speedy Car Wash {name}?",
+        "a": "A normal drive-thru wash is {normalSmall} for a small car and {normalBig} for a big car. Rainbow Wash with colour shampoo is {rainbowSmall} and {rainbowBig}. A vacuum is {vacSmall} for a small car and {vacBig} for a big car."
+      },
+      {
+        "q": "What time is {name} open, and how long does a wash take?",
+        "a": "{name} is open every day from 8AM to 8PM. The drive-thru wash takes about 4 minutes and you stay in your car. Vacuum and add-ons are priced separately. Before a public holiday visit, call {phone} to check."
+      },
+      {
+        "q": "Can I bring a low car to {name}?",
+        "a": "Yes. Speedy was the first in Malaysia to use the flat conveyor, which takes all types of cars, including those with a low chassis."
+      },
+      {
+        "q": "What number do I call for {name}, and can I WhatsApp?",
+        "a": "Call {phone} for this outlet. {sisterLine} For general questions you can WhatsApp customer service on {wa}. That number is for WhatsApp only, not for calls."
+      }
+    ],
+    "faqSister": "That line is shared with {sister}, so say you are asking about {name}.",
+    "faqExpressQ": "Is there an Express Lane at {name}?",
+    "faqExpressYes": "Yes. {name} is the only Speedy outlet with an Express Lane. Drive up to it when you are in a hurry and the car is done within minutes.",
+    "faqExpressNo": "No. The Express Lane is only at our Likas outlet. {name} has the standard drive-thru wash, which takes about 4 minutes.",
+    "faqExpressNoDist": "No. The Express Lane is only at our Likas outlet, about {likasKm} km from {name} in a straight line. {name} has the standard drive-thru wash, which takes about 4 minutes.",
+    "faqWhereQ": "Where exactly is Speedy Car Wash {name}?",
+    "faqWhereA": "{address}. Tap the Google Maps or Waze button on this page for directions. The nearest other Speedy outlet is {nearest}, about {nearestKm} km away in a straight line."
+  },
+  "outlets": {
+    "putatan": {
+      "area": "Putatan, Kota Kinabalu",
+      "intro": "Speedy Car Wash Putatan is a drive-thru car wash at Mile 7, Jalan Putatan, in the south of Kota Kinabalu. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM. Call this outlet on {phone}.",
+      "paragraphs": [
+        "You will find the Putatan outlet at Mile 7 on Jalan Putatan, in Kampung Pasir Putih, under postcode 88100. That is the southern side of Kota Kinabalu, so it suits drivers who live or work around Putatan and want a quick wash without heading into town.",
+        "Putatan and Kepayan share one call line, {phone}, so mention which branch you mean when you ring. Of our other outlets, Kepayan is the nearest to Putatan, with Penampang next. Likas is a longer drive up Jalan Tuaran, and Tuaran town is the furthest.",
+        "Start with the standard drive-thru wash, or pick the Rainbow Wash if you like the colour shampoo and the extra wax in it. Vacuum is a separate service for small and big cars. There is no Express Lane at Putatan, since that lane is only at Likas.",
+        "If you are choosing between outlets, think about where your day takes you. Putatan works best when you are already in the south, close to Kepayan and not far from Penampang. Drivers on the Jalan Tuaran side, whether in Likas, Telipok or Tuaran, have outlets of their own, so there is no need to cross the city."
+      ]
+    },
+    "likas": {
+      "area": "Likas, Kota Kinabalu",
+      "intro": "Speedy Car Wash Likas is a drive-thru car wash at Lot 452, Taman Public, Jalan Tuaran, in north Kota Kinabalu. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM, and Likas has our Express Lane. Call {phone}.",
+      "paragraphs": [
+        "Likas is on Jalan Tuaran, the road that runs north out of the city. The address is Lot 452, Taman Public, Kampung Likas, 88450 Kota Kinabalu. If you are heading toward Telipok or Tuaran, you will be driving along the same road.",
+        "This is the only Speedy outlet with an Express Lane. It is there for drivers who need the car clean fast and cannot spare long. When you are not in a rush, the normal drive-thru wash and the Rainbow Wash are here too.",
+        "Likas shares its call line, {phone}, with Penampang, so say which outlet you are asking about. Penampang is the closest of our other outlets, with Kepayan after it. Telipok and Tuaran are further along Jalan Tuaran.",
+        "Likas is the natural stop for anyone on the Jalan Tuaran side of Kota Kinabalu. Our south outlets at Putatan and Kepayan are further away, and Telipok and Tuaran are the next ones up the road. If your errands keep you around Taman Public and Kampung Likas, this is the one to use."
+      ]
+    },
+    "kepayan": {
+      "area": "Kepayan, Kota Kinabalu",
+      "intro": "Speedy Car Wash Kepayan is a drive-thru car wash on Jalan Kepayan, Kampung Ganang, in the south of Kota Kinabalu. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM. Call this outlet on {phone}.",
+      "paragraphs": [
+        "Our Kepayan outlet is on Jalan Kepayan in Kampung Ganang, postcode 88100, in the south of Kota Kinabalu. It is the closest of our outlets to Putatan, so drivers in this corner of town have two Speedy outlets within a short drive.",
+        "Kepayan shares one call line with Putatan, {phone}. When you ring, say you are asking about Kepayan so the answer is for the right branch. After Putatan, the closest outlet is Penampang, and Likas, on Jalan Tuaran, comes after that.",
+        "The routine is the same as at our other outlets: drive in, stay in the car and let the conveyor do the wash. Low cars are fine because of the flat conveyor. Kepayan does not have the Express Lane, which is only at Likas.",
+        "Kepayan, Putatan and Penampang make a tight group in the south, so you can pick whichever is easiest to reach on the day. The prices and opening hours are the same at all of them. Kepayan suits you best if your route runs along Jalan Kepayan or through Kampung Ganang."
+      ]
+    },
+    "tuaran": {
+      "area": "Tuaran, Sabah",
+      "intro": "Speedy Car Wash Tuaran is a drive-thru car wash at Kampung Berungis, Jalan Tuaran, in Tuaran town north of Kota Kinabalu. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM. Call this outlet on {phone}.",
+      "paragraphs": [
+        "Tuaran is our northernmost outlet. The address is Kampung Berungis, Jalan Tuaran, 89200 Tuaran, which puts it in Tuaran town itself rather than in Kota Kinabalu. If you live in the Tuaran area, you do not have to drive down to the city for a drive-thru wash.",
+        "Tuaran and Telipok share one call line, {phone}, so mention which branch you want when you ring. Telipok and Likas are both on Jalan Tuaran, closer to the city, and our other outlets are in the south of Kota Kinabalu.",
+        "Because this is the outlet furthest from the city, plan your trip around our hours: open daily 8AM to 8PM. The wash itself is the same drive-thru, about 4 minutes, on the flat conveyor that handles low cars. There is no Express Lane here, since that is only at Likas.",
+        "If you drive between Tuaran and the city often, you can wash at either end. Telipok and Likas are the next outlets along Jalan Tuaran as you head south, so there are three Speedy outlets on that one corridor. That makes the Tuaran outlet the starting point for the whole northern run."
+      ]
+    },
+    "penampang": {
+      "area": "Penampang, Kota Kinabalu",
+      "intro": "Speedy Car Wash Penampang is a drive-thru car wash at KM 7, Jalan Penampang, in Penampang, Kota Kinabalu. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM. Call this outlet on {phone}.",
+      "paragraphs": [
+        "Penampang sits at KM 7 on Jalan Penampang, postcode 88300, and it serves the Penampang district. Our Google listing for this outlet shows {rating} stars from {reviews} reviews.",
+        "Penampang shares one call line with Likas, {phone}, so say which outlet you mean when you ring. Kepayan is the closest of our other outlets, then Putatan and Likas, and Tuaran town is the furthest.",
+        "Drive in at KM 7, stay in the car and the machine finishes the wash in about 4 minutes. Want the inside done as well? Add a vacuum. The Express Lane is a Likas-only feature, so Penampang runs the standard drive-thru wash.",
+        "Penampang is the one to choose if you live or work in the Penampang district, or somewhere along KM 7 itself. The other southern outlets, Kepayan and Putatan, are a short drive away, while Likas, which shares your call line, is across town on Jalan Tuaran."
+      ]
+    },
+    "telipok": {
+      "area": "Telipok, Kota Kinabalu",
+      "intro": "Speedy Car Wash Telipok is a drive-thru car wash on the Jalan Tuaran-Kota Kinabalu road in Telipok, north of Kota Kinabalu city. A wash starts from RM9 and takes about 4 minutes while you stay in your car. We are open daily 8AM to 8PM. Call {phone}.",
+      "paragraphs": [
+        "Telipok is on the Tuaran to Kota Kinabalu road, postcode 88450, north of the city. That is the same Jalan Tuaran stretch as our Likas outlet, so it is the closest Speedy outlet for drivers in Telipok.",
+        "We have not pinned the exact spot of Telipok on this page, so there is no embedded map or Waze button here. Use the Google Maps button above, and call {phone} before you set off if you are unsure where to turn in.",
+        "Telipok shares one call line with Tuaran, so say you are asking about Telipok. The wash is the same drive-thru as everywhere else, about 4 minutes, on the flat conveyor that suits low cars. The Express Lane is only at Likas, which is also on Jalan Tuaran.",
+        "Telipok sits on Jalan Tuaran, north of the city, and covers drivers in this area who would otherwise go to Likas or Tuaran. Prices, hours and the wash itself are the same as at every other Speedy outlet, so the only thing that changes is how far you drive."
+      ],
+      "nearbyOrder": [
+        "likas",
+        "tuaran",
+        "penampang",
+        "kepayan",
+        "putatan"
+      ],
+      "whereA": "{address}, north of the city. We have no map pin for this outlet yet, so use the Google Maps button on this page, or call {phone} if you need help finding us."
+    }
+  }
+}

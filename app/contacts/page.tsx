@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -8,9 +9,10 @@ import { getContent } from "@/lib/content";
 import { callLines } from "@/lib/phones";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Car Wash Sabah: WhatsApp & Phone",
   description:
-    "Contact Speedy Car Wash Sabah by WhatsApp, phone, email or Facebook, or send us an enquiry. Open daily 8AM to 8PM.",
+    "Reach Speedy Car Wash by WhatsApp 016-583 5885, outlet phone or email. Open daily 8AM to 8PM across 6 outlets in Sabah.",
+  alternates: alternatesFor("en", { en: "/contacts/" }),
 };
 
 function FacebookMark() {

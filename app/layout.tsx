@@ -6,6 +6,8 @@ import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import { callLines } from "@/lib/phones";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -23,7 +25,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://speedycarwash.com.my"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Speedy Car Wash Sabah | Auto Drive-Thru Car Wash from RM9",
     template: "%s | Speedy Car Wash Sabah",
@@ -33,8 +35,10 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Speedy Car Wash",
     locale: "en_MY",
+    alternateLocale: ["ms_MY"],
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -55,6 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},3000)", }} />
       </head>
       <body className="pb-action-bar flex min-h-dvh flex-col">
+        <JsonLd data={[organizationSchema(settings), websiteSchema()]} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:font-bold"

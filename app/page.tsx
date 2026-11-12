@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { getContent } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { TrustStrip } from "@/components/home/TrustStrip";
@@ -10,6 +12,10 @@ import { AppSection } from "@/components/home/AppSection";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { findPrice, startingPrice } from "@/components/home/data";
 import { callLines } from "@/lib/phones";
+
+export const metadata: Metadata = {
+  alternates: alternatesFor("en", { en: "/", ms: "/ms/" }),
+};
 
 export default async function Home() {
   const { settings, outlets, prices, services, reviews } = await getContent();

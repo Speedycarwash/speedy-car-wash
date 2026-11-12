@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import Image from "next/image";
 import { MessageCircle, MapPin } from "lucide-react";
 import { getContent } from "@/lib/content";
@@ -14,9 +15,10 @@ import { SizeGuide } from "@/components/pricing/SizeGuide";
 import { callLines } from "@/lib/phones";
 
 export const metadata: Metadata = {
-  title: "Services & Prices",
+  title: "Car Wash Prices in Sabah from RM9",
   description:
-    "Speedy Car Wash drive-thru prices in Sabah: car wash from RM9, plus vacuum, motor wash, wax, polish and more. Find your car size and see the price.",
+    "Drive-thru car wash from RM9 (small car) and RM11 (big car). Rainbow wash, vacuum, motor wash, wax and polish prices at 6 Sabah outlets.",
+  alternates: alternatesFor("en", { en: "/services/", ms: "/ms/harga/" }),
 };
 
 const ORDER: { id: PriceCategory; label: string }[] = [
