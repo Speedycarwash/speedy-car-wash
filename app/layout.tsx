@@ -46,10 +46,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { settings, outlets } = await getContent();
 
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available so reveal-on-scroll can hide items before animating them. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},3000)", }} />
       </head>
       <body className="pb-action-bar flex min-h-dvh flex-col">
         <a

@@ -198,6 +198,7 @@ export function ContactForm({
             type="checkbox"
             required
             className="mt-0.5 size-6 shrink-0 cursor-pointer accent-brand"
+            defaultChecked={values.consent === "on"}
             {...fieldProps("consent")}
           />
           <span>

@@ -103,7 +103,11 @@ export default async function ContactsPage() {
       <Section
         eyebrow="Send an enquiry"
         title="Ask us anything"
-        intro="Fill in the form and we will reply. For the quickest answer, use WhatsApp."
+        intro={
+          process.env.SUPABASE_URL
+            ? "Fill in the form and we will reply. For the quickest answer, use WhatsApp."
+            : "Fill in the form and tap send. Your message opens in WhatsApp, ready to send to our team."
+        }
       >
         <div className="max-w-2xl">
           <ContactForm

@@ -107,9 +107,12 @@ export async function getContent(): Promise<SiteContent> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return FALLBACK;
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    console.warn("[content] SUPABASE_URL/SUPABASE_ANON_KEY not set; serving fallback content");
+    return FALLBACK;
+  }
 
   try {
     const db = createClient(url, key, { auth: { persistSession: false } });

@@ -1,5 +1,6 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import { getContent } from "@/lib/content";
 
@@ -11,7 +12,7 @@ export type ContactState = {
   message?: string;
   fieldErrors?: Partial<Record<ContactField, string>>;
   /** Echoed back on failure so the form keeps what the visitor typed. */
-  values?: Partial<Record<"name" | "phone" | "email" | "outlet" | "message", string>>;
+  values?: Partial<Record<"name" | "phone" | "email" | "outlet" | "message" | "consent", string>>;
   /** Set on a delivery failure so the UI can point to WhatsApp. */
   whatsappUrl?: string;
 };
@@ -60,6 +61,8 @@ export async function submitEnquiry(
     fieldErrors.phone = `Please enter a phone number between ${LIMITS.phone.min} and ${LIMITS.phone.max} characters.`;
   else if (!/^[0-9+()\-\s.]+$/.test(phone))
     fieldErrors.phone = "Phone numbers can only include digits, spaces, + and -.";
+  else if (phone.replace(/\D/g, "").length < 6)
+    fieldErrors.phone = "Please enter a valid phone number.";
 
   if (email) {
     if (email.length > LIMITS.email.max)
@@ -82,7 +85,7 @@ export async function submitEnquiry(
       status: "error",
       message: "Please check the highlighted fields and try again.",
       fieldErrors,
-      values: { name, phone, email, outlet: outletValue, message },
+      values: { name, phone, email, outlet: outletValue, message, consent: consent ? "on" : "" },
     };
   }
 
@@ -91,14 +94,23 @@ export async function submitEnquiry(
     message:
       "Sorry, we couldn't send your enquiry just now. Please message us on WhatsApp instead and we will help you there.",
     whatsappUrl: settings.whatsappUrl,
-    values: { name, phone, email, outlet: outletValue, message },
+    values: { name, phone, email, outlet: outletValue, message, consent: "on" },
   };
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
   if (!url || !key) {
-    console.error("[contacts] Supabase env vars are missing; enquiry not stored.");
-    return failure;
+    // No database configured yet: hand the enquiry to WhatsApp, pre-filled.
+    const lines = [
+      "Hi Speedy Car Wash, I have an enquiry.",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      email ? `Email: ${email}` : "",
+      outletMatch ? `Outlet: ${outletMatch.name}` : "",
+      "",
+      message,
+    ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""));
+    redirect(`${settings.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`);
   }
 
   try {

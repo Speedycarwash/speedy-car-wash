@@ -79,8 +79,43 @@ create policy "public read" on public.promotions for select to anon, authenticat
 create policy "public read" on public.reviews for select to anon, authenticated using (true);
 create policy "public read" on public.settings for select to anon, authenticated using (true);
 
+-- New Supabase tables get no automatic API grants: grant read explicitly.
+revoke all on public.outlets, public.service_prices, public.service_info,
+              public.promotions, public.reviews, public.settings from anon, authenticated;
+grant select on public.outlets, public.service_prices, public.service_info,
+                public.promotions, public.reviews, public.settings to anon, authenticated;
+
 -- Visitors may submit an enquiry but never read, update or delete enquiries.
 create policy "anon insert enquiry" on public.enquiries for insert to anon with check (true);
 
 revoke all on public.enquiries from anon, authenticated;
 grant insert (name, phone, email, outlet, message) on public.enquiries to anon;
+
+-- Abuse protection (also covers direct REST calls with the public anon key).
+alter table public.enquiries
+  add constraint enquiries_phone_format check (
+    phone ~ '^[-0-9+().[:space:]]+$'
+    and length(regexp_replace(phone, '[^0-9]', '', 'g')) between 6 and 15),
+  add constraint enquiries_email_format check (
+    email is null or email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$');
+
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create index if not exists enquiries_created_at_idx on public.enquiries (created_at);
+
+create or replace function private.enquiries_throttle()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.enquiries
+      where created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'enquiry rate limit' using errcode = 'P0001';
+  end if;
+  if exists (select 1 from public.enquiries
+             where phone = new.phone and created_at > now() - interval '10 minutes') then
+    raise exception 'duplicate enquiry' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+
+create trigger enquiries_throttle before insert on public.enquiries
+  for each row execute function private.enquiries_throttle();
