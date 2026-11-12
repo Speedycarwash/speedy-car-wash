@@ -196,7 +196,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
               >
                 <Image
                   src={o.imageSrc}
-                  alt={`Speedy Car Wash ${o.name} outlet`}
+                  alt={`Speedy Car Wash ${o.name}: the drive-thru wash bay and price signboard`}
                   fill
                   sizes={
                     wide

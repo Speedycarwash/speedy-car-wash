@@ -76,7 +76,7 @@ export default async function ServicesPage() {
                 <div className="relative aspect-[16/10] md:aspect-auto md:min-h-80">
                   <Image
                     src={img(featured.image)}
-                    alt={`${featured.name} at Speedy Car Wash`}
+                    alt="Close-up of a car body covered in red, yellow and blue Rainbow Shampoo foam"
                     fill
                     sizes="(min-width: 768px) 45vw, 100vw"
                     className="object-cover"

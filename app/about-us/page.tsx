@@ -82,7 +82,7 @@ export default async function AboutPage() {
             >
               <Image
                 src={img("about-1")}
-                alt="Speedy Car Wash drive-thru car wash in Sabah"
+                alt="The Speedy Car Wash team together in a group photo"
                 fill
                 sizes="(min-width: 1024px) 280px, 45vw"
                 className="object-cover"
@@ -94,7 +94,7 @@ export default async function AboutPage() {
             >
               <Image
                 src={img("about-2")}
-                alt="Speedy Car Wash outlet in Sabah"
+                alt="Speedy Car Wash staff celebrating around a birthday cake"
                 fill
                 sizes="(min-width: 1024px) 280px, 45vw"
                 className="object-cover"
@@ -194,7 +194,7 @@ export default async function AboutPage() {
             Drive in at any of our outlets. We will take care of the rest.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href="/outlets">Find an outlet</Button>
+            <Button href="/outlets/">Find an outlet</Button>
             <Button href={settings.whatsappUrl} variant="ghost">
               Chat on WhatsApp
             </Button>
