@@ -1,0 +1,82 @@
+// LOCKED (SEO session). Shared UI labels for the bilingual SEO pages (outlet pages, blog, FAQ,
+// Malay hub). Page-specific copy lives in each page. Malay is everyday Malaysian Malay.
+import type { Lang } from "./seo";
+
+export const T = {
+  en: {
+    home: "Home",
+    outlets: "Outlets",
+    blog: "Blog",
+    faq: "FAQ",
+    prices: "Prices",
+    callOutlet: "Call this outlet",
+    whatsapp: "WhatsApp us",
+    whatsappCs: "WhatsApp customer service",
+    directions: "Directions",
+    googleMaps: "Google Maps",
+    waze: "Waze",
+    openDaily: "Open daily",
+    from: "from",
+    expressLane: "Express Lane",
+    otherOutlets: "Other Speedy outlets",
+    address: "Address",
+    hours: "Opening hours",
+    phone: "Phone",
+    readMore: "Read more",
+    minRead: "min read",
+    updated: "Updated",
+    questions: "Common questions",
+    relatedOutlets: "Nearest Speedy outlets",
+    seeAllPrices: "See all prices",
+    langSwitch: "Baca dalam Bahasa Melayu",
+  },
+  ms: {
+    home: "Utama",
+    outlets: "Cawangan",
+    blog: "Blog",
+    faq: "Soalan lazim",
+    prices: "Harga",
+    callOutlet: "Telefon cawangan ini",
+    whatsapp: "WhatsApp kami",
+    whatsappCs: "WhatsApp khidmat pelanggan",
+    directions: "Arah ke sini",
+    googleMaps: "Google Maps",
+    waze: "Waze",
+    openDaily: "Buka setiap hari",
+    from: "dari",
+    expressLane: "Laluan Ekspres",
+    otherOutlets: "Cawangan Speedy lain",
+    address: "Alamat",
+    hours: "Waktu operasi",
+    phone: "Telefon",
+    readMore: "Baca lagi",
+    minRead: "minit bacaan",
+    updated: "Dikemas kini",
+    questions: "Soalan lazim",
+    relatedOutlets: "Cawangan Speedy terdekat",
+    seeAllPrices: "Lihat semua harga",
+    langSwitch: "Read in English",
+  },
+} as const;
+
+export const t = (lang: Lang) => T[lang];
+
+/** Route map for the two languages (paths always end with "/"). */
+export const ROUTES = {
+  en: {
+    home: "/",
+    outlets: "/outlets/",
+    outlet: (slug: string) => `/outlets/${slug}/`,
+    prices: "/services/",
+    blog: "/blog/",
+    faq: "/faq/",
+  },
+  ms: {
+    home: "/ms/",
+    outlets: "/ms/cawangan/",
+    outlet: (slug: string) => `/ms/cawangan/${slug}/`,
+    prices: "/ms/harga/",
+    blog: "/ms/blog/",
+    faq: "/ms/soalan-lazim/",
+  },
+} as const;
