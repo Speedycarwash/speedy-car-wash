@@ -141,7 +141,7 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
           </p>
           <h1
             id="arrive-title"
-            className="text-[clamp(3.6rem,15vw,9.5rem)] font-black leading-[0.86] tracking-[-0.02em] [text-shadow:0_4px_30px_rgb(11_26_58/0.35)]"
+            className="text-[clamp(3.6rem,min(15vw,17svh),9.5rem)] font-black leading-[0.86] tracking-[-0.02em] [text-shadow:0_4px_30px_rgb(11_26_58/0.35)]"
           >
             <span className="block overflow-hidden pb-1">
               <span data-intro="line" className="block">Fast, cheap</span>
@@ -178,7 +178,7 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
         {/* Subject plane: the dusty car, anchored to the lane by its bottom edge */}
         <div
           data-l="car"
-          className="absolute bottom-[9svh] left-1/2 w-[118vw] max-w-none origin-bottom -translate-x-1/2 sm:w-[90vw] md:bottom-[-4svh] md:left-[64%] md:w-[min(60vw,1060px)]"
+          className="absolute bottom-[9svh] left-1/2 w-[118vw] max-w-none origin-bottom -translate-x-1/2 sm:w-[90vw] md:bottom-[1svh] md:w-[80vw] lg:bottom-[-9svh] lg:left-[68%] lg:w-[54vw] xl:bottom-[-4svh] xl:left-[64%] xl:w-[min(60vw,1060px)]"
         >
           <div data-intro="car">
             <Image
@@ -187,7 +187,7 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
               width={1600}
               height={1067}
               preload
-              sizes="(min-width: 768px) 62vw, 118vw"
+              sizes="(min-width: 1024px) 60vw, (min-width: 768px) 80vw, 118vw"
               className="h-auto w-full drop-shadow-[0_30px_30px_rgb(6_12_29/0.45)]"
             />
           </div>

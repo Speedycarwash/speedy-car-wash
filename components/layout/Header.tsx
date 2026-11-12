@@ -61,7 +61,7 @@ export function Header({ logoSrc, callLines }: Props) {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -89,7 +89,7 @@ export function Header({ logoSrc, callLines }: Props) {
           </CallChooser>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -104,7 +104,7 @@ export function Header({ logoSrc, callLines }: Props) {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-deep px-4 pb-28 pt-4 lg:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-deep px-4 pb-28 pt-4 xl:hidden"
       >
         <ul className="flex flex-col">
           {NAV.map((n) => (
