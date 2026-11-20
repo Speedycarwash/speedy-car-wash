@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Archivo, Barlow_Condensed } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -13,13 +13,13 @@ import "./globals.css";
 const barlow = Barlow_Condensed({
   variable: "--font-barlow",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["600", "700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-text",
   subsets: ["latin"],
   display: "swap",
 });
@@ -52,7 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lines = callLines(outlets);
 
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available so reveal-on-scroll can hide items before animating them. */}
         <script dangerouslySetInnerHTML={{ __html:

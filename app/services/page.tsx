@@ -41,6 +41,10 @@ export default async function ServicesPage() {
 
   const infos = [...services].sort((a, b) => a.sort - b.sort);
 
+  const featured = infos.find((s) => /rainbow/i.test(`${s.slug} ${s.name}`));
+  const rest = infos.filter((s) => s !== featured);
+  const lines = callLines(outlets);
+
   return (
     <>
       <PageHero
@@ -49,60 +53,62 @@ export default async function ServicesPage() {
         intro="Car wash from RM9. Check your car size, find your service, and know the price before you drive in."
       />
 
-      <Section
-        tone="white"
-        eyebrow="Car size guide"
-        title="Which size is your car?"
-        intro="Prices depend on your car size. Match your car below, then read the price list."
-      >
+      <Section tone="white" title="Which size is your car?" intro="Prices depend on your car size. Match your car below, then read the price list.">
         <SizeGuide />
       </Section>
 
-      <Section
-        tone="soft"
-        eyebrow="Price list"
-        title="Everything, with the price"
-        className="pt-16 md:pt-24"
-      >
+      <Section tone="deep" eyebrow="Price list" title="Everything, with the price">
         <CategoryNav items={groups.map(({ id, label }) => ({ id, label }))} />
-        <div className="space-y-12 md:space-y-14">
+        <div className="space-y-10 lg:block lg:columns-2 lg:gap-x-10 lg:space-y-0 [&>section]:lg:mb-14 [&>section]:lg:break-inside-avoid">
           {groups.map((g) => (
-            <PriceGroup
-              key={g.id}
-              id={g.id}
-              label={g.label}
-              items={g.items}
-              callLines={callLines(outlets)}
-            />
+            <PriceGroup key={g.id} id={g.id} label={g.label} items={g.items} callLines={lines} />
           ))}
         </div>
       </Section>
 
       {infos.length > 0 && (
-        <Section
-          tone="white"
-          eyebrow="Good to know"
-          title="What each service does"
-        >
-          <Reveal as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {infos.map((s) => (
-              <li
-                key={s.slug}
+        <Section tone="white" title="What each service does">
+          {featured && (
+            <Reveal className="mb-10 md:mb-14">
+              <article
                 data-reveal
-                className="overflow-hidden rounded-(--radius-card) bg-foam shadow-card ring-1 ring-brand-line"
+                className="ground-night relative overflow-hidden rounded-(--radius-card) md:grid md:grid-cols-[1fr_1.15fr]"
               >
-                <div className="relative aspect-[16/10] bg-brand-soft">
+                <div aria-hidden className="rainbow-bands absolute inset-x-0 top-0 z-10 h-2.5" />
+                <div className="relative aspect-[16/10] md:aspect-auto md:min-h-80">
+                  <Image
+                    src={img(featured.image)}
+                    alt="Close-up of a car body covered in red, yellow and blue Rainbow Shampoo foam"
+                    fill
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-6 pt-8 md:p-10">
+                  <h3 className="text-5xl md:text-7xl">{featured.name}</h3>
+                  <p className="mt-4 max-w-[52ch] text-lg text-white/85">{featured.description}</p>
+                </div>
+              </article>
+            </Reveal>
+          )}
+          <Reveal
+            as="ul"
+            className="grid list-none gap-x-12 md:grid-cols-2 [&>li]:border-t-[3px] [&>li]:border-dashed [&>li]:border-brand-ink/20"
+          >
+            {rest.map((s) => (
+              <li key={s.slug} data-reveal className="flex gap-4 py-5">
+                <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-brand-soft sm:size-24">
                   <Image
                     src={img(s.image)}
                     alt={`${s.name} at Speedy Car Wash`}
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="96px"
                     className="object-cover"
                   />
                 </div>
-                <div className="p-5">
-                  <h3 className="text-2xl">{s.name}</h3>
-                  <p className="mt-2 text-muted">{s.description}</p>
+                <div className="min-w-0">
+                  <h3 className="text-3xl">{s.name}</h3>
+                  <p className="mt-1 text-base text-muted">{s.description}</p>
                 </div>
               </li>
             ))}
@@ -110,24 +116,26 @@ export default async function ServicesPage() {
         </Section>
       )}
 
-      <Section tone="deep" align="center" title="Not sure which one fits your car?" intro="Message us and we will point you to the right service and price.">
-        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button
-            href={settings.whatsappUrl}
-            variant="sun"
-            icon={<MessageCircle aria-hidden className="size-5" />}
-          >
-            WhatsApp us
-          </Button>
-          <Button
-            href="/outlets/"
-            variant="ghost"
-            icon={<MapPin aria-hidden className="size-5" />}
-          >
-            Find an outlet
-          </Button>
+      <section className="ground-sun py-16 text-center sm:py-20 md:py-28">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="text-5xl sm:text-6xl md:text-7xl">Not sure which one fits your car?</h2>
+          <p className="mx-auto mt-5 max-w-[52ch] text-lg md:text-xl">
+            Message us and we will point you to the right service and price.
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button
+              href={settings.whatsappUrl}
+              variant="brand"
+              icon={<MessageCircle aria-hidden className="size-5" />}
+            >
+              WhatsApp us
+            </Button>
+            <Button href="/outlets/" variant="outline" icon={<MapPin aria-hidden className="size-5" />}>
+              Find an outlet
+            </Button>
+          </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

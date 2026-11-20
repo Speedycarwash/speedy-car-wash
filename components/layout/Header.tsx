@@ -37,9 +37,15 @@ export function Header({ logoSrc, callLines }: Props) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? "bg-brand-deep/95 shadow-card backdrop-blur" : "bg-transparent"
+        scrolled || open ? "bg-brand-deep shadow-card" : "bg-transparent"
       }`}
     >
+      <div
+        aria-hidden
+        className={`rainbow-bands absolute inset-x-0 bottom-0 h-1 transition-opacity duration-300 ${
+          scrolled || open ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20">
         <Link href="/" className="flex items-center gap-2" aria-label="Speedy Car Wash home">
           <Image
@@ -47,23 +53,23 @@ export function Header({ logoSrc, callLines }: Props) {
             alt=""
             width={44}
             height={44}
-            className="size-10 rounded-xl object-cover md:size-11"
-            priority
+            className="size-10 -rotate-3 rounded-xl object-cover shadow-card md:size-11"
+            preload
           />
-          <span className="font-display text-xl font-extrabold italic text-white md:text-2xl">
+          <span className="font-display text-2xl font-black italic leading-none tracking-tight text-white md:text-[1.7rem]">
             SPEEDY <span className="text-sun">CAR WASH</span>
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
-                  className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
-                    isActive(n.href) ? "bg-white/15 text-sun" : "text-white hover:text-sun"
+                  className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-[0.95rem] font-bold transition-colors duration-150 ${
+                    isActive(n.href) ? "bg-sun text-brand-ink" : "text-white hover:bg-white/12 hover:text-sun"
                   }`}
                 >
                   {n.label}
@@ -76,14 +82,14 @@ export function Header({ logoSrc, callLines }: Props) {
         <div className="flex items-center gap-2">
           <CallChooser
             lines={callLines}
-            className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-4 text-sm font-bold text-brand-ink transition-colors hover:bg-sun-deep md:inline-flex"
+            className="bevel hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-5 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />
             Call an outlet
           </CallChooser>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -98,7 +104,7 @@ export function Header({ logoSrc, callLines }: Props) {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-deep px-4 pb-28 pt-2 lg:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-deep px-4 pb-28 pt-4 xl:hidden"
       >
         <ul className="flex flex-col">
           {NAV.map((n) => (
@@ -107,7 +113,7 @@ export function Header({ logoSrc, callLines }: Props) {
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={`flex min-h-14 items-center font-display text-3xl font-extrabold italic ${
+                className={`flex min-h-16 items-center font-display text-4xl font-black italic ${
                   isActive(n.href) ? "text-sun" : "text-white"
                 }`}
               >

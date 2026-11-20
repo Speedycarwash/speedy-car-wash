@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Speedy Car Wash design tokens (LOCKED - shared by every page)
-   Brand: royal blue + sunny yellow + white foam, from the logo.
+   Speedy Car Wash design tokens (shared by every page)
+   Direction: "Drive-thru lane". Bright, fast, friendly, a bit cheeky.
+   Royal blue + sunny yellow + white foam from the logo, with the
+   red / yellow / blue Rainbow Shampoo used only where foam is.
    Use the Tailwind utilities these generate (bg-brand, text-ink,
    bg-sun, font-display, ...) - never raw hex in components.
    ============================================================ */
@@ -14,7 +16,10 @@
   --color-brand-line: #d4def7; /* borders on light surfaces */
   --color-sun: #ffd21f; /* CTA yellow - always ink text on it */
   --color-sun-deep: #f2b705; /* CTA hover */
+  --color-sun-soft: #fff4c2; /* pale yellow tint */
   --color-foam: #ffffff;
+  --color-paper: #fbfaf6; /* receipts and tickets */
+  --color-night: #060c1d; /* the tunnel with the lights down */
   --color-muted: #4a5878; /* secondary text on white (7:1) */
   --color-rain-red: #e63946;
   --color-rain-yellow: #ffd21f;
@@ -23,19 +28,26 @@
   --color-danger: #c62828;
 
   --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-text), system-ui, sans-serif;
 
   --radius-card: 1.25rem;
   --shadow-card: 0 1px 2px rgb(11 26 58 / 0.06), 0 8px 24px -8px rgb(11 26 58 / 0.18);
   --shadow-lift: 0 2px 4px rgb(11 26 58 / 0.08), 0 18px 40px -12px rgb(11 26 58 / 0.3);
+  --shadow-ticket: 0 2px 3px rgb(6 12 29 / 0.12), 0 30px 60px -20px rgb(6 12 29 / 0.55);
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-foam text-brand-ink font-sans antialiased;
@@ -45,21 +57,34 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-extrabold italic leading-[1.02] tracking-tight;
+    @apply font-display font-extrabold italic leading-[0.98] tracking-[-0.01em];
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-brand-ink);
+  }
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-brand);
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 2px;
   }
   :focus-visible {
     outline: 3px solid var(--color-sun);
     outline-offset: 3px;
     border-radius: 6px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  /* On yellow grounds the yellow ring would vanish: switch to ink. */
+  .ground-sun :focus-visible,
+  .bg-sun:focus-visible {
+    outline-color: var(--color-brand-ink);
   }
 }
 
@@ -69,18 +94,65 @@
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(22px);
   }
-  /* Home hero intro elements start hidden; HeroStage animates them in. */
-  .js [data-hero-fade],
-  .js [data-hero-line],
-  .js [data-hero-badge],
-  .js [data-hero-car] {
+  /* Home hero intro: hidden until the hero timeline plays it in. */
+  .js [data-intro] {
     opacity: 0;
   }
 }
 
-/* Utility: speed lines echoing the logo */
+/* ---------- Home scenes: pinned only when JS runs and motion is allowed ----------
+   Without JS or with reduced motion every scene is a normal, complete block. */
+.motion-only {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .motion-only {
+    display: block;
+  }
+  .js .static-only {
+    display: none;
+  }
+  .js .scene-hero {
+    height: 230svh;
+  }
+  .js .scene-foam {
+    height: 420svh;
+  }
+  .js .scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+/* ---------- Grounds: hard cuts, each one restates its ink ---------- */
+.ground-blue {
+  background: var(--color-brand);
+  color: #fff;
+}
+.ground-deep {
+  background: var(--color-brand-deep);
+  color: #fff;
+}
+.ground-sun {
+  background: var(--color-sun);
+  color: var(--color-brand-ink);
+}
+.ground-night {
+  background: var(--color-night);
+  color: #fff;
+}
+.ground-paper {
+  background: var(--color-paper);
+  color: var(--color-brand-ink);
+}
+
+/* ---------- Brand utilities ---------- */
+
+/* Speed lines echoing the logo */
 .speed-lines {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -88,8 +160,15 @@
     rgb(255 255 255 / 0.55) 10px 13px
   );
 }
+.speed-lines-ink {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    rgb(11 26 58 / 0.85) 10px 13px
+  );
+}
 
-/* Utility: the Rainbow Shampoo gradient (use only on Rainbow Wash UI) */
+/* The Rainbow Shampoo gradient (only where foam / Rainbow Wash is) */
 .rainbow-gradient {
   background-image: linear-gradient(
     100deg,
@@ -97,6 +176,68 @@
     var(--color-rain-yellow) 50%,
     var(--color-rain-blue)
   );
+}
+/* Three hard bands, red / yellow / blue: the brand's "foam stripe" */
+.rainbow-bands {
+  background-image: linear-gradient(
+    to right,
+    var(--color-rain-red) 0 33.34%,
+    var(--color-rain-yellow) 33.34% 66.67%,
+    var(--color-rain-blue) 66.67% 100%
+  );
+}
+
+/* The lane: a dashed road marking */
+.lane-dash {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 18px,
+    transparent 18px 32px
+  );
+}
+
+/* Ticket / receipt edges: a zigzag tear made with a mask, no images */
+.tear-bottom {
+  --tooth: 14px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth)
+      100%;
+}
+.tear-top {
+  --tooth: 14px;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth)
+      100%;
+}
+.tear-both {
+  --tooth: 14px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% /
+      var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / var(--tooth)
+      51% repeat-x;
+}
+
+/* Paper grain for receipts and tickets (very light) */
+.paper-grain {
+  background-image:
+    radial-gradient(rgb(11 26 58 / 0.035) 1px, transparent 1.2px),
+    radial-gradient(rgb(11 26 58 / 0.025) 1px, transparent 1.2px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* A chunky pressable surface: inner bottom bevel (edge light, not a hard drop) */
+.bevel {
+  box-shadow:
+    inset 0 -4px 0 rgb(11 26 58 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 10px 22px -10px rgb(11 26 58 / 0.45);
+}
+
+/* Big display numerals */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Leave room for the fixed mobile action bar so it never covers content */
@@ -107,4 +248,22 @@
   .pb-action-bar {
     padding-bottom: 0;
   }
+}
+
+/* The exit ticket pins on tablets and up only; phones get a normal block. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .js .scene-exit {
+    height: 175svh;
+  }
+  .js .scene-stage-md {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+/* Scrollbar, themed */
+html {
+  scrollbar-color: var(--color-brand) var(--color-brand-soft);
 }

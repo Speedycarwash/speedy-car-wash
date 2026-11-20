@@ -24,7 +24,10 @@ export default async function OutletsPage() {
         title="Our outlets"
         intro={`${outlets.length} drive-thru outlets across Sabah. ${settings.hours}.`}
       />
-      <Section tone="soft">
+      <Section
+        tone="white"
+        title={`${outlets.length} drive-thru outlets around Kota Kinabalu and Tuaran`}
+      >
         <OutletsExplorer outlets={views} />
       </Section>
     </>
