@@ -5,11 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV } from "@/lib/nav";
+import { currentLang, langPath } from "@/lib/lang-path";
 import type { CallLine } from "@/lib/types";
 import { CallChooser } from "./CallChooser";
 
 
 type Props = { logoSrc: string; callLines: CallLine[] };
+
+const LANGS = [
+  { code: "en", label: "EN", tag: "en", hreflang: "en-MY" },
+  { code: "ms", label: "BM", tag: "ms", hreflang: "ms-MY" },
+  { code: "zh", label: "中文", tag: "zh-Hans", hreflang: "zh-Hans-MY" },
+] as const;
 
 export function Header({ logoSrc, callLines }: Props) {
   const pathname = usePathname();
@@ -30,6 +37,8 @@ export function Header({ logoSrc, callLines }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const lang = currentLang(pathname);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href.replace(/\/$/, ""));
@@ -80,6 +89,34 @@ export function Header({ logoSrc, callLines }: Props) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex min-h-10 items-center rounded-full border-2 border-white/70 p-0.5 text-sm font-extrabold"
+          >
+            {LANGS.map((l) =>
+              lang === l.code ? (
+                <span
+                  key={l.code}
+                  aria-current="true"
+                  lang={l.tag}
+                  className="rounded-full bg-sun px-3 py-1 text-brand-ink"
+                >
+                  {l.label}
+                </span>
+              ) : (
+                <Link
+                  key={l.code}
+                  href={langPath(pathname, l.code)}
+                  hrefLang={l.hreflang}
+                  lang={l.tag}
+                  className="rounded-full px-3 py-1 text-white hover:text-sun"
+                >
+                  {l.label}
+                </Link>
+              ),
+            )}
+          </div>
           <CallChooser
             lines={callLines}
             className="bevel hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-5 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"

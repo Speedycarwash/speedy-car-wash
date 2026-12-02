@@ -11,11 +11,12 @@ import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { img, imgPosition } from "@/lib/images";
-import { ROUTES, t } from "@/lib/i18n";
+import { LANG_LABEL, ROUTES, t } from "@/lib/i18n";
 import { HREFLANG, alternatesFor, breadcrumbSchema, outletSchema, type Lang } from "@/lib/seo";
 import type { Outlet, ServicePrice, Settings } from "@/lib/types";
 import enCopy from "@/content/outlets/en.json";
 import msCopy from "@/content/outlets/ms.json";
+import zhCopy from "@/content/outlets/zh.json";
 
 type Vars = Record<string, string | number>;
 
@@ -70,6 +71,7 @@ interface CopyFile {
 const COPY: Record<Lang, CopyFile> = {
   en: enCopy as unknown as CopyFile,
   ms: msCopy as unknown as CopyFile,
+  zh: zhCopy as unknown as CopyFile,
 };
 
 /** Replace {token} placeholders. Unknown tokens are left as they are. */
@@ -90,18 +92,19 @@ export function outletMetadata(lang: Lang, outlet: Outlet): Metadata {
   const description = fill(ui.description, vars);
   const en = ROUTES.en.outlet(outlet.slug);
   const ms = ROUTES.ms.outlet(outlet.slug);
+  const zh = ROUTES.zh.outlet(outlet.slug);
   return {
     title,
     description,
-    alternates: alternatesFor(lang, { en, ms }),
+    alternates: alternatesFor(lang, { en, ms, zh }),
     openGraph: {
       siteName: "Speedy Car Wash",
       type: "website",
-      locale: lang === "ms" ? "ms_MY" : "en_MY",
+      locale: lang === "ms" ? "ms_MY" : lang === "zh" ? "zh_CN" : "en_MY",
       title,
       description,
-      url: lang === "ms" ? ms : en,
-      ...(lang === "ms"
+      url: lang === "ms" ? ms : lang === "zh" ? zh : en,
+      ...(lang !== "en"
         ? { images: [{ url: img(outlet.image), alt: `Speedy Car Wash ${outlet.name}` }] }
         : {}),
     },
@@ -161,7 +164,7 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
   const copy = perOutlet[outlet.slug];
   const L = t(lang);
   const R = ROUTES[lang];
-  const other: Lang = lang === "en" ? "ms" : "en";
+  const others = (["en", "ms", "zh"] as const).filter((l) => l !== lang);
   const path = R.outlet(outlet.slug);
 
   const nearby = nearbyOutlets(outlet, outlets, copy.nearbyOrder);
@@ -188,7 +191,7 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
     nearest: nearest ? nearest.outlet.name : "",
     nearestKm: nearest?.km != null ? nearest.km.toFixed(1) : "",
     sisterLine: sisters.length
-      ? fill(ui.faqSister, { sister: sisters.join(lang === "ms" ? " dan " : " and "), name: outlet.name })
+      ? fill(ui.faqSister, { sister: sisters.join(lang === "ms" ? " dan " : lang === "zh" ? "、" : " and "), name: outlet.name })
       : "",
   };
 
@@ -218,7 +221,7 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
     "rounded-(--radius-card) border border-brand-line bg-foam p-6 shadow-card";
 
   return (
-    <div lang={lang === "ms" ? "ms" : undefined}>
+    <div lang={lang === "en" ? undefined : lang === "zh" ? "zh-Hans" : lang}>
       <JsonLd
         data={[
           outletSchema(outlet, prices, path, lang),
@@ -235,14 +238,19 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
         title={fill(ui.h1, vars)}
         intro={fill(copy.intro, vars)}
       >
-        <Link
-          href={ROUTES[other].outlet(outlet.slug)}
-          hrefLang={HREFLANG[other]}
-          lang={other}
-          className="mt-6 inline-block text-sm font-semibold text-sun underline underline-offset-4"
-        >
-          {L.langSwitch}
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {others.map((o) => (
+            <Link
+              key={o}
+              href={ROUTES[o].outlet(outlet.slug)}
+              hrefLang={HREFLANG[o]}
+              lang={o}
+              className="inline-block text-sm font-semibold text-sun underline underline-offset-4"
+            >
+              {LANG_LABEL[o]}
+            </Link>
+          ))}
+        </div>
       </PageHero>
 
       <Section title={fill(ui.factsTitle, vars)}>

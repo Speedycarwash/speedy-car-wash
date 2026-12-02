@@ -22,8 +22,8 @@ export function abs(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-export type Lang = "en" | "ms";
-export const HREFLANG: Record<Lang, string> = { en: "en-MY", ms: "ms-MY" };
+export type Lang = "en" | "ms" | "zh";
+export const HREFLANG: Record<Lang, string> = { en: "en-MY", ms: "ms-MY", zh: "zh-Hans-MY" };
 
 /**
  * Metadata `alternates` for a page that may exist in both languages.
@@ -35,7 +35,7 @@ export function alternatesFor(
   paths: Partial<Record<Lang, string>>,
 ): NonNullable<Metadata["alternates"]> {
   const languages: Record<string, string> = {};
-  for (const lang of ["en", "ms"] as const) {
+  for (const lang of ["en", "ms", "zh"] as const) {
     const p = paths[lang];
     if (p) languages[HREFLANG[lang]] = abs(p);
   }
@@ -115,7 +115,7 @@ function offerCatalog(prices: ServicePrice[], lang: Lang): Json | undefined {
   if (!rows.length) return undefined;
   return {
     "@type": "OfferCatalog",
-    name: lang === "ms" ? "Harga cuci kereta" : "Car wash prices",
+    name: lang === "ms" ? "Harga cuci kereta" : lang === "zh" ? "洗车价格" : "Car wash prices",
     itemListElement: rows.map((p) => ({
       "@type": "Offer",
       price: p.amount,

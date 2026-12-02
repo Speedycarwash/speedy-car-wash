@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { AboutStats } from "@/components/outlets/AboutStats";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
+import { OUTLET_REVIEWS, REVIEWS_AS_OF, exactAverage } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
   title: "Drive-Thru Car Wash in Sabah Since 2015",
@@ -34,7 +35,13 @@ const values = [
 
 export default async function AboutPage() {
   const { settings, outlets } = await getContent();
-  const rounded = Math.round(settings.googleRating);
+  // Outlets with Google data, highest rating first (exact average breaks ties).
+  const ranked = outlets
+    .flatMap((outlet) => {
+      const reviews = OUTLET_REVIEWS[outlet.slug];
+      return reviews ? [{ outlet, reviews }] : [];
+    })
+    .sort((a, b) => exactAverage(b.reviews) - exactAverage(a.reviews));
 
   return (
     <>
@@ -155,59 +162,57 @@ export default async function AboutPage() {
         </Reveal>
       </Section>
 
-      <Section tone="white">
-        <div className="mx-auto max-w-2xl drop-shadow-[0_18px_24px_rgb(11_26_58/0.25)]">
-          <Reveal className="tear-both bg-paper paper-grain px-6 pb-14 pt-12 text-center sm:px-10">
-            <div data-reveal className="flex justify-center gap-1" aria-hidden>
-              {[1, 2, 3, 4, 5].map((n) => (
-                <Star
-                  key={n}
-                  className={`size-8 ${n <= rounded ? "fill-sun text-brand-ink" : "text-brand-line"}`}
-                />
-              ))}
-            </div>
-            <p
+      <Section
+        tone="white"
+        eyebrow="Google reviews"
+        title="Rated by customers, outlet by outlet"
+        intro={`Our ${ranked.length} outlets on Google, from the highest rating down. Ratings from Google Maps, ${REVIEWS_AS_OF}.`}
+      >
+        <Reveal as="ul" className="grid list-none gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {ranked.map(({ outlet, reviews }, i) => (
+            <li
+              key={outlet.slug}
               data-reveal
-              className="num mt-3 font-display text-8xl font-black italic leading-none text-brand"
+              className="drop-shadow-[0_14px_20px_rgb(11_26_58/0.22)]"
             >
-              {settings.googleRating.toFixed(1)}
-              <span className="sr-only"> out of 5 on Google</span>
-            </p>
-            <p data-reveal className="mt-3 text-base text-muted">
-              Rated on Google, based on {settings.googleReviewCount} reviews (Penampang outlet)
-            </p>
-            <div data-reveal className="mt-6 flex justify-center">
-              <Button
-                href={settings.googleReviewsUrl}
-                variant="outline"
-                icon={<ExternalLink className="size-5" aria-hidden />}
-              >
-                Read our Google reviews
-              </Button>
-            </div>
-            <div data-reveal className="mt-8 border-t-[3px] border-dashed border-brand-line pt-6">
-              <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-brand">
-                Reviews for our other outlets
-              </p>
-              <ul className="mt-4 flex list-none flex-wrap justify-center gap-3">
-                {outlets
-                  .filter((o) => o.slug !== "penampang")
-                  .map((o) => (
-                    <li key={o.slug}>
-                      <Button
-                        href={o.mapsUrl}
-                        variant="outline"
-                        icon={<ExternalLink className="size-4" aria-hidden />}
-                        aria-label={`Read Google reviews for the ${o.name} outlet`}
-                      >
-                        {o.name}
-                      </Button>
-                    </li>
+              <div className="tear-both bg-paper paper-grain relative px-6 pb-12 pt-9 text-center">
+                <p className="absolute left-5 top-4 font-display text-2xl font-extrabold italic leading-none text-brand">
+                  #{i + 1}
+                </p>
+                <h3 className="font-display text-4xl font-extrabold italic leading-none text-brand-ink">
+                  {outlet.name}
+                </h3>
+                <div className="mt-4 flex justify-center gap-1" aria-hidden>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      className={`size-6 ${
+                        n <= Math.round(reviews.rating) ? "fill-sun text-brand-ink" : "text-brand-line"
+                      }`}
+                    />
                   ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+                </div>
+                <p className="num mt-2 font-display text-7xl font-black italic leading-none text-brand">
+                  {reviews.rating.toFixed(1)}
+                  <span className="sr-only"> out of 5 on Google</span>
+                </p>
+                <p className="mt-3 text-base text-muted">
+                  Based on {reviews.count} Google reviews
+                </p>
+                <div className="mt-5 flex justify-center">
+                  <Button
+                    href={reviews.url}
+                    variant="outline"
+                    icon={<ExternalLink className="size-5" aria-hidden />}
+                    aria-label={`Read Google reviews for the ${outlet.name} outlet`}
+                  >
+                    Read reviews
+                  </Button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </Reveal>
       </Section>
 
       <section className="ground-night py-16 text-center sm:py-20 md:py-28">

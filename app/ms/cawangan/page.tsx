@@ -17,7 +17,7 @@ const { index } = ms;
 export const metadata: Metadata = {
   title: index.title,
   description: index.description,
-  alternates: alternatesFor("ms", { en: "/outlets/", ms: "/ms/cawangan/" }),
+  alternates: alternatesFor("ms", { en: "/outlets/", ms: "/ms/cawangan/", zh: "/zh/outlets/" }),
   openGraph: {
     images: [{ url: "/ms/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: cuci kereta pandu lalu di Sabah dari RM9" }],
     siteName: "Speedy Car Wash",

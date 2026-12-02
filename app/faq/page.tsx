@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "FAQ: Prices, Hours and How It Works",
   description:
     "Speedy Car Wash FAQ: prices from RM9, how long a wash takes, car sizes, Rainbow Shampoo, opening hours, outlets and member prices in Sabah.",
-  alternates: alternatesFor("en", { en: "/faq/", ms: "/ms/soalan-lazim/" }),
+  alternates: alternatesFor("en", { en: "/faq/", ms: "/ms/soalan-lazim/", zh: "/zh/faq/" }),
 };
 
 export default async function FaqPage() {

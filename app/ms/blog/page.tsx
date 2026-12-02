@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Petua dan Panduan Cuci Kereta",
   description:
     "Petua cuci kereta untuk pemandu Sabah: harga, saiz kereta, Syampu Pelangi dan banyak lagi daripada Speedy Car Wash.",
-  alternates: alternatesFor("ms", { en: "/blog/", ms: "/ms/blog/" }),
+  alternates: alternatesFor("ms", { en: "/blog/", ms: "/ms/blog/", zh: "/zh/blog/" }),
   openGraph: { locale: "ms_MY", images: [{ url: "/ms/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: cuci kereta pandu lalu di Sabah dari RM9" }] },
 };
 

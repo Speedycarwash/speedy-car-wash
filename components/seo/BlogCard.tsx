@@ -11,12 +11,14 @@ import type { Outlet } from "@/lib/types";
 const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   ms: ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"],
+  zh: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
 } as const;
 
 /** "2026-11-12" -> "12 Nov 2026" without touching Date (no clock reads on the server). */
 export function formatDate(iso: string, lang: Lang): string {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return iso;
+  if (lang === "zh") return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
   return `${Number(m[3])} ${MONTHS[lang][Number(m[2]) - 1] ?? m[2]} ${m[1]}`;
 }
 
@@ -70,7 +72,11 @@ export function OutletCard({ outlet, lang }: { outlet: Outlet; lang: Lang }) {
             {outlet.name}
           </h3>
           <p className="mt-1 text-sm text-muted">
-            {lang === "ms" ? `${L.openDaily}, 8 pagi hingga 8 malam` : `${L.openDaily}, 8AM to 8PM`}
+            {lang === "ms"
+              ? `${L.openDaily}, 8 pagi hingga 8 malam`
+              : lang === "zh"
+                ? `${L.openDaily}，早上 8 点至晚上 8 点`
+                : `${L.openDaily}, 8AM to 8PM`}
           </p>
           {outlet.expressLane && (
             <p className="mt-1 text-sm font-semibold text-brand">{L.expressLane}</p>

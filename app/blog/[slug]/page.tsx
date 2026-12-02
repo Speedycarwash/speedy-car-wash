@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/seo/BlogArticle";
-import { getAllPosts, getPost, postPath } from "@/lib/blog";
+import { getAllPosts, getPost, postPath, zhVersionOf } from "@/lib/blog";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import { alternatesFor } from "@/lib/seo";
@@ -15,12 +15,13 @@ export function generateStaticParams() {
 function pairOf(slug: string) {
   const post = getPost("en", slug);
   const pair = post?.pair && getPost("ms", post.pair) ? post.pair : undefined;
-  return { post, pair };
+  const zh = zhVersionOf("en", slug)?.slug;
+  return { post, pair, zh };
 }
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { post, pair } = pairOf(slug);
+  const { post, pair, zh } = pairOf(slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     alternates: alternatesFor("en", {
       en: postPath("en", slug),
       ...(pair ? { ms: postPath("ms", pair) } : {}),
+      ...(zh ? { zh: postPath("zh", zh) } : {}),
     }),
     openGraph: {
       type: "article",
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
-  const { post, pair } = pairOf(slug);
+  const { post, pair, zh } = pairOf(slug);
   if (!post) notFound();
 
   const { outlets, settings } = await getContent();
@@ -58,7 +60,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     <BlogArticle
       post={post}
       lang="en"
-      pairHref={pair ? postPath("ms", pair) : undefined}
+      pairs={[
+        ...(pair ? [{ lang: "ms" as const, href: postPath("ms", pair) }] : []),
+        ...(zh ? [{ lang: "zh" as const, href: postPath("zh", zh) }] : []),
+      ]}
       outlets={picked.length ? picked : sorted}
       whatsappUrl={settings.whatsappUrl}
     />

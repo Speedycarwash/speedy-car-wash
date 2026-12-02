@@ -31,12 +31,18 @@ const INDEX_COPY = {
       "Jawapan ringkas untuk jaga kereta anda di Sabah, daripada pasukan Speedy Car Wash.",
     empty: "Artikel baharu akan menyusul.",
   },
+  zh: {
+    eyebrow: "Speedy Car Wash 博客",
+    title: "洗车小贴士与指南",
+    intro: "Speedy Car Wash 团队为沙巴车主整理的简明洗车解答。",
+    empty: "新文章即将发布。",
+  },
 } as const;
 
 export function BlogIndex({ lang, posts }: { lang: Lang; posts: PostMeta[] }) {
   const c = INDEX_COPY[lang];
   return (
-    <div lang={lang}>
+    <div lang={lang === "zh" ? "zh-Hans" : lang}>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
       <Section tone="soft">
         {posts.length ? (
@@ -64,25 +70,29 @@ const CTA_COPY = {
     title: "Nak kereta bersih dari RM9?",
     intro: "Pandu masuk bila-bila masa dari 8 pagi hingga 8 malam. Ada soalan? WhatsApp kami.",
   },
+  zh: {
+    title: "想从 RM9 起拥有一辆干净的爱车？",
+    intro: "每天早上 8 点至晚上 8 点随时驶入。有疑问？欢迎 WhatsApp 联系我们。",
+  },
 } as const;
 
 type ArticleProps = {
   post: Post;
   lang: Lang;
-  /** Path of the other-language version, only when that file exists. */
-  pairHref?: string;
+  /** Other-language versions of this post (only those whose file exists). */
+  pairs?: { lang: Lang; href: string }[];
   /** Outlets to show (already filtered to post.outlets, or all if that list was empty). */
   outlets: Outlet[];
   whatsappUrl: string;
 };
 
-export function BlogArticle({ post, lang, pairHref, outlets, whatsappUrl }: ArticleProps) {
+export function BlogArticle({ post, lang, pairs = [], outlets, whatsappUrl }: ArticleProps) {
   const L = t(lang);
   const path = postPath(lang, post.slug);
   const cta = CTA_COPY[lang];
 
   return (
-    <article lang={lang}>
+    <article lang={lang === "zh" ? "zh-Hans" : lang}>
       <JsonLd
         data={[
           blogPostingSchema({
@@ -115,7 +125,9 @@ export function BlogArticle({ post, lang, pairHref, outlets, whatsappUrl }: Arti
             <span aria-hidden> · </span>
             {post.readingMinutes} {L.minRead}
           </p>
-          {pairHref && <LangSwitch lang={lang} href={pairHref} />}
+          {pairs.map((p) => (
+            <LangSwitch key={p.lang} lang={lang} target={p.lang} href={p.href} />
+          ))}
         </div>
       </PageHero>
 

@@ -1,0 +1,160 @@
+{
+  "ui": {
+    "eyebrow": "Speedy Car Wash {name}",
+    "h1": "{area}洗车，每天上午 8 点至晚上 8 点营业",
+    "title": "{area}洗车，RM9 起",
+    "description": "{area}免下车洗车，RM9 起。每天上午 8 点至晚上 8 点营业，约 4 分钟完成。电话 {phone}。",
+    "factsTitle": "Speedy Car Wash {name} 一览",
+    "hoursValue": "每天，上午 8 点至晚上 8 点",
+    "photoAlt": "Speedy Car Wash {name} 免下车洗车分店，{address}",
+    "mapTitle": "Speedy Car Wash {name} 地图",
+    "aboutTitle": "关于 {name} 分店",
+    "pricesTitle": "{name} 分店价格",
+    "pricesIntro": "这是 Speedy 的标准价格。小型车指轿车或紧凑型车，例如 Toyota Vios。大型车指 MPV、4WD 或 SUV，例如 Toyota Hilux。",
+    "normalWash": "普通洗车",
+    "rainbowWash": "彩虹洗车",
+    "vacuum": "吸尘",
+    "small": "小型车",
+    "big": "大型车",
+    "getTitle": "您在 {name} 能得到什么",
+    "get": [
+      {
+        "h": "免下车洗车",
+        "p": "把车开进来，坐在车里，机器大约 4 分钟就洗好。"
+      },
+      {
+        "h": "彩虹洗车液",
+        "p": "进口洗车液，含蜡成分，有红、蓝、黄三种颜色。车漆更亮更顺滑，洗车液的颜色不会残留在车上。"
+      },
+      {
+        "h": "平板输送带 (Flat Conveyor)",
+        "p": "马来西亚首创。适合各种车型，包括底盘低的车。"
+      },
+      {
+        "h": "吸尘",
+        "p": "座椅吸尘，清洁地毯、车窗和仪表台，然后擦干车身并为轮胎上蜡。"
+      },
+      {
+        "h": "附加服务",
+        "p": "价目表上有水镀膜 (water coating)、轮胎打蜡、车身打蜡、抛光和抗菌雾化。如果是比较大的工序，请先拨打 {phone}，确认 {name} 当天可以做。"
+      }
+    ],
+    "getExpress": {
+      "h": "快速通道",
+      "p": "赶时间的时候就来这里，几分钟就能让车子亮起来。只有 Likas 分店设有这条通道。"
+    },
+    "expressBadge": "设有快速通道",
+    "nearbyIntro": "距离是从 {name} 出发的直线距离，不是驾车距离。",
+    "nearbyNoDist": "我们还没有在地图上标出 {name} 的位置，所以不显示距离。",
+    "kmAway": "距离这里约 {km} 公里",
+    "viewOutlet": "查看此分店",
+    "faq": [
+      {
+        "q": "Speedy Car Wash {name} 洗车多少钱？",
+        "a": "普通免下车洗车，小型车 {normalSmall}，大型车 {normalBig}。使用彩虹洗车液的彩虹洗车，小型车 {rainbowSmall}，大型车 {rainbowBig}。吸尘方面，小型车 {vacSmall}，大型车 {vacBig}。"
+      },
+      {
+        "q": "{name} 几点营业？洗一次要多久？",
+        "a": "{name} 每天上午 8 点至晚上 8 点营业。免下车洗车约需 4 分钟，您可以一直坐在车里。吸尘和附加服务另外收费。公共假期前来之前，请先拨打 {phone} 确认。"
+      },
+      {
+        "q": "低底盘的车可以去 {name} 洗吗？",
+        "a": "可以。Speedy 是马来西亚首家使用平板输送带 (flat conveyor) 的洗车店，适合各种车型，包括低底盘的车。"
+      },
+      {
+        "q": "{name} 的电话是多少？可以用 WhatsApp 吗？",
+        "a": "此分店请拨打 {phone}。{sisterLine}一般问题可以 WhatsApp 客服 {wa}。该号码仅限 WhatsApp，不接听电话。"
+      }
+    ],
+    "faqSister": "这条线路与 {sister} 共用，所以请说明您询问的是 {name}。",
+    "faqExpressQ": "{name} 有快速通道吗？",
+    "faqExpressYes": "有。{name} 是 Speedy 唯一设有快速通道的分店。赶时间的时候来这里，几分钟就能洗好。",
+    "faqExpressNo": "没有。快速通道只设在 Likas 分店。{name} 提供约 4 分钟的普通免下车洗车。",
+    "faqExpressNoDist": "没有。快速通道只设在 Likas 分店，与 {name} 的直线距离约 {likasKm} 公里。{name} 提供约 4 分钟的普通免下车洗车。",
+    "faqWhereQ": "Speedy Car Wash {name} 到底在哪里？",
+    "faqWhereA": "{address}。点击本页的 Google Maps 或 Waze 按钮即可导航。离这里最近的另一间 Speedy 分店是 {nearest}，直线距离约 {nearestKm} 公里。"
+  },
+  "index": {
+    "title": "沙巴 Speedy 洗车分店",
+    "description": "Speedy 在 Putatan、Likas、Kepayan、Tuaran、Penampang 和 Telipok 共有 6 间免下车洗车分店。RM9 起，每天上午 8 点至晚上 8 点营业。",
+    "eyebrow": "找到我们",
+    "h1": "沙巴 Speedy 洗车分店",
+    "intro": "Speedy Car Wash 在亚庇和斗亚兰一带共有 6 间免下车分店。洗车 RM9 起，约 4 分钟，所有分店每天上午 8 点至晚上 8 点营业。",
+    "areaTitle": "选择离您最近的分店",
+    "areaIntro": "Putatan 和 Kepayan 位于亚庇南部。Penampang 在 Jalan Penampang 第 7 公里。Likas 和 Telipok 在 Jalan Tuaran，位于市区以北，而斗亚兰镇则在更北面。",
+    "linesTitle": "分店电话线路",
+    "linesIntro": "每间分店都有自己的来电号码，部分分店共用一条线路。一般问题请 WhatsApp 客服 {wa}。",
+    "expressNote": "快速通道只设在 Likas。",
+    "viewOutlet": "查看分店"
+  },
+  "outlets": {
+    "putatan": {
+      "area": "Putatan, 亚庇",
+      "intro": "Speedy Car Wash Putatan 是位于亚庇南部 Jalan Putatan 第 7 英里的免下车洗车店。洗车只需 RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业。此分店电话 {phone}。",
+      "paragraphs": [
+        "Putatan 分店位于 Jalan Putatan 第 7 英里，Kampung Pasir Putih，邮区 88100。这里是亚庇南部，适合住在或在 Putatan 一带工作、想快速洗车又不想进市区的车主。",
+        "Putatan 和 Kepayan 共用一条电话线路 {phone}，来电时请说明您指的是哪一间。在我们的其他分店中，离 Putatan 最近的是 Kepayan，其次是 Penampang。Likas 在更远的 Jalan Tuaran，斗亚兰镇则最远。",
+        "您可以先选普通免下车洗车，或者选彩虹洗车，享受彩色洗车液和额外的蜡。吸尘是另外的服务，小型车和大型车分别计价。Putatan 没有快速通道，因为该通道只设在 Likas。",
+        "挑选分店时，想想您当天要去哪里。如果您已经在南部，Putatan 最方便，靠近 Kepayan，离 Penampang 也不远。住在 Jalan Tuaran 一带的车主，无论在 Likas、Telipok 还是斗亚兰，都有自己的分店，不必穿越市区。"
+      ]
+    },
+    "likas": {
+      "area": "Likas, 亚庇",
+      "intro": "Speedy Car Wash Likas 是位于亚庇北部 Jalan Tuaran、Taman Public 第 452 号地段的免下车洗车店。RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业，Likas 设有快速通道。电话 {phone}。",
+      "paragraphs": [
+        "Likas 位于 Jalan Tuaran，这条路从市区往北延伸。地址是 Lot 452, Taman Public, Kampung Likas, 88450 亚庇。如果您前往 Telipok 或斗亚兰，也会经过这条路。",
+        "这是 Speedy 唯一设有快速通道的分店。这条通道专为想快点洗干净车子、又不能等太久的车主而设。不赶时间的话，这里同样提供普通免下车洗车和彩虹洗车。",
+        "Likas 与 Penampang 共用电话线路 {phone}，所以请说明您询问的是哪一间。Penampang 是离这里最近的另一间分店，其次是 Kepayan。Telipok 和斗亚兰则沿着 Jalan Tuaran 更远。",
+        "对于 Jalan Tuaran 一侧亚庇的车主来说，Likas 是最合适的落脚点。我们位于南部的 Putatan 和 Kepayan 分店比较远，沿着这条路的下一站是 Telipok 和斗亚兰。如果您的行程在 Taman Public 和 Kampung Likas 一带，这就是您该来的分店。"
+      ]
+    },
+    "kepayan": {
+      "area": "Kepayan, 亚庇",
+      "intro": "Speedy Car Wash Kepayan 是位于亚庇南部 Jalan Kepayan、Kampung Ganang 的免下车洗车店。RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业。此分店电话 {phone}。",
+      "paragraphs": [
+        "Kepayan 分店位于 Jalan Kepayan, Kampung Ganang，邮区 88100，在亚庇南部。这是离 Putatan 最近的分店，所以这一带的车主在短距离内就有两间 Speedy 可选。",
+        "Kepayan 与 Putatan 共用一条电话线路 {phone}。来电时请说明您询问的是 Kepayan，这样才能得到正确分店的答复。Putatan 之后，最近的是 Penampang，然后是 Jalan Tuaran 的 Likas。",
+        "流程和其他分店一样：把车开进来，坐在车里，让输送带完成洗车。低底盘的车没问题，因为我们使用平板输送带。Kepayan 没有快速通道，该通道只设在 Likas。",
+        "Kepayan、Putatan 和 Penampang 在南部形成紧邻的一组，您可以选择当天最方便到达的一间。所有分店的价格和营业时间都相同。如果您的路线经过 Jalan Kepayan 或 Kampung Ganang，Kepayan 最合适。"
+      ]
+    },
+    "tuaran": {
+      "area": "斗亚兰, 沙巴",
+      "intro": "Speedy Car Wash Tuaran 是位于亚庇以北斗亚兰镇 Jalan Tuaran、Kampung Berungis 的免下车洗车店。RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业。此分店电话 {phone}。",
+      "paragraphs": [
+        "斗亚兰是我们最北面的分店。地址是 Kampung Berungis, Jalan Tuaran, 89200 Tuaran，也就是说它在斗亚兰镇本身，而不是在亚庇。如果您住在斗亚兰一带，不必开车到市区也能享受免下车洗车。",
+        "Tuaran 与 Telipok 共用一条电话线路 {phone}，来电时请说明您要找哪一间。Telipok 和 Likas 同在 Jalan Tuaran，更靠近市区，而我们其他分店位于亚庇南部。",
+        "由于这是离市区最远的分店，请按我们的营业时间安排行程：每天上午 8 点至晚上 8 点。洗车内容一样，免下车约 4 分钟，平板输送带可以接受低底盘的车。这里没有快速通道，因为它只设在 Likas。",
+        "如果您经常往返斗亚兰和市区，可以在任何一端洗车。沿 Jalan Tuaran 往南，下一站是 Telipok 和 Likas，所以同一条路线上有三间 Speedy 分店。这使得斗亚兰分店成为整条北线的起点。"
+      ]
+    },
+    "penampang": {
+      "area": "Penampang, 亚庇",
+      "intro": "Speedy Car Wash Penampang 是位于亚庇 Penampang、Jalan Penampang 第 7 公里的免下车洗车店。RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业。此分店电话 {phone}。",
+      "paragraphs": [
+        "Penampang 位于 Jalan Penampang 第 7 公里，邮区 88300，服务 Penampang 区。我们在 Google 上这间分店的评价是 {reviews} 条评论、{rating} 颗星。",
+        "Penampang 与 Likas 共用一条电话线路 {phone}，所以来电时请说明您指的是哪一间。Kepayan 是离这里最近的另一间分店，其次是 Putatan 和 Likas，斗亚兰镇最远。",
+        "开进第 7 公里，坐在车里，机器大约 4 分钟就洗好。想连车内也清洁？可以加吸尘。快速通道只设在 Likas，所以 Penampang 使用普通免下车洗车。",
+        "如果您住在或在 Penampang 区工作，或者就在第 7 公里一带，Penampang 是合适的选择。南部的其他分店 Kepayan 和 Putatan 只需短短车程，而与您共用电话线路的 Likas 则在市区另一边的 Jalan Tuaran。"
+      ]
+    },
+    "telipok": {
+      "area": "Telipok, 亚庇",
+      "intro": "Speedy Car Wash Telipok 是位于亚庇市区以北 Telipok、斗亚兰至亚庇公路上的免下车洗车店。RM9 起，约 4 分钟完成，您可以一直坐在车里。我们每天上午 8 点至晚上 8 点营业。电话 {phone}。",
+      "paragraphs": [
+        "Telipok 位于斗亚兰至亚庇的公路上，邮区 88450，在市区以北。它与 Likas 分店在同一段 Jalan Tuaran 上，所以这是 Telipok 一带车主最近的 Speedy 分店。",
+        "我们还没有在本页标出 Telipok 的确切位置，所以这里没有内嵌地图或 Waze 按钮。请使用上面的 Google Maps 按钮，如果您不确定从哪里进来，出发前请先拨打 {phone}。",
+        "Telipok 与斗亚兰共用一条电话线路，所以请说明您询问的是 Telipok。洗车内容与其他分店一样，免下车约 4 分钟，平板输送带适合低底盘的车。快速通道只设在 Likas，同样在 Jalan Tuaran。",
+        "Telipok 位于市区以北的 Jalan Tuaran，服务这一带本来要去 Likas 或斗亚兰的车主。价格、营业时间和洗车内容与每一间 Speedy 分店相同，所以唯一不同的只是您要开多远。"
+      ],
+      "nearbyOrder": [
+        "likas",
+        "tuaran",
+        "penampang",
+        "kepayan",
+        "putatan"
+      ],
+      "whereA": "{address}，位于市区以北。我们暂时还没有这间分店的地图标记，所以请使用本页的 Google Maps 按钮，或者拨打 {phone} 让我们帮您找到。"
+    }
+  }
+}

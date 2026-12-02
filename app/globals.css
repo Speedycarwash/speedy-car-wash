@@ -267,3 +267,28 @@
 html {
   scrollbar-color: var(--color-brand) var(--color-brand-soft);
 }
+
+/* Simplified Chinese: the brand fonts have no CJK glyphs and a slanted display face looks wrong
+   on Chinese, so Chinese text uses the system CJK font, upright, with normal spacing. */
+:lang(zh-Hans),
+:lang(zh) {
+  --font-cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  font-synthesis: none;
+}
+:lang(zh-Hans) :is(h1, h2, h3, h4, .font-display, .italic),
+:lang(zh) :is(h1, h2, h3, h4, .font-display, .italic) {
+  font-family: var(--font-cjk);
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:lang(zh-Hans) :is(p, li, dt, dd, a, span, td, th, button, label),
+:lang(zh) :is(p, li, dt, dd, a, span, td, th, button, label) {
+  font-family: var(--font-cjk);
+}
+/* Keep the Latin price numerals in the display face. */
+:lang(zh-Hans) .num,
+:lang(zh) .num {
+  font-family: var(--font-display);
+  font-style: italic;
+}

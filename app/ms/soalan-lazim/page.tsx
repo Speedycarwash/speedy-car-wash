@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Soalan Lazim: Harga, Waktu dan Cara Cuci",
   description:
     "Soalan lazim Speedy Car Wash: harga dari RM9, berapa lama cuci, saiz kereta, Syampu Pelangi, waktu operasi, cawangan dan harga ahli di Sabah.",
-  alternates: alternatesFor("ms", { en: "/faq/", ms: "/ms/soalan-lazim/" }),
+  alternates: alternatesFor("ms", { en: "/faq/", ms: "/ms/soalan-lazim/", zh: "/zh/faq/" }),
   openGraph: { locale: "ms_MY", images: [{ url: "/ms/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: cuci kereta pandu lalu di Sabah dari RM9" }] },
 };
 

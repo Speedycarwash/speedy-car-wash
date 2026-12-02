@@ -22,6 +22,8 @@ export interface PostMeta {
   date: string;
   updated?: string;
   pair?: string;
+  /** Chinese posts only: slug of the Malay version (`pair` is the English one). */
+  pairMs?: string;
   hero: string;
   heroAlt: string;
   keywords: string[];
@@ -38,7 +40,7 @@ const ROOT = path.join(process.cwd(), "content", "blog");
 
 /** URL path of a post. */
 export const postPath = (lang: Lang, slug: string) =>
-  lang === "ms" ? `/ms/blog/${slug}/` : `/blog/${slug}/`;
+  lang === "ms" ? `/ms/blog/${slug}/` : lang === "zh" ? `/zh/blog/${slug}/` : `/blog/${slug}/`;
 
 function load(lang: Lang, file: string): Post {
   const raw = fs.readFileSync(path.join(ROOT, lang, file), "utf8");
@@ -55,6 +57,7 @@ function load(lang: Lang, file: string): Post {
     date: toDate(data.date)!,
     updated: toDate(data.updated),
     pair: data.pair ? String(data.pair) : undefined,
+    pairMs: data.pairMs ? String(data.pairMs) : undefined,
     hero: String(data.hero),
     heroAlt: String(data.heroAlt ?? ""),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
@@ -62,7 +65,7 @@ function load(lang: Lang, file: string): Post {
     faq: Array.isArray(data.faq)
       ? data.faq.map((f: { q: unknown; a: unknown }) => ({ q: String(f.q), a: String(f.a) }))
       : [],
-    readingMinutes: Math.max(1, Math.round(words / 220)),
+    readingMinutes: Math.max(1, Math.round(lang === "zh" ? content.replace(/\s/g, "").length / 450 : words / 220)),
     html: marked.parse(content, { async: false }) as string,
   };
 }
@@ -81,4 +84,9 @@ export function getAllPosts(lang: Lang): Post[] {
 export function getPost(lang: Lang, slug: string): Post | undefined {
   const file = path.join(ROOT, lang, `${slug}.md`);
   return fs.existsSync(file) ? load(lang, `${slug}.md`) : undefined;
+}
+
+/** Chinese version of an English or Malay post, if one exists. */
+export function zhVersionOf(lang: "en" | "ms", slug: string): Post | undefined {
+  return getAllPosts("zh").find((p) => (lang === "en" ? p.pair : p.pairMs) === slug);
 }

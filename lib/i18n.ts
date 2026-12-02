@@ -29,6 +29,7 @@ export const T = {
     relatedOutlets: "Nearest Speedy outlets",
     seeAllPrices: "See all prices",
     langSwitch: "Baca dalam Bahasa Melayu",
+    langSwitchZh: "阅读中文版",
   },
   ms: {
     home: "Utama",
@@ -56,6 +57,35 @@ export const T = {
     relatedOutlets: "Cawangan Speedy terdekat",
     seeAllPrices: "Lihat semua harga",
     langSwitch: "Read in English",
+    langSwitchZh: "阅读中文版",
+  },
+  zh: {
+    home: "首页",
+    outlets: "分店",
+    blog: "博客",
+    faq: "常见问题",
+    prices: "价格",
+    callOutlet: "致电此分店",
+    whatsapp: "WhatsApp 联系我们",
+    whatsappCs: "WhatsApp 客服",
+    directions: "导航前往",
+    googleMaps: "Google 地图",
+    waze: "Waze",
+    openDaily: "每日营业",
+    from: "起",
+    expressLane: "快速通道",
+    otherOutlets: "其他 Speedy 分店",
+    address: "地址",
+    hours: "营业时间",
+    phone: "电话",
+    readMore: "阅读更多",
+    minRead: "分钟阅读",
+    updated: "更新于",
+    questions: "常见问题",
+    relatedOutlets: "最近的 Speedy 分店",
+    seeAllPrices: "查看全部价格",
+    langSwitch: "Read in English",
+    langSwitchZh: "阅读中文版",
   },
 } as const;
 
@@ -79,4 +109,19 @@ export const ROUTES = {
     blog: "/ms/blog/",
     faq: "/ms/soalan-lazim/",
   },
+  zh: {
+    home: "/zh/",
+    outlets: "/zh/outlets/",
+    outlet: (slug: string) => `/zh/outlets/${slug}/`,
+    prices: "/zh/prices/",
+    blog: "/zh/blog/",
+    faq: "/zh/faq/",
+  },
 } as const;
+
+/** Label of a link that switches to a language, written in that language. */
+export const LANG_LABEL: Record<Lang, string> = {
+  en: "Read in English",
+  ms: "Baca dalam Bahasa Melayu",
+  zh: "阅读中文版",
+};

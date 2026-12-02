@@ -16,7 +16,7 @@ import { AppSection } from "@/components/home/AppSection";
 import { findPrice, startingPrice } from "@/components/home/data";
 
 export const metadata: Metadata = {
-  alternates: alternatesFor("en", { en: "/", ms: "/ms/" }),
+  alternates: alternatesFor("en", { en: "/", ms: "/ms/", zh: "/zh/" }),
 };
 
 // The home page is a drive-thru wash tunnel: each scene is a station

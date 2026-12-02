@@ -1,4 +1,4 @@
-// The Speedy app page, shared by the English (/mobile-app/) and Malay (/ms/aplikasi/) routes.
+// The Speedy app page, shared by the English (/mobile-app/), Malay (/ms/aplikasi/) and Chinese (/zh/mobile-app/) routes.
 // All copy lives in COPY below so the two languages stay in step.
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
@@ -69,7 +69,7 @@ const COPY = {
     downloadEyebrow: "Download now",
     downloadTitle: "Get the Speedy app",
     scan: "On a computer? Scan the QR code with your phone.",
-    qrAlt: "QR codes to download the Speedy Car Wash app on Google Play, the App Store and Huawei AppGallery",
+    qrAlt: "QR codes to download the Speedy Car Wash app from Google Play, the App Store or as a direct Android APK",
     posterAlt:
       "Speedy Car Wash App 2.0 poster with new features: discounts, top-up bonus, free voucher, referral, cash back, missions, tier benefits and spin wheel",
     memberPrices: "See member prices",
@@ -104,7 +104,6 @@ const COPY = {
         text: "Enjoy discounts and perks from selected Speedy partner shops.",
       },
     ] as Benefit[],
-    switchHref: "/ms/aplikasi/",
   },
   ms: {
     eyebrow: "App Speedy Car Wash 2.0",
@@ -129,7 +128,7 @@ const COPY = {
     downloadEyebrow: "Muat turun sekarang",
     downloadTitle: "Download app Speedy",
     scan: "Guna komputer? Imbas kod QR dengan telefon anda.",
-    qrAlt: "Kod QR untuk muat turun app Speedy Car Wash di Google Play, App Store dan Huawei AppGallery",
+    qrAlt: "Kod QR untuk muat turun app Speedy Car Wash dari Google Play, App Store atau sebagai APK Android terus",
     posterAlt:
       "Poster App Speedy Car Wash 2.0 dengan ciri baru: diskaun, bonus tambah nilai, baucer percuma, referral, cash back, misi, tier benefit dan spin wheel",
     memberPrices: "Lihat harga ahli",
@@ -167,9 +166,69 @@ const COPY = {
         text: "Nikmati diskaun dan keistimewaan daripada kedai rakan Speedy terpilih.",
       },
     ] as Benefit[],
-    switchHref: "/mobile-app/",
+  },
+  zh: {
+    eyebrow: "Speedy Car Wash 应用 2.0",
+    title: "更多省钱方式。",
+    intro: "累积积分、赚取现金回赠、兑换奖励，首次充值 RM10 即送一次免费普通洗车。",
+    appStore: "在 App Store 下载",
+    playStore: "在 Google Play 获取",
+    offerTitle: "免费礼券！",
+    offerText: "首次充值至少 RM10，即可免费获得 1 次普通洗车。",
+    benefitsEyebrow: "应用优势",
+    benefitsTitle: "使用 Speedy 应用的 13 个理由",
+    benefitsIntro: "一个应用全搞定：省钱、累积、兑换。",
+    tierEyebrow: "等级权益",
+    tierTitle: "升级越高，赚得越多",
+    tierIntro: "等级越高，获得的积分和现金回赠越多。",
+    tierCaption: "Speedy Car Wash 应用等级对比",
+    cols: { tier: "等级", points: "奖励积分", cashback: "现金回赠", spin: "幸运转盘" },
+    pointsFmt: (p: string) => `RM1 = ${p} 积分`,
+    spinYes: "1 次免费转盘",
+    tierNote: "幸运转盘：在应用内消费 RM10 或以上即可。也可以用 150 积分换 1 次转盘。",
+    downloadEyebrow: "立即下载",
+    downloadTitle: "下载 Speedy 应用",
+    scan: "在电脑上？请用手机扫描二维码。",
+    qrAlt: "用于从 Google Play、App Store 下载 Speedy Car Wash 应用，或直接下载安卓 APK 的二维码",
+    posterAlt:
+      "Speedy Car Wash 应用 2.0 海报，新功能包括：折扣、充值奖励、免费礼券、推荐奖励、现金回赠、任务、等级权益与幸运转盘",
+    memberPrices: "查看会员价",
+    benefits: [
+      { title: "免费普通洗车", text: "首次充值至少 RM10，即可免费获得 1 次普通洗车！" },
+      { title: "充值奖励", text: "季节性促销期间，充值可获得额外奖励。" },
+      { title: "推荐奖励 RM5", text: "用您的推荐二维码邀请朋友，你们双方都能获得 RM5 礼券！" },
+      { title: "服务与产品折扣", text: "部分服务与产品享有折扣。" },
+      {
+        title: "奖励积分",
+        text: "每消费一令吉即可累积积分。等级越高，积分越多。",
+        chips: "points",
+      },
+      { title: "积分兑换", text: "用积分兑换指定的服务或产品。" },
+      {
+        title: "生日奖励",
+        text: "生日当天享有专属奖励。别忘了在应用中更新您的出生日期！",
+      },
+      { title: "任务", text: "完成任务，赢取更多奖励！" },
+      { title: "现金回赠", text: "按您的等级赚取现金回赠。", chips: "cashback" },
+      { title: "每日签到", text: "每天签到，累积积分并兑换奖励！" },
+      {
+        title: "等级权益",
+        text: "提升等级，解锁更多优惠。完整对比见下方。",
+      },
+      {
+        title: "幸运转盘",
+        text: "Silver、Gold 和 Platinum 会员在应用内消费 RM10 或以上可获 1 次免费转盘，也可以用 150 积分换 1 次。试试手气，赢取超值礼券！",
+      },
+      {
+        title: "合作商家会员折扣",
+        text: "在 Speedy 指定的合作商家享受折扣与优惠。",
+      },
+    ] as Benefit[],
   },
 } as const;
+
+const PATHS: Record<Lang, string> = { en: "/mobile-app/", ms: "/ms/aplikasi/", zh: "/zh/mobile-app/" };
+const OTHERS: Record<Lang, Lang[]> = { en: ["ms", "zh"], ms: ["en", "zh"], zh: ["en", "ms"] };
 
 export async function AppPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
@@ -184,7 +243,7 @@ export async function AppPage({ lang }: { lang: Lang }) {
   };
 
   return (
-    <>
+    <div lang={lang === "zh" ? "zh-Hans" : undefined}>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href={appStore} variant="sun" icon={<Download aria-hidden className="size-5" />}>
@@ -194,8 +253,10 @@ export async function AppPage({ lang }: { lang: Lang }) {
             {c.playStore}
           </Button>
         </div>
-        <div className="mt-4">
-          <LangSwitch lang={lang} href={c.switchHref} />
+        <div className="mt-4 flex flex-wrap gap-3">
+          {OTHERS[lang].map((o) => (
+            <LangSwitch key={o} lang={lang} target={o} href={PATHS[o]} />
+          ))}
         </div>
       </PageHero>
 
@@ -327,6 +388,6 @@ export async function AppPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </Section>
-    </>
+    </div>
   );
 }

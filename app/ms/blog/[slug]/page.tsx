@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/seo/BlogArticle";
-import { getAllPosts, getPost, postPath } from "@/lib/blog";
+import { getAllPosts, getPost, postPath, zhVersionOf } from "@/lib/blog";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import { alternatesFor } from "@/lib/seo";
@@ -15,14 +15,15 @@ export function generateStaticParams() {
 function pairOf(slug: string) {
   const post = getPost("ms", slug);
   const pair = post?.pair && getPost("en", post.pair) ? post.pair : undefined;
-  return { post, pair };
+  const zh = zhVersionOf("ms", slug)?.slug;
+  return { post, pair, zh };
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/ms/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { post, pair } = pairOf(slug);
+  const { post, pair, zh } = pairOf(slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -31,6 +32,7 @@ export async function generateMetadata({
     alternates: alternatesFor("ms", {
       ms: postPath("ms", slug),
       ...(pair ? { en: postPath("en", pair) } : {}),
+      ...(zh ? { zh: postPath("zh", zh) } : {}),
     }),
     openGraph: {
       type: "article",
@@ -49,7 +51,7 @@ export async function generateMetadata({
 
 export default async function BlogPostPageMs({ params }: PageProps<"/ms/blog/[slug]">) {
   const { slug } = await params;
-  const { post, pair } = pairOf(slug);
+  const { post, pair, zh } = pairOf(slug);
   if (!post) notFound();
 
   const { outlets, settings } = await getContent();
@@ -60,7 +62,10 @@ export default async function BlogPostPageMs({ params }: PageProps<"/ms/blog/[sl
     <BlogArticle
       post={post}
       lang="ms"
-      pairHref={pair ? postPath("en", pair) : undefined}
+      pairs={[
+        ...(pair ? [{ lang: "en" as const, href: postPath("en", pair) }] : []),
+        ...(zh ? [{ lang: "zh" as const, href: postPath("zh", zh) }] : []),
+      ]}
       outlets={picked.length ? picked : sorted}
       whatsappUrl={settings.whatsappUrl}
     />

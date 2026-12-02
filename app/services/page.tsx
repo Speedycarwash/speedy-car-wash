@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Car Wash Prices in Sabah from RM9",
   description:
     "Drive-thru car wash from RM9 (small car) and RM11 (big car). Rainbow wash, vacuum, motor wash, wax and polish prices at 6 Sabah outlets.",
-  alternates: alternatesFor("en", { en: "/services/", ms: "/ms/harga/" }),
+  alternates: alternatesFor("en", { en: "/services/", ms: "/ms/harga/", zh: "/zh/prices/" }),
 };
 
 const ORDER: { id: PriceCategory; label: string }[] = [
