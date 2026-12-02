@@ -90,8 +90,8 @@ export function organizationSchema(settings: Settings): Json {
     ],
     sameAs: [
       settings.facebookUrl,
-      "https://www.instagram.com/speedycarwashkk/",
-      "https://www.tiktok.com/@speedycarwashkk",
+      settings.instagramUrl,
+      settings.tiktokUrl,
       "https://play.google.com/store/apps/details?id=my.trilobyte.speedycarwash",
     ],
   };

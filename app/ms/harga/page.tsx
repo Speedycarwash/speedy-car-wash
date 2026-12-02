@@ -55,7 +55,6 @@ const NAMES: Record<string, string> = {
   "wash-cushion": "Cuci Kusyen",
   "polish-glass-coating-windscreen": "Gilap & Salutan Kaca (Cermin Depan Sahaja)",
   "polish-glass-coating-all": "Gilap & Salutan Kaca (Semua Cermin)",
-  "iron-remover": "Iron Remover",
   "gtm-windscreen-cleaner": "Pencuci Cermin Depan GTM",
   perfume: "Pewangi Kereta",
   "dr-fresh": "Dr Fresh (Pembunuh lipas, serangga dan bakteria)",

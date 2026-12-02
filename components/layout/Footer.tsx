@@ -81,6 +81,26 @@ export function Footer({ settings, outlets }: Props) {
                 Facebook
               </a>
             </li>
+            <li>
+              <a
+                href={settings.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a
+                href={settings.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                TikTok
+              </a>
+            </li>
           </ul>
         </nav>
 

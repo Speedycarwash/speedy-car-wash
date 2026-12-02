@@ -4,6 +4,7 @@ export const NAV = [
   { href: "/services/", label: "Services & Prices" },
   { href: "/outlets/", label: "Outlets" },
   { href: "/promotion/", label: "Promotion" },
+  { href: "/mobile-app/", label: "App" },
   { href: "/about-us/", label: "About Us" },
   { href: "/contacts/", label: "Contact" },
 ];

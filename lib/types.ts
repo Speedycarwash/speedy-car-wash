@@ -67,6 +67,8 @@ export interface Settings {
   email: string;
   hours: string; // "Daily 8AM - 8PM"
   facebookUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
   googleRating: number; // 4.1
   googleReviewCount: number; // 156
   googleReviewsUrl: string;

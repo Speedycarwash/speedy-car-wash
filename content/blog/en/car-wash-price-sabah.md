@@ -85,7 +85,6 @@ These cost more because they are a different kind of job. Most are "from" prices
 
 | Add-on | Price |
 |---|---|
-| Iron remover | from RM15 |
 | Clean carpet | from RM50 |
 | Wax body | from RM90 |
 | Polish and glass coating (windscreen only) | from RM100 |

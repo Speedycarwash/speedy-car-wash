@@ -85,7 +85,6 @@ Servis ini lebih mahal kerana kerjanya lain. Kebanyakannya harga "dari", jadi ha
 
 | Servis tambahan | Harga |
 |---|---|
-| Iron remover | dari RM15 |
 | Cuci karpet | dari RM50 |
 | Lilin badan | dari RM90 |
 | Polish dan salutan kaca (cermin depan sahaja) | dari RM100 |

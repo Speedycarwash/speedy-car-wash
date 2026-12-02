@@ -130,9 +130,8 @@ export default async function FaqPage() {
               {P("water-coating-big-car", "RM15")} for a big car. Tyre wax is{" "}
               {P("wax-tyre-small-car", "RM1")} and {P("wax-tyre-big-car", "RM2")}. Other add-ons
               are priced from: {P("wax-body", "from RM90")} for wax body,{" "}
-              {P("polish-body", "from RM220")} for polish body, {P("iron-remover", "from RM15")}{" "}
-              for iron remover and {P("anti-bacteria-fogging", "RM25 onwards")} for anti bacteria
-              fogging. These are starting prices, so ask us for the exact amount.
+              {P("polish-body", "from RM220")} for polish body and{" "}
+              {P("anti-bacteria-fogging", "RM25 onwards")} for anti bacteria fogging. These are starting prices, so ask us for the exact amount.
             </>
           ),
         },

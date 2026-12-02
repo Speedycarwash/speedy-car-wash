@@ -23,6 +23,24 @@ function FacebookMark() {
   );
 }
 
+function InstagramMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function TikTokMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden>
+      <path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.1v6.1c0 3.5-2.6 5.8-5.7 5.8-3.1 0-5.6-2.4-5.6-5.5 0-3.4 2.9-5.9 6.3-5.5v3.2c-1.5-.4-3.1.6-3.1 2.3 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.5-1.1 2.5-2.7V3h3.2z" />
+    </svg>
+  );
+}
+
 const tile =
   "group flex items-center gap-4 rounded-(--radius-card) p-5 transition-[transform,background-color] " +
   "duration-150 ease-(--ease-out-soft) active:translate-y-px active:scale-[0.98] " +
@@ -45,6 +63,22 @@ export default async function ContactsPage() {
       label: "Facebook",
       detail: "Message or follow our page",
       icon: <FacebookMark />,
+      external: true,
+    },
+    {
+      key: "instagram",
+      href: settings.instagramUrl,
+      label: "Instagram",
+      detail: "@speedycarwashkk",
+      icon: <InstagramMark />,
+      external: true,
+    },
+    {
+      key: "tiktok",
+      href: settings.tiktokUrl,
+      label: "TikTok",
+      detail: "@speedycarwashkk",
+      icon: <TikTokMark />,
       external: true,
     },
   ];
@@ -80,7 +114,7 @@ export default async function ContactsPage() {
             </span>
           </a>
 
-          <ul className="grid list-none gap-5 lg:grid-rows-2 lg:gap-6">
+          <ul className="grid list-none gap-5 lg:grid-rows-4 lg:gap-6">
             {options.map((o) => (
               <li key={o.key} data-reveal className="flex">
                 <a

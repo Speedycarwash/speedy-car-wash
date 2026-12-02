@@ -277,14 +277,6 @@
       "sort": 23
     },
     {
-      "id": "iron-remover",
-      "category": "add-on",
-      "name": "Iron Remover",
-      "price": "from RM15",
-      "amount": null,
-      "sort": 24
-    },
-    {
       "id": "gtm-windscreen-cleaner",
       "category": "retail",
       "name": "GTM Windscreen Cleaner",
@@ -580,6 +572,8 @@
     "email": "speedycarwashkk@gmail.com",
     "hours": "Daily 8AM - 8PM",
     "facebookUrl": "https://www.facebook.com/SpeedyCarWashKK/",
+    "instagramUrl": "https://www.instagram.com/speedycarwashkk/",
+    "tiktokUrl": "https://www.tiktok.com/@speedycarwashkk",
     "googleRating": 4.1,
     "googleReviewCount": 156,
     "googleReviewsUrl": "https://maps.google.com/?cid=3418558884473165916",

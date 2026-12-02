@@ -132,8 +132,7 @@ export default async function SoalanLazimPage() {
               {P("water-coating-big-car", "RM15")} untuk kereta besar. Lilin tayar{" "}
               {P("wax-tyre-small-car", "RM1")} dan {P("wax-tyre-big-car", "RM2")}. Servis lain
               bermula dari: lilin badan {P("wax-body", "from RM90")}, penggilap badan{" "}
-              {P("polish-body", "from RM220")}, iron remover {P("iron-remover", "from RM15")} dan
-              pengabusan anti bakteria {P("anti-bacteria-fogging", "RM25 onwards")}. Ini harga
+              {P("polish-body", "from RM220")} dan pengabusan anti bakteria {P("anti-bacteria-fogging", "RM25 onwards")}. Ini harga
               permulaan, jadi tanya kami untuk jumlah sebenar.
             </>
           ),

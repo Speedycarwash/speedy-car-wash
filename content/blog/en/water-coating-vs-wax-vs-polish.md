@@ -41,7 +41,6 @@ If that still feels like a lot, read on. Each service below comes with what it d
 | Polish Body | Removes surface scratches, swirls, oxidation, dirt, minor imperfections | From RM220 |
 | Polish & Glass Coating | Water-repellent coating for glass, fewer water spots, better visibility | Windscreen from RM100, all glass from RM200 |
 | Polish Glass | Removes oil, dirt and water marks from glass | Ask at the outlet |
-| Iron Remover | Add-on treatment | From RM15 |
 
 Full prices are on our [services page](/services/). Member prices for Water Coating are on the [promotion page](/promotion/).
 
@@ -102,12 +101,6 @@ Speedy also lists **Polish Glass (all glass)** as a service. It removes oil, dir
 - Your windscreen has stubborn water marks that normal washing will not shift.
 
 We wrote more about driving in wet weather in our [rainy season car care guide](/blog/rainy-season-car-care-kota-kinabalu/).
-
-## Iron remover: what we can and cannot say
-
-Speedy lists Iron Remover as an add-on from RM15. We do not have a detailed description on file, so we will not pretend to give you one.
-
-In general car care, an iron remover is a chemical product used to break down tiny metal particles that stick to paint. If you think you need one, ask the crew what it will do on your car before you pay.
 
 ## So which one should you pick?
 

@@ -41,7 +41,6 @@ Kalau masih pening, teruskan baca. Setiap servis di bawah ada penerangan fungsi,
 | Polish Body | Hilangkan calar permukaan, kesan pusaran, oksidasi, kotoran, kecacatan kecil | Dari RM220 |
 | Polish & Glass Coating | Salutan tahan air untuk cermin, kurang tompok air, penglihatan lebih jelas | Cermin depan dari RM100, semua cermin dari RM200 |
 | Polish Glass | Hilangkan minyak, kotoran dan kesan air pada cermin | Tanya di cawangan |
-| Iron Remover | Servis tambahan | Dari RM15 |
 
 Harga penuh ada di [halaman harga](/ms/harga/) kami.
 
@@ -102,12 +101,6 @@ Speedy juga ada servis **Polish Glass (semua cermin)**. Ia menghilangkan minyak,
 - Cermin depan ada kesan air degil yang tidak hilang dengan cuci biasa.
 
 Kami tulis lebih lanjut tentang memandu waktu hujan dalam [panduan jaga kereta musim hujan](/ms/blog/jaga-kereta-musim-hujan-kota-kinabalu/).
-
-## Iron remover: apa yang boleh dan tak boleh kami cakap
-
-Speedy senaraikan Iron Remover sebagai servis tambahan dari RM15. Kami tiada penerangan terperinci, jadi kami tak akan berpura-pura memberinya.
-
-Secara umum dalam jagaan kereta, iron remover ialah produk kimia untuk menguraikan zarah logam kecil yang melekat pada cat. Kalau anda rasa perlu, tanya krew apa yang ia akan buat pada kereta anda sebelum bayar.
 
 ## Jadi pilih yang mana?
 

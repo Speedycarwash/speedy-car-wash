@@ -92,6 +92,8 @@ function mapSettings(rows: Row[]): Settings {
     email: str("email", s.email),
     hours: str("hours", s.hours),
     facebookUrl: str("facebook_url", s.facebookUrl),
+    instagramUrl: str("instagram_url", s.instagramUrl),
+    tiktokUrl: str("tiktok_url", s.tiktokUrl),
     googleRating: Number(kv.google_rating ?? s.googleRating),
     googleReviewCount: Number(kv.google_review_count ?? s.googleReviewCount),
     googleReviewsUrl: str("google_reviews_url", s.googleReviewsUrl),
@@ -103,6 +105,9 @@ function mapSettings(rows: Row[]): Settings {
     foundedYear: Number(kv.founded_year ?? s.foundedYear),
   };
 }
+
+// Services that have been discontinued. Dropped here so they disappear even if a row is still in the database.
+const DISCONTINUED_PRICE_IDS = new Set(["iron-remover"]);
 
 export async function getContent(): Promise<SiteContent> {
   "use cache";
@@ -134,7 +139,7 @@ export async function getContent(): Promise<SiteContent> {
     }
     return {
       outlets: (outlets.data as Row[]).map(mapOutlet),
-      prices: (prices.data as Row[]).map(mapPrice),
+      prices: (prices.data as Row[]).map(mapPrice).filter((p) => !DISCONTINUED_PRICE_IDS.has(p.id)),
       services: ((services.data ?? []) as Row[]).map(mapService),
       promotions: ((promotions.data ?? []) as Row[]).map(mapPromotion),
       reviews: ((reviews.data ?? []) as Row[]).map(mapReview),
