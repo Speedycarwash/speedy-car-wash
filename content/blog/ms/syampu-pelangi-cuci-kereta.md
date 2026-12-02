@@ -5,7 +5,7 @@ date: "2026-11-12"
 lang: ms
 slug: syampu-pelangi-cuci-kereta
 pair: rainbow-colour-shampoo-car-wash
-hero: svc-rainbow
+hero: blog-rainbow
 heroAlt: "Buih syampu pelangi berwarna-warni di atas kereta di Speedy Car Wash"
 keywords:
   - cuci kereta pelangi

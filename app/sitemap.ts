@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pair("/faq/", "/ms/soalan-lazim/", SITE_UPDATED, 0.7),
     ...pair("/blog/", "/ms/blog/", SITE_UPDATED, 0.7),
     { url: abs("/promotion/"), lastModified: SITE_UPDATED, priority: 0.6 },
-    { url: abs("/mobile-app/"), lastModified: SITE_UPDATED, priority: 0.6 },
+    ...pair("/mobile-app/", "/ms/aplikasi/", SITE_UPDATED, 0.6),
     { url: abs("/about-us/"), lastModified: SITE_UPDATED, priority: 0.5 },
     { url: abs("/contacts/"), lastModified: SITE_UPDATED, priority: 0.6 },
     { url: abs("/privacy/"), lastModified: SITE_UPDATED, priority: 0.2 },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { alternatesFor } from "@/lib/seo";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Star } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -34,6 +34,7 @@ const values = [
 
 export default async function AboutPage() {
   const { settings, outlets } = await getContent();
+  const rounded = Math.round(settings.googleRating);
 
   return (
     <>
@@ -154,36 +155,59 @@ export default async function AboutPage() {
         </Reveal>
       </Section>
 
-      <Section
-        tone="white"
-        eyebrow="Google reviews"
-        title="What customers say at each outlet"
-        intro={`Read the Google reviews for any of our ${outlets.length} outlets.`}
-      >
-        <Reveal
-          as="ul"
-          className="list-none [&>li]:border-t-[3px] [&>li]:border-dashed [&>li]:border-brand-line"
-        >
-          {outlets.map((o) => (
-            <li
-              key={o.slug}
+      <Section tone="white">
+        <div className="mx-auto max-w-2xl drop-shadow-[0_18px_24px_rgb(11_26_58/0.25)]">
+          <Reveal className="tear-both bg-paper paper-grain px-6 pb-14 pt-12 text-center sm:px-10">
+            <div data-reveal className="flex justify-center gap-1" aria-hidden>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Star
+                  key={n}
+                  className={`size-8 ${n <= rounded ? "fill-sun text-brand-ink" : "text-brand-line"}`}
+                />
+              ))}
+            </div>
+            <p
               data-reveal
-              className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+              className="num mt-3 font-display text-8xl font-black italic leading-none text-brand"
             >
-              <span className="font-display text-3xl font-extrabold italic leading-none text-brand-ink md:text-4xl">
-                {o.name}
-              </span>
+              {settings.googleRating.toFixed(1)}
+              <span className="sr-only"> out of 5 on Google</span>
+            </p>
+            <p data-reveal className="mt-3 text-base text-muted">
+              Rated on Google, based on {settings.googleReviewCount} reviews (Penampang outlet)
+            </p>
+            <div data-reveal className="mt-6 flex justify-center">
               <Button
-                href={o.mapsUrl}
+                href={settings.googleReviewsUrl}
                 variant="outline"
                 icon={<ExternalLink className="size-5" aria-hidden />}
-                aria-label={`Read Google reviews for the ${o.name} outlet`}
               >
-                Read reviews
+                Read our Google reviews
               </Button>
-            </li>
-          ))}
-        </Reveal>
+            </div>
+            <div data-reveal className="mt-8 border-t-[3px] border-dashed border-brand-line pt-6">
+              <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-brand">
+                Reviews for our other outlets
+              </p>
+              <ul className="mt-4 flex list-none flex-wrap justify-center gap-3">
+                {outlets
+                  .filter((o) => o.slug !== "penampang")
+                  .map((o) => (
+                    <li key={o.slug}>
+                      <Button
+                        href={o.mapsUrl}
+                        variant="outline"
+                        icon={<ExternalLink className="size-4" aria-hidden />}
+                        aria-label={`Read Google reviews for the ${o.name} outlet`}
+                      >
+                        {o.name}
+                      </Button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </Section>
 
       <section className="ground-night py-16 text-center sm:py-20 md:py-28">

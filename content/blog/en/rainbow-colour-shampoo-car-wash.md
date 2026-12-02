@@ -5,7 +5,7 @@ date: "2026-11-12"
 lang: en
 slug: rainbow-colour-shampoo-car-wash
 pair: syampu-pelangi-cuci-kereta
-hero: svc-rainbow
+hero: blog-rainbow
 heroAlt: "Colourful rainbow foam shampoo on a car at Speedy Car Wash"
 keywords:
   - rainbow car wash Kota Kinabalu
