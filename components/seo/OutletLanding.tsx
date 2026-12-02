@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { img } from "@/lib/images";
+import { img, imgPosition } from "@/lib/images";
 import { ROUTES, t } from "@/lib/i18n";
 import { HREFLANG, alternatesFor, breadcrumbSchema, outletSchema, type Lang } from "@/lib/seo";
 import type { Outlet, ServicePrice, Settings } from "@/lib/types";
@@ -308,7 +308,9 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
               src={img(outlet.image)}
               alt={fill(ui.photoAlt, vars)}
               fill
-              sizes="(min-width: 1024px) 560px, 100vw"
+              sizes="(min-width: 1024px) 1120px, 100vw"
+              quality={90}
+              style={{ objectPosition: imgPosition(outlet.image) }}
               className="object-cover"
             />
           </div>

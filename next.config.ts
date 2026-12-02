@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   trailingSlash: true,
   images: {
+    qualities: [75, 90],
     // Local placeholder.svg only; all real photos are local files in /public/images.
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

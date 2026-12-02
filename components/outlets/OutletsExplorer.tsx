@@ -6,6 +6,7 @@ import { LocateFixed, MapPin, Navigation, Phone, Zap, Clock, Map as MapIcon } fr
 import { Reveal } from "@/components/ui/Reveal";
 import { prefersReducedMotion } from "@/lib/gsap";
 import type { Outlet } from "@/lib/types";
+import { imgPosition } from "@/lib/images";
 
 export type OutletView = Outlet & { imageSrc: string };
 
@@ -200,9 +201,11 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                   fill
                   sizes={
                     wide
-                      ? "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
-                      : "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                      ? "(min-width: 1024px) 840px, (min-width: 640px) 50vw, 100vw"
+                      : "(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
                   }
+                  quality={90}
+                  style={{ objectPosition: imgPosition(o.image) }}
                   className="object-cover"
                 />
                 {o.expressLane && (
