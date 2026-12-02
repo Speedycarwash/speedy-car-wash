@@ -13,6 +13,8 @@ const mix = ([a, b]: [number, number], t: number) => a + (b - a) * t;
 function LaneCar({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 22" aria-hidden className={className}>
+      {/* drawn facing left; mirrored so the nose points the way the car drives (right) */}
+      <g transform="translate(48 0) scale(-1 1)">
       <path
         d="M3 15.5c0-2.6 1.6-4.2 4.4-4.8l6.4-1.3 6.2-5.1c1-.8 2.2-1.3 3.5-1.3h10.4c1.7 0 3.2.8 4.2 2.1l3.4 4.6c2.6.6 3.5 2 3.5 4.3v2.1c0 .9-.7 1.6-1.6 1.6H4.6c-.9 0-1.6-.7-1.6-1.6z"
         fill="var(--color-sun)"
@@ -23,6 +25,7 @@ function LaneCar({ className = "" }: { className?: string }) {
       <circle cx="13" cy="17.5" r="1.4" fill="#fff" />
       <circle cx="37" cy="17.5" r="3.6" fill="var(--color-brand-ink)" />
       <circle cx="37" cy="17.5" r="1.4" fill="#fff" />
+      </g>
     </svg>
   );
 }
