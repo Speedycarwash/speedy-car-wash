@@ -12,6 +12,7 @@ import { PriceBoard } from "@/components/home/PriceBoard";
 import { OutletExits } from "@/components/home/OutletExits";
 import { ExitTicket } from "@/components/home/ExitTicket";
 import { AppSection } from "@/components/home/AppSection";
+import { CheapWashInfo } from "@/components/home/CheapWashInfo";
 import { findPrice, startingPrice } from "@/components/home/data";
 
 // The home page is a drive-thru wash tunnel: each scene is a station
@@ -63,6 +64,7 @@ export async function HomeBody({ lang }: { lang: Lang }) {
       <PriceBoard groups={groups} />
       <OutletExits lang={lang} outlets={outlets} settings={settings} />
       <AppSection lang={lang} settings={settings} />
+      <CheapWashInfo lang={lang} small={groups[0].small?.price ?? "RM9"} big={groups[0].big?.price ?? "RM11"} />
       <ExitTicket settings={settings} outlets={outlets} callLines={callLines(outlets)} price={start} />
     </>
   );
