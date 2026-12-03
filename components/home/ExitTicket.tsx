@@ -147,7 +147,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
       className="scene-exit ground-deep relative"
     >
       <div data-stage className="scene-stage-md relative flex items-center pb-action-bar pt-16">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] md:gap-12 md:pt-8 md:pb-28 lg:gap-20">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:gap-12 md:pt-8 md:pb-28 lg:gap-20">
           {/* Heading */}
           <div>
             <p className="mb-4 inline-flex -skew-x-6 rounded-md bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink sm:text-sm">
@@ -166,13 +166,13 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
           </div>
 
           {/* Ticket machine */}
-          <div className="mx-auto w-full max-w-[27rem]">
+          <div className="mx-auto w-full max-w-[30rem]">
             {/* The slot bar: dark, wider than the ticket, sits over its top edge */}
-            <div className="relative z-20 flex h-10 items-center justify-between rounded-xl bg-night px-4 ring-1 ring-white/15">
-              <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-white/70">
+            <div className="relative z-20 flex h-10 items-center justify-between gap-3 rounded-xl bg-night px-4 ring-1 ring-white/15">
+              <span className="whitespace-nowrap text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-white/70">
                 {tr(lang, "Take ticket")}
               </span>
-              <span aria-hidden className="absolute inset-x-[22%] top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-black ring-1 ring-white/10" />
+              <span aria-hidden className="h-2.5 min-w-0 flex-1 rounded-full bg-black ring-1 ring-white/10" />
               <span aria-hidden className="flex gap-1.5">
                 <span className="size-2 rounded-full bg-rain-red" />
                 <span className="size-2 rounded-full bg-rain-yellow" />
@@ -281,19 +281,19 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                   <div aria-hidden className="lane-dash my-3 h-0.5 text-brand-ink/40" />
 
                   {/* Calls to action */}
-                  <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                     <Button
                       href={settings.whatsappUrl}
                       variant="sun"
                       icon={<MessageCircle size={20} aria-hidden />}
-                      className="flex-1 px-4"
+                      className="flex-1 px-3"
                     >
                       {tr(lang, "WhatsApp us")}
                     </Button>
                     <CallChooser
                       lines={callLines}
                       support={{ display: settings.whatsappDisplay, url: settings.whatsappUrl }}
-                      className="inline-flex min-h-12 flex-1 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand px-4 text-base font-bold tracking-[0.01em] text-brand transition-colors duration-150 hover:bg-brand hover:text-white"
+                      className="inline-flex min-h-12 flex-1 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand px-3 text-base font-bold tracking-[0.01em] text-brand transition-colors duration-150 hover:bg-brand hover:text-white"
                     >
                       <Phone size={20} aria-hidden />
                       {tr(lang, "Call an outlet")}
