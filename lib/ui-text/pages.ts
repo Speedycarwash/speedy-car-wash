@@ -25,7 +25,6 @@ export const PAGES: Record<string, [string, string]> = {
   "Microfiber Silver Towel": ["Tuala Mikrofiber Perak", "超细纤维毛巾（银色）"],
   "Tyre Wax Holder": ["Bekas Wax Tayar", "轮胎蜡支架"],
   "Tyre Wax Oil 500ML": ["Minyak Wax Tayar 500ML", "轮胎蜡油 500ML"],
-  "Car Soft Wiper": ["Pengelap Lembut Kereta", "汽车软刮水器"],
   "Perfume Box": ["Kotak Pewangi", "香氛盒"],
   "Since 2015": ["Sejak 2015", "始于 2015 年"],
   "About Speedy Car Wash": ["Tentang Speedy Car Wash", "关于 Speedy Car Wash"],

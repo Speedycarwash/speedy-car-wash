@@ -1,6 +1,6 @@
 ---
 title: "Rainy season car care in Kota Kinabalu: a simple routine"
-description: "A simple rainy season car care routine for Kota Kinabalu: wipers, glass coating, washing after rain and muddy roads, with Speedy prices from RM7 to RM100."
+description: "A simple rainy season car care routine for Kota Kinabalu: wipers, glass coating, washing after rain and muddy roads, with Speedy prices from RM10 to RM100."
 date: "2026-11-12"
 lang: en
 slug: rainy-season-car-care-kota-kinabalu
@@ -17,7 +17,7 @@ faq:
   - q: "Should I wash my car after it rains?"
     a: "Yes, especially if you drove through mud or standing water. Rain does not clean a car. It leaves dirt and water spots behind. A drive-thru wash at Speedy starts from RM9 for a small car."
   - q: "How much do new wipers cost at Speedy?"
-    a: "A Car Soft Wiper is RM7 per piece (RM6 for app members), and a silicone coated wiper is RM15 per piece."
+    a: "A silicone coated wiper is RM15 per piece."
   - q: "Does glass coating help in heavy rain?"
     a: "Speedy describes its glass coating as water-repellent, reducing the need for wipers and giving better visibility even during heavy rain. Windscreen only is from RM100, and all glass from RM200."
   - q: "What is GTM Windscreen Cleaner?"
@@ -28,7 +28,7 @@ faq:
 
 ## What does a car need in the rainy season?
 
-Four things: clear glass, good wipers, regular washing and a quick check for mud. Glass and wipers are about seeing the road. Washing keeps rain dirt from sitting on the paint. At Speedy, wipers start from RM7 per piece, GTM Windscreen Cleaner is RM10, and glass coating starts from RM100.
+Four things: clear glass, good wipers, regular washing and a quick check for mud. Glass and wipers are about seeing the road. Washing keeps rain dirt from sitting on the paint. At Speedy, a silicone coated wiper is RM15 per piece, GTM Windscreen Cleaner is RM10, and glass coating starts from RM100.
 
 Here is a simple routine you can follow without much fuss.
 
@@ -53,7 +53,6 @@ Speedy sells two types:
 
 | Wiper | Price |
 |---|---|
-| Car Soft Wiper | RM7 per piece (RM6 for app members) |
 | Silicone coated wiper | RM15 per piece |
 
 Most cars have two front wipers, so double the price for a pair. If you are unsure which one fits your car, ask the crew at the outlet.
@@ -142,7 +141,7 @@ This is why a quick wash after the rain is better than waiting a week. It is als
 ## A simple rainy season checklist
 
 1. Clean the windscreen (GTM Windscreen Cleaner, RM10).
-2. Test the wipers and replace if needed (from RM7 per piece).
+2. Test the wipers and replace if needed (RM15 per piece).
 3. Decide on glass coating if you drive a lot in the rain (from RM100).
 4. Add a Water Coating for the paint (RM12 or RM15).
 5. Wash the car after heavy rain (from RM9).

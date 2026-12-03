@@ -1,6 +1,6 @@
 ---
 title: "Jaga kereta musim hujan di Kota Kinabalu: rutin yang mudah"
-description: "Rutin mudah jaga kereta musim hujan di Kota Kinabalu: pengelap, glass coating, cuci lepas hujan dan jalan berlumpur, harga Speedy dari RM7 hingga RM100."
+description: "Rutin mudah jaga kereta musim hujan di Kota Kinabalu: pengelap, glass coating, cuci lepas hujan dan jalan berlumpur, harga Speedy dari RM10 hingga RM100."
 date: "2026-11-12"
 lang: ms
 slug: jaga-kereta-musim-hujan-kota-kinabalu
@@ -17,7 +17,7 @@ faq:
   - q: "Perlu cuci kereta lepas hujan ke?"
     a: "Ya, terutama kalau anda lalu jalan berlumpur atau air bertakung. Hujan tidak membersihkan kereta. Ia meninggalkan kotoran dan tompok air. Cuci pandu lalu di Speedy dari RM9 untuk kereta kecil."
   - q: "Berapa harga pengelap baru di Speedy?"
-    a: "Car Soft Wiper RM7 sekeping (RM6 untuk ahli aplikasi), dan silicone coated wiper RM15 sekeping."
+    a: "Silicone coated wiper RM15 sekeping."
   - q: "Glass coating membantu waktu hujan lebat?"
     a: "Speedy menerangkan glass coating sebagai salutan tahan air yang mengurangkan keperluan pengelap dan memberi penglihatan lebih jelas walaupun hujan lebat. Cermin depan sahaja dari RM100, semua cermin dari RM200."
   - q: "Apa itu GTM Windscreen Cleaner?"
@@ -28,7 +28,7 @@ faq:
 
 ## Apa yang kereta perlukan waktu hujan?
 
-Empat perkara: cermin yang jelas, pengelap yang elok, cuci yang kerap dan semakan cepat untuk lumpur. Cermin dan pengelap tentang melihat jalan. Cuci pula elak kotoran hujan melekat pada cat. Di Speedy, pengelap dari RM7 sekeping, GTM Windscreen Cleaner RM10, dan glass coating dari RM100.
+Empat perkara: cermin yang jelas, pengelap yang elok, cuci yang kerap dan semakan cepat untuk lumpur. Cermin dan pengelap tentang melihat jalan. Cuci pula elak kotoran hujan melekat pada cat. Di Speedy, silicone coated wiper RM15 sekeping, GTM Windscreen Cleaner RM10, dan glass coating dari RM100.
 
 Ini rutin mudah yang boleh diikuti tanpa banyak kerenah.
 
@@ -53,7 +53,6 @@ Speedy jual dua jenis:
 
 | Pengelap | Harga |
 |---|---|
-| Car Soft Wiper | RM7 sekeping (RM6 untuk ahli aplikasi) |
 | Silicone coated wiper | RM15 sekeping |
 
 Kebanyakan kereta ada dua pengelap depan, jadi darabkan harga untuk sepasang. Kalau tak pasti yang mana sesuai dengan kereta anda, tanya krew di cawangan.
@@ -142,7 +141,7 @@ Itulah sebab cuci cepat selepas hujan lebih baik daripada tunggu seminggu. Di si
 ## Senarai semak musim hujan
 
 1. Bersihkan cermin depan (GTM Windscreen Cleaner, RM10).
-2. Uji pengelap dan tukar kalau perlu (dari RM7 sekeping).
+2. Uji pengelap dan tukar kalau perlu (RM15 sekeping).
 3. Pertimbangkan glass coating kalau kerap memandu waktu hujan (dari RM100).
 4. Tambah Water Coating untuk cat (RM12 atau RM15).
 5. Cuci kereta lepas hujan lebat (dari RM9).

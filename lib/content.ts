@@ -106,8 +106,9 @@ function mapSettings(rows: Row[]): Settings {
   };
 }
 
-// Services that have been discontinued. Dropped here so they disappear even if a row is still in the database.
-const DISCONTINUED_PRICE_IDS = new Set(["iron-remover"]);
+// Services and products that have been discontinued. Dropped here so they disappear even if a row is still in the database.
+const DISCONTINUED_PRICE_IDS = new Set(["iron-remover", "car-soft-wiper"]);
+const DISCONTINUED_PROMOTION_IDS = new Set(["product-car-soft-wiper"]);
 
 export async function getContent(): Promise<SiteContent> {
   "use cache";
@@ -141,7 +142,9 @@ export async function getContent(): Promise<SiteContent> {
       outlets: (outlets.data as Row[]).map(mapOutlet),
       prices: (prices.data as Row[]).map(mapPrice).filter((p) => !DISCONTINUED_PRICE_IDS.has(p.id)),
       services: ((services.data ?? []) as Row[]).map(mapService),
-      promotions: ((promotions.data ?? []) as Row[]).map(mapPromotion),
+      promotions: ((promotions.data ?? []) as Row[])
+        .map(mapPromotion)
+        .filter((p) => !DISCONTINUED_PROMOTION_IDS.has(p.id)),
       reviews: ((reviews.data ?? []) as Row[]).map(mapReview),
       settings: mapSettings((settings.data ?? []) as Row[]),
     };

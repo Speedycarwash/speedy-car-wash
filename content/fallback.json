@@ -301,14 +301,6 @@
       "sort": 27
     },
     {
-      "id": "car-soft-wiper",
-      "category": "retail",
-      "name": "Car Soft Wiper",
-      "price": "RM7 per piece",
-      "amount": null,
-      "sort": 28
-    },
-    {
       "id": "silicone-coated-wiper",
       "category": "retail",
       "name": "Silicone coated wiper",
@@ -522,14 +514,6 @@
       "normalPrice": "RM18",
       "memberPrice": "RM15",
       "sort": 12
-    },
-    {
-      "id": "product-car-soft-wiper",
-      "kind": "product",
-      "item": "Car Soft Wiper",
-      "normalPrice": "RM7",
-      "memberPrice": "RM6",
-      "sort": 13
     },
     {
       "id": "product-perfume-box",

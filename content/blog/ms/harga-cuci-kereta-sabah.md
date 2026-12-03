@@ -125,7 +125,6 @@ Ada yang beli sedikit barang sementara menunggu. Ini harga runcitnya:
 - Pencuci Cermin GTM: RM10
 - Pewangi: RM10
 - Dr Fresh (membunuh serangga, terutamanya lipas, dan bakteria): RM42
-- Pengelap Lembut Kereta: RM7 sekeping
 - Pengelap bersalut silikon: RM15 sekeping
 - Tuala mikrofiber: dari RM8
 

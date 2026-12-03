@@ -125,7 +125,6 @@ Some people grab a few extras while they wait. Here are the retail prices:
 - GTM Windscreen Cleaner: RM10
 - Perfume: RM10
 - Dr Fresh (kills insects, especially cockroaches, and bacteria): RM42
-- Car Soft Wiper: RM7 per piece
 - Silicone coated wiper: RM15 per piece
 - Microfiber towel: from RM8
 

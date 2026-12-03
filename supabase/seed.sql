@@ -36,7 +36,6 @@ insert into public.service_prices (id, category, name, price, amount, sort) valu
   ('gtm-windscreen-cleaner', 'retail', 'GTM Windscreen Cleaner', 'RM10', 10, 25),
   ('perfume', 'retail', 'Perfume', 'RM10', 10, 26),
   ('dr-fresh', 'retail', 'Dr Fresh (Cockroaches, insect and bacteria killer)', 'RM42', 42, 27),
-  ('car-soft-wiper', 'retail', 'Car Soft Wiper', 'RM7 per piece', null, 28),
   ('silicone-coated-wiper', 'retail', 'Silicone coated wiper', 'RM15 per piece', null, 29),
   ('microfiber-towel', 'retail', 'Microfiber Towel', 'from RM8 onwards', null, 30),
   ('car-battery', 'battery', 'Yokohama, Yoko, Yokobatt, Yokogrid & Amaron brand', 'Call to enquire', null, 31);
@@ -69,7 +68,6 @@ insert into public.promotions (id, kind, item, normal_price, member_price, sort)
   ('product-microfiber-silver-towel', 'product', 'Microfiber Silver Towel', 'RM8', 'RM6', 10),
   ('product-tyre-wax-holder', 'product', 'Tyre Wax Holder', 'RM18', 'RM15', 11),
   ('product-tyre-wax-oil-500ml', 'product', 'Tyre Wax Oil 500ML', 'RM18', 'RM15', 12),
-  ('product-car-soft-wiper', 'product', 'Car Soft Wiper', 'RM7', 'RM6', 13),
   ('product-perfume-box', 'product', 'Perfume Box', 'RM10', 'RM9', 14);
 
 insert into public.reviews (id, author, review_date, text, featured, sort) values
