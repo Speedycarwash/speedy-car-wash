@@ -1,26 +1,11 @@
 // The Speedy app page, shared by the English (/mobile-app/), Malay (/ms/aplikasi/) and Chinese (/zh/mobile-app/) routes.
 // All copy lives in COPY below so the two languages stay in step.
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
-import {
-  Banknote,
-  CalendarCheck,
-  Cake,
-  Coins,
-  Disc3,
-  Download,
-  Gift,
-  Percent,
-  Store,
-  Target,
-  Ticket,
-  Trophy,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { Download, Gift } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import type { Lang } from "@/lib/seo";
+import { BenefitGrid, type Benefit, type Tier } from "@/components/app/BenefitGrid";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -33,19 +18,12 @@ const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=my.trilobyte.
 // Direct Android APK for Huawei phones, which have no Google Play. Same file as the QR code.
 const HUAWEI_APK = "https://drive.google.com/file/d/1zJHCP7V2m4rQSIy6U3oC-ukzJKH9UvvY/view";
 
-const ICONS: LucideIcon[] = [
-  Gift, Wallet, Users, Percent, Coins, Ticket, Cake, Target, Banknote, CalendarCheck, Trophy, Disc3, Store,
-];
-
-type Tier = { name: string; points: string; cashback: string | null; spin: boolean };
 const TIERS: Tier[] = [
   { name: "Basic", points: "0.5", cashback: null, spin: false },
   { name: "Silver", points: "1", cashback: "1%", spin: true },
   { name: "Gold", points: "1", cashback: "2%", spin: true },
   { name: "Platinum", points: "2", cashback: "3%", spin: true },
 ];
-
-type Benefit = { title: string; text: string; chips?: "points" | "cashback" };
 
 const COPY = {
   en: {
@@ -55,6 +33,8 @@ const COPY = {
       "Collect points, earn cash back, redeem rewards and get a free Normal Wash when you top up RM10 for the first time.",
     appStore: "Download on the App Store",
     playStore: "Get it on Google Play",
+    highlights: { free: "Free!", freeTag: "New user offer", upTo: "Up to", each: "voucher each" },
+    joinCta: "Download the app and claim yours",
     huawei: "Huawei: download APK",
     offerTitle: "Free voucher!",
     offerText: "Top up at least RM10 for the first time and get 1 Normal Wash free.",
@@ -115,6 +95,8 @@ const COPY = {
       "Kumpul points, dapat cash back, tebus rewards dan nikmati cucian biasa percuma untuk tambah nilai pertama RM10.",
     appStore: "Muat turun di App Store",
     playStore: "Dapatkan di Google Play",
+    highlights: { free: "Percuma!", freeTag: "Tawaran pengguna baharu", upTo: "Sehingga", each: "voucher seorang" },
+    joinCta: "Download app dan tebus sekarang",
     huawei: "Huawei: muat turun APK",
     offerTitle: "Baucer percuma!",
     offerText: "Tambah nilai kali pertama (minimum RM10) dan dapat 1 cucian biasa secara percuma.",
@@ -177,6 +159,8 @@ const COPY = {
     intro: "累积积分、赚取现金回赠、兑换奖励，首次充值 RM10 即送一次免费普通洗车。",
     appStore: "在 App Store 下载",
     playStore: "在 Google Play 获取",
+    highlights: { free: "免费！", freeTag: "新用户优惠", upTo: "高达", each: "双方各得礼券" },
+    joinCta: "下载应用，立即领取",
     huawei: "华为手机：下载 APK",
     offerTitle: "免费礼券！",
     offerText: "首次充值至少 RM10，即可免费获得 1 次普通洗车。",
@@ -238,12 +222,6 @@ export async function AppPage({ lang }: { lang: Lang }) {
   const appStore = settings.appStoreUrl ?? APP_STORE;
   const playStore = settings.playStoreUrl ?? GOOGLE_PLAY;
 
-  const chipsFor = (kind: Benefit["chips"]) => {
-    if (kind === "points") return TIERS.map((t) => `${t.name}: ${c.pointsFmt(t.points)}`);
-    if (kind === "cashback") return TIERS.filter((t) => t.cashback).map((t) => `${t.name}: ${t.cashback}`);
-    return undefined;
-  };
-
   return (
     <div lang={lang === "zh" ? "zh-Hans" : undefined}>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
@@ -273,43 +251,18 @@ export async function AppPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <Section tone="white" eyebrow={c.benefitsEyebrow} title={c.benefitsTitle} intro={c.benefitsIntro}>
-        <Reveal as="ul" className="grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {c.benefits.map((b, i) => {
-            const Icon = ICONS[i];
-            const chips = chipsFor(b.chips);
-            return (
-              <li
-                key={b.title}
-                data-reveal
-                className="relative flex flex-col rounded-(--radius-card) border border-brand-line bg-white p-6 shadow-card"
-              >
-                <span className="num absolute right-5 top-4 font-display text-5xl font-black italic leading-none text-brand-soft">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="inline-flex size-16 items-center justify-center rounded-full border-[3px] border-rain-red bg-sun text-brand-ink">
-                  <Icon className="size-8" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-display text-3xl font-extrabold italic leading-none text-brand-ink">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-base text-muted">{b.text}</p>
-                {chips && (
-                  <ul className="mt-4 flex list-none flex-wrap gap-2">
-                    {chips.map((chip) => (
-                      <li
-                        key={chip}
-                        className="rounded-full bg-brand-soft px-3 py-1 text-sm font-bold text-brand-deep"
-                      >
-                        {chip}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </Reveal>
+      <Section tone="soft" eyebrow={c.benefitsEyebrow} title={c.benefitsTitle} intro={c.benefitsIntro}>
+        <BenefitGrid
+          benefits={c.benefits}
+          tiers={TIERS}
+          highlights={c.highlights}
+          pointsFmt={c.pointsFmt}
+        />
+        <div className="mt-10 flex justify-center">
+          <Button href="#download" variant="brand" icon={<Download aria-hidden className="size-5" />}>
+            {c.joinCta}
+          </Button>
+        </div>
       </Section>
 
       <Section tone="deep" eyebrow={c.tierEyebrow} title={c.tierTitle} intro={c.tierIntro}>
@@ -351,7 +304,7 @@ export async function AppPage({ lang }: { lang: Lang }) {
         </Reveal>
       </Section>
 
-      <Section tone="soft" eyebrow={c.downloadEyebrow} title={c.downloadTitle}>
+      <Section id="download" tone="soft" eyebrow={c.downloadEyebrow} title={c.downloadTitle}>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
           <div className="space-y-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -67,8 +67,8 @@ insert into public.promotions (id, kind, item, normal_price, member_price, sort)
   ('product-microfiber-coffee-towel', 'product', 'Microfiber Coffee Towel', 'RM9', 'RM7', 8),
   ('product-microfiber-red-towel', 'product', 'Microfiber Red Towel', 'RM9', 'RM7', 9),
   ('product-microfiber-silver-towel', 'product', 'Microfiber Silver Towel', 'RM8', 'RM6', 10),
-  ('product-tyre-wax-holder', 'product', 'Tyre Wax Holder', 'RM15', 'RM12', 11),
-  ('product-tyre-wax-oil-500ml', 'product', 'Tyre Wax Oil 500ML', 'RM15', 'RM12', 12),
+  ('product-tyre-wax-holder', 'product', 'Tyre Wax Holder', 'RM18', 'RM15', 11),
+  ('product-tyre-wax-oil-500ml', 'product', 'Tyre Wax Oil 500ML', 'RM18', 'RM15', 12),
   ('product-car-soft-wiper', 'product', 'Car Soft Wiper', 'RM7', 'RM6', 13),
   ('product-perfume-box', 'product', 'Perfume Box', 'RM10', 'RM9', 14);
 

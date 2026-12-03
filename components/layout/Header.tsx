@@ -55,7 +55,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
           scrolled || open ? "opacity-100" : "opacity-0"
         }`}
       />
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 md:h-20">
         <Link href="/" className="flex items-center gap-2" aria-label="Speedy Car Wash home">
           <Image
             src={logoSrc}
@@ -65,19 +65,19 @@ export function Header({ logoSrc, callLines, support }: Props) {
             className="size-10 -rotate-3 rounded-xl object-cover shadow-card md:size-11"
             preload
           />
-          <span className="font-display text-2xl font-black italic leading-none tracking-tight text-white md:text-[1.7rem]">
-            SPEEDY <span className="text-sun">CAR WASH</span>
+          <span className="font-display text-xl font-black italic leading-none sm:whitespace-nowrap sm:text-2xl tracking-tight text-white md:text-[1.7rem] xl:text-2xl">
+            SPEEDY <span className="block whitespace-nowrap text-sun sm:inline">CAR WASH</span>
           </span>
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-[0.95rem] font-bold transition-colors duration-150 ${
+                  className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-bold transition-colors duration-150 ${
                     isActive(n.href) ? "bg-sun text-brand-ink" : "text-white hover:bg-white/12 hover:text-sun"
                   }`}
                 >
@@ -92,7 +92,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex min-h-10 items-center rounded-full border-2 border-white/70 p-0.5 text-sm font-extrabold"
+            className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border-2 border-white/70 p-0.5 text-sm font-extrabold"
           >
             {LANGS.map((l) =>
               lang === l.code ? (
@@ -100,7 +100,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
                   key={l.code}
                   aria-current="true"
                   lang={l.tag}
-                  className="rounded-full bg-sun px-3 py-1 text-brand-ink"
+                  className="rounded-full bg-sun px-2 py-1 text-brand-ink sm:px-2.5"
                 >
                   {l.label}
                 </span>
@@ -110,7 +110,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
                   href={langPath(pathname, l.code)}
                   hrefLang={l.hreflang}
                   lang={l.tag}
-                  className="rounded-full px-3 py-1 text-white hover:text-sun"
+                  className="rounded-full px-2 py-1 text-white hover:text-sun sm:px-2.5"
                 >
                   {l.label}
                 </Link>
@@ -120,7 +120,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
           <CallChooser
             lines={callLines}
             support={support}
-            className="bevel hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-5 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"
+            className="bevel hidden min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-sun px-4 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />
             Call an outlet

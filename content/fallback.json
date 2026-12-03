@@ -511,16 +511,16 @@
       "id": "product-tyre-wax-holder",
       "kind": "product",
       "item": "Tyre Wax Holder",
-      "normalPrice": "RM15",
-      "memberPrice": "RM12",
+      "normalPrice": "RM18",
+      "memberPrice": "RM15",
       "sort": 11
     },
     {
       "id": "product-tyre-wax-oil-500ml",
       "kind": "product",
       "item": "Tyre Wax Oil 500ML",
-      "normalPrice": "RM15",
-      "memberPrice": "RM12",
+      "normalPrice": "RM18",
+      "memberPrice": "RM15",
       "sort": 12
     },
     {
