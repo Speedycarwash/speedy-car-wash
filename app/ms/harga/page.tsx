@@ -62,7 +62,7 @@ const NAMES: Record<string, string> = {
   "car-soft-wiper": "Wiper Lembut Kereta",
   "silicone-coated-wiper": "Wiper Bersalut Silikon",
   "microfiber-towel": "Tuala Mikrofiber",
-  "car-battery": "Bateri Yokohama, Yokobatt & Amaron",
+  "car-battery": "Bateri Yokohama, Yoko, Yokobatt, Yokogrid & Amaron",
 };
 
 /** Translate the words around the amount ("from RM50 onwards"); the RM figure is never touched. */

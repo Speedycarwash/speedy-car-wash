@@ -141,7 +141,7 @@ export default async function SoalanLazimPage() {
           q: "Ada jual bateri kereta?",
           a: (
             <>
-              Kami ada bateri kereta jenama Yokohama, Yokobatt dan Amaron. Kami juga boleh hantar dan
+              Kami ada bateri kereta jenama Yokohama, Yoko, Yokobatt, Yokogrid dan Amaron. Kami juga boleh hantar dan
               pasang di lokasi anda dalam kawasan Kota Kinabalu. Sila telefon cawangan terdekat untuk
               bertanya: {callList}.
             </>

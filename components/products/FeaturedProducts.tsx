@@ -2,7 +2,7 @@
 // car batteries and anti-bacteria fogging.
 // Prices come from the content data; the wording only repeats what the price list and FAQ say.
 import Image from "next/image";
-import { BatteryCharging, Bug, Check, CloudFog, MessageCircle, Phone, SprayCan, Truck } from "lucide-react";
+import { Bug, Check, CloudFog, MessageCircle, Palette, Phone, SprayCan, Truck } from "lucide-react";
 import { CallChooser } from "@/components/layout/CallChooser";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -11,7 +11,7 @@ import { callLines } from "@/lib/phones";
 import type { Lang } from "@/lib/seo";
 import type { Outlet, Promotion, Settings } from "@/lib/types";
 
-const BRANDS = ["Yokohama", "Yokobatt", "Amaron"];
+const BRANDS = ["Yokohama", "Yoko", "Yokobatt", "Yokogrid", "Amaron"];
 
 const COPY = {
   en: {
@@ -35,9 +35,12 @@ const COPY = {
         "High quality material, safe to use",
         "Free from formaldehyde and toxins",
       ],
-      price: "Price depends on your car model",
+      custom: "Custom made: pick your colour",
+      customText: "Choose the colour you like to match your car.",
+      from: "Starting from as low as",
+      price: "Final price depends on your car model",
       ask: "Get my price on WhatsApp",
-      message: "Hi Speedy, I would like a price for Motto car mats. My car model is: ",
+      message: "Hi Speedy, I would like a price for Motto car mats. My car model is: \nPreferred colour: ",
       alt: "Motto car mats fitted in a car, with a list of their benefits",
     },
     fog: {
@@ -52,16 +55,17 @@ const COPY = {
     },
     fresh: {
       hook: "Cockroaches or a musty smell in the car?",
-      points: ["Kills cockroaches and other insects", "Kills bacteria", "Fresh lemon scent"],
+      points: ["Repels and kills small insects such as cockroaches and ants", "Kills bacteria and germs", "Freshens the air in your car and home", "Removes unpleasant odours"],
       normal: "Normal price",
       member: "App member",
       save: "Save RM",
       order: "Order on WhatsApp",
       message: "Hi Speedy, I would like to order Dr Fresh.",
-      alt: "Dr Fresh car anti-bacterial spray",
+      alt: "Dr Fresh insect and anti-bacterial spray poster",
     },
     battery: {
       title: "Car battery",
+      alt: "Poster of car batteries: Yoko, Yokobatt, Yokogrid, Yokohama EFB Advance and Amaron Go",
       service: "We deliver and install at your location",
       area: "Kota Kinabalu area",
       hook: "Engine slow to start? Time to check your battery.",
@@ -93,9 +97,12 @@ const COPY = {
         "Material berkualiti tinggi dan selamat digunakan",
         "Bebas formaldehid dan toksik",
       ],
-      price: "Harga berbeza mengikut jenis kereta",
+      custom: "Custom: pilih warna anda",
+      customText: "Pilih warna kegemaran anda supaya padan dengan kereta.",
+      from: "Harga bermula serendah",
+      price: "Harga akhir mengikut jenis kereta",
       ask: "Tanya harga di WhatsApp",
-      message: "Hai Speedy, saya nak tanya harga karpet Motto. Model kereta saya: ",
+      message: "Hai Speedy, saya nak tanya harga karpet Motto. Model kereta saya: \nWarna pilihan: ",
       alt: "Karpet Motto dipasang dalam kereta, bersama senarai kelebihannya",
     },
     fog: {
@@ -110,16 +117,17 @@ const COPY = {
     },
     fresh: {
       hook: "Ada lipas atau bau hapak dalam kereta?",
-      points: ["Basmi lipas dan serangga lain", "Membunuh bakteria", "Aroma lemon yang segar"],
+      points: ["Menghalau & membasmi serangga kecil seperti lipas dan semut", "Membasmi bakteria & kuman", "Menyegarkan udara dalam kenderaan & kediaman", "Menghilangkan bau kurang menyenangkan"],
       normal: "Harga biasa",
       member: "Member app",
       save: "Jimat RM",
       order: "Order di WhatsApp",
       message: "Hai Speedy, saya nak order Dr Fresh.",
-      alt: "Semburan anti bakteria kereta Dr Fresh",
+      alt: "Poster Dr Fresh pembasmi lipas dan serangga",
     },
     battery: {
       title: "Bateri kereta",
+      alt: "Poster bateri kereta: Yoko, Yokobatt, Yokogrid, Yokohama EFB Advance dan Amaron Go",
       service: "Kami hantar & pasang di lokasi anda",
       area: "Kawasan Kota Kinabalu",
       hook: "Enjin lambat hidup? Masa untuk periksa bateri.",
@@ -151,9 +159,12 @@ const COPY = {
         "优质材料，使用安全",
         "不含甲醛与有毒物质",
       ],
-      price: "价格按车型而定",
+      custom: "专属定制：颜色任您选",
+      customText: "挑选您喜欢的颜色，与爱车完美搭配。",
+      from: "价格低至",
+      price: "最终价格按车型而定",
       ask: "WhatsApp 询价",
-      message: "您好 Speedy，我想了解 Motto 汽车脚垫的价格。我的车型是：",
+      message: "您好 Speedy，我想了解 Motto 汽车脚垫的价格。我的车型是：\n喜欢的颜色：",
       alt: "安装在车内的 Motto 汽车脚垫及其优点列表",
     },
     fog: {
@@ -168,16 +179,17 @@ const COPY = {
     },
     fresh: {
       hook: "车里有蟑螂或霉味？",
-      points: ["杀灭蟑螂及其他昆虫", "杀灭细菌", "清新柠檬香味"],
+      points: ["驱赶并杀灭蟑螂、蚂蚁等小昆虫", "杀灭细菌与病菌", "清新车内与家中空气", "去除难闻异味"],
       normal: "原价",
       member: "应用会员价",
       save: "节省 RM",
       order: "WhatsApp 订购",
       message: "您好 Speedy，我想订购 Dr Fresh。",
-      alt: "Dr Fresh 车用抗菌喷雾",
+      alt: "Dr Fresh 驱虫抗菌喷雾海报",
     },
     battery: {
       title: "汽车电池",
+      alt: "汽车电池海报：Yoko、Yokobatt、Yokogrid、Yokohama EFB Advance 与 Amaron Go",
       service: "送货上门并安装",
       area: "亚庇地区",
       hook: "引擎启动缓慢？该检查电池了。",
@@ -242,6 +254,17 @@ export function FeaturedProducts({
             <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
               <p className="text-sm font-bold uppercase tracking-wider text-sun">{c.mat.hook}</p>
               <h3 className="mt-3 text-5xl sm:text-6xl">{c.mat.title}</h3>
+              <div className="mt-5 flex items-center gap-4 rounded-2xl bg-white p-4 text-brand-ink">
+                <span className="rainbow-gradient inline-flex size-12 shrink-0 items-center justify-center rounded-full">
+                  <span className="inline-flex size-9 items-center justify-center rounded-full bg-white">
+                    <Palette aria-hidden className="size-5" />
+                  </span>
+                </span>
+                <p>
+                  <span className="block text-lg font-extrabold leading-snug">{c.mat.custom}</span>
+                  <span className="block text-sm font-semibold text-muted">{c.mat.customText}</span>
+                </p>
+              </div>
               <ul className="mt-6 grid grid-cols-2 gap-2 sm:gap-3">
                 {c.mat.points.map((point) => (
                   <li key={point} className="flex items-start gap-2 rounded-2xl bg-white/10 px-3 py-2.5 text-sm font-semibold sm:gap-3 sm:px-4 sm:py-3 sm:text-base">
@@ -252,7 +275,9 @@ export function FeaturedProducts({
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-2xl font-bold text-sun">{c.mat.price}</p>
+              <p className="mt-6 text-sm font-bold uppercase tracking-wider text-white/75">{c.mat.from}</p>
+              <p className="font-display text-7xl font-black italic leading-none text-sun">RM388</p>
+              <p className="mt-2 text-sm text-white/75">{c.mat.price}</p>
               <div className="mt-5">
                 <Button
                   href={whatsapp(c.mat.message)}
@@ -265,24 +290,23 @@ export function FeaturedProducts({
             </div>
           </article>
 
-          <article className="flex flex-col overflow-hidden rounded-(--radius-card) bg-brand-ink text-white shadow-lift">
-            <div className="relative aspect-square bg-white">
+          <article className="grid overflow-hidden rounded-(--radius-card) bg-brand-ink text-white shadow-lift md:grid-cols-2 lg:col-span-2">
+            <a
+              href={img("product-dr-fresh-poster")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative block aspect-square self-center"
+            >
               <Image
-                src={img("svc-dr-fresh-photo")}
+                src={img("product-dr-fresh-poster")}
                 alt={c.fresh.alt}
                 fill
                 sizes="(min-width: 1024px) 560px, 100vw"
                 quality={90}
-                className="object-contain"
+                className="object-cover"
               />
-              {saving > 0 && (
-                <span className="bevel absolute right-3 top-3 rotate-3 rounded-lg bg-sun px-3 py-1.5 text-sm font-extrabold uppercase text-brand-ink">
-                  {c.fresh.save}
-                  {saving}
-                </span>
-              )}
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
+            </a>
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
               <p className="flex items-center gap-2 text-sm font-bold text-sun">
                 <Bug aria-hidden className="size-5" />
                 {c.fresh.hook}
@@ -308,8 +332,14 @@ export function FeaturedProducts({
                   <dt className="text-xs font-bold uppercase tracking-wider text-sun">{c.fresh.member}</dt>
                   <dd className="font-display text-6xl font-black italic leading-none text-sun">{member}</dd>
                 </div>
+                {saving > 0 && (
+                  <div className="bevel rotate-3 rounded-lg bg-sun px-3 py-1.5 text-sm font-extrabold uppercase text-brand-ink">
+                    {c.fresh.save}
+                    {saving}
+                  </div>
+                )}
               </dl>
-              <div className="mt-auto pt-6">
+              <div className="pt-6">
                 <Button
                   href={whatsapp(c.fresh.message)}
                   variant="sun"
@@ -321,22 +351,23 @@ export function FeaturedProducts({
             </div>
           </article>
 
-          <article className="flex flex-col overflow-hidden rounded-(--radius-card) bg-brand text-white shadow-lift">
-            <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-sun text-brand-ink">
-              <span aria-hidden className="absolute size-[75%] rounded-full bg-white/40" />
-              <BatteryCharging aria-hidden className="relative size-[55%] -rotate-6" strokeWidth={1.25} />
-              <ul className="absolute inset-x-3 bottom-4 flex flex-wrap justify-center gap-2" aria-label={c.battery.brandsLabel}>
-                {BRANDS.map((brand) => (
-                  <li
-                    key={brand}
-                    className="rounded-full bg-brand-ink px-4 py-2 font-display text-xl font-extrabold italic text-white sm:text-2xl"
-                  >
-                    {brand}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
+          <article className="grid overflow-hidden rounded-(--radius-card) bg-brand text-white shadow-lift md:grid-cols-2 lg:col-span-2">
+            <a
+              href={img("product-battery-poster")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative block aspect-square self-center"
+            >
+              <Image
+                src={img("product-battery-poster")}
+                alt={c.battery.alt}
+                fill
+                sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
+                quality={90}
+                className="object-cover"
+              />
+            </a>
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
               <p className="text-sm font-bold text-sun">{c.battery.hook}</p>
               <h3 className="mt-3 text-5xl">{c.battery.title}</h3>
               <div className="mt-4 flex items-center gap-4 rounded-2xl bg-white p-4 text-brand-ink">
@@ -352,7 +383,7 @@ export function FeaturedProducts({
                 {c.battery.brandsLabel}: {BRANDS.join(", ")}.
               </p>
               <p className="mt-4 text-2xl font-bold text-sun">{c.battery.price}</p>
-              <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
+              <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
                 <Button
                   href={whatsapp(c.battery.message)}
                   variant="sun"

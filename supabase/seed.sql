@@ -39,7 +39,7 @@ insert into public.service_prices (id, category, name, price, amount, sort) valu
   ('car-soft-wiper', 'retail', 'Car Soft Wiper', 'RM7 per piece', null, 28),
   ('silicone-coated-wiper', 'retail', 'Silicone coated wiper', 'RM15 per piece', null, 29),
   ('microfiber-towel', 'retail', 'Microfiber Towel', 'from RM8 onwards', null, 30),
-  ('car-battery', 'battery', 'Yokohama, Yokobatt & Amaron brand', 'Call to enquire', null, 31);
+  ('car-battery', 'battery', 'Yokohama, Yoko, Yokobatt, Yokogrid & Amaron brand', 'Call to enquire', null, 31);
 
 insert into public.service_info (slug, name, description, image, sort) values
   ('rainbow-wash', 'Rainbow Wash', 'Using imported high quality shampoo with added wax content, helps your car''s coat to be shinier and smoother after the wash. The three main colours are red, blue and yellow. Rest assured that these colours will not stain your car after washing.', 'svc-rainbow', 1),

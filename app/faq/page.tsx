@@ -139,7 +139,7 @@ export default async function FaqPage() {
           q: "Do you sell car batteries?",
           a: (
             <>
-              We list Yokohama, Yokobatt and Amaron car batteries. We can also deliver and install one at
+              We list Yokohama, Yoko, Yokobatt, Yokogrid and Amaron car batteries. We can also deliver and install one at
               your location in the Kota Kinabalu area. Please call your nearest outlet to enquire:{" "}
               {callList}.
             </>

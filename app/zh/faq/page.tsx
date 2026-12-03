@@ -143,7 +143,7 @@ export default async function FaqPageZh() {
           q: "有卖汽车电池吗？",
           a: (
             <>
-              我们有 Yokohama、Yokobatt 和 Amaron 品牌的汽车电池，亚庇地区还可送货上门并安装。请致电最近的分店咨询：
+              我们有 Yokohama、Yoko、Yokobatt、Yokogrid 和 Amaron 品牌的汽车电池，亚庇地区还可送货上门并安装。请致电最近的分店咨询：
               {callList}。
             </>
           ),
