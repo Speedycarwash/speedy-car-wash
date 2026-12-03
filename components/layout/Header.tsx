@@ -10,7 +10,7 @@ import type { CallLine } from "@/lib/types";
 import { CallChooser } from "./CallChooser";
 
 
-type Props = { logoSrc: string; callLines: CallLine[] };
+type Props = { logoSrc: string; callLines: CallLine[]; support: { display: string; url: string } };
 
 const LANGS = [
   { code: "en", label: "EN", tag: "en", hreflang: "en-MY" },
@@ -18,7 +18,7 @@ const LANGS = [
   { code: "zh", label: "中文", tag: "zh-Hans", hreflang: "zh-Hans-MY" },
 ] as const;
 
-export function Header({ logoSrc, callLines }: Props) {
+export function Header({ logoSrc, callLines, support }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -119,6 +119,7 @@ export function Header({ logoSrc, callLines }: Props) {
           </div>
           <CallChooser
             lines={callLines}
+            support={support}
             className="bevel hidden min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sun px-5 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />

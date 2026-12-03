@@ -4,12 +4,12 @@ import { MapPin, MessageCircle, Phone } from "lucide-react";
 import type { CallLine } from "@/lib/types";
 import { CallChooser } from "./CallChooser";
 
-type Props = { callLines: CallLine[]; whatsappUrl: string };
+type Props = { callLines: CallLine[]; whatsappUrl: string; whatsappDisplay: string };
 
 const item =
   "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-extrabold tracking-wide transition-colors duration-150";
 
-export function MobileActionBar({ callLines, whatsappUrl }: Props) {
+export function MobileActionBar({ callLines, whatsappUrl, whatsappDisplay }: Props) {
   return (
     <nav
       aria-label="Quick actions"
@@ -18,7 +18,10 @@ export function MobileActionBar({ callLines, whatsappUrl }: Props) {
     >
       <div aria-hidden className="rainbow-bands h-1" />
       <div className="flex">
-        <CallChooser lines={callLines} className={`${item} cursor-pointer text-white hover:bg-white/10`}>
+        <CallChooser
+          lines={callLines}
+          support={{ display: whatsappDisplay, url: whatsappUrl }}
+          className={`${item} cursor-pointer text-white hover:bg-white/10`}>
           <Phone className="size-5" aria-hidden />
           Call
         </CallChooser>

@@ -25,11 +25,13 @@ import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { LangSwitch } from "@/components/seo/LangSwitch";
 
 // Same store links as the /app/ redirect. Settings can override them later.
 const APP_STORE = "https://apps.apple.com/my/app/speedy-car-wash/id1565298898";
 const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=my.trilobyte.speedycarwash";
+
+// Direct Android APK for Huawei phones, which have no Google Play. Same file as the QR code.
+const HUAWEI_APK = "https://drive.google.com/file/d/1zJHCP7V2m4rQSIy6U3oC-ukzJKH9UvvY/view";
 
 const ICONS: LucideIcon[] = [
   Gift, Wallet, Users, Percent, Coins, Ticket, Cake, Target, Banknote, CalendarCheck, Trophy, Disc3, Store,
@@ -53,6 +55,7 @@ const COPY = {
       "Collect points, earn cash back, redeem rewards and get a free Normal Wash when you top up RM10 for the first time.",
     appStore: "Download on the App Store",
     playStore: "Get it on Google Play",
+    huawei: "Huawei: download APK",
     offerTitle: "Free voucher!",
     offerText: "Top up at least RM10 for the first time and get 1 Normal Wash free.",
     benefitsEyebrow: "App benefits",
@@ -112,6 +115,7 @@ const COPY = {
       "Kumpul points, dapat cash back, tebus rewards dan nikmati cucian biasa percuma untuk tambah nilai pertama RM10.",
     appStore: "Muat turun di App Store",
     playStore: "Dapatkan di Google Play",
+    huawei: "Huawei: muat turun APK",
     offerTitle: "Baucer percuma!",
     offerText: "Tambah nilai kali pertama (minimum RM10) dan dapat 1 cucian biasa secara percuma.",
     benefitsEyebrow: "Kelebihan app",
@@ -173,6 +177,7 @@ const COPY = {
     intro: "累积积分、赚取现金回赠、兑换奖励，首次充值 RM10 即送一次免费普通洗车。",
     appStore: "在 App Store 下载",
     playStore: "在 Google Play 获取",
+    huawei: "华为手机：下载 APK",
     offerTitle: "免费礼券！",
     offerText: "首次充值至少 RM10，即可免费获得 1 次普通洗车。",
     benefitsEyebrow: "应用优势",
@@ -227,9 +232,6 @@ const COPY = {
   },
 } as const;
 
-const PATHS: Record<Lang, string> = { en: "/mobile-app/", ms: "/ms/aplikasi/", zh: "/zh/mobile-app/" };
-const OTHERS: Record<Lang, Lang[]> = { en: ["ms", "zh"], ms: ["en", "zh"], zh: ["en", "ms"] };
-
 export async function AppPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const { settings } = await getContent();
@@ -245,18 +247,16 @@ export async function AppPage({ lang }: { lang: Lang }) {
   return (
     <div lang={lang === "zh" ? "zh-Hans" : undefined}>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href={appStore} variant="sun" icon={<Download aria-hidden className="size-5" />}>
             {c.appStore}
           </Button>
           <Button href={playStore} variant="ghost" icon={<Download aria-hidden className="size-5" />}>
             {c.playStore}
           </Button>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {OTHERS[lang].map((o) => (
-            <LangSwitch key={o} lang={lang} target={o} href={PATHS[o]} />
-          ))}
+          <Button href={HUAWEI_APK} variant="ghost" icon={<Download aria-hidden className="size-5" />}>
+            {c.huawei}
+          </Button>
         </div>
       </PageHero>
 
@@ -354,12 +354,15 @@ export async function AppPage({ lang }: { lang: Lang }) {
       <Section tone="soft" eyebrow={c.downloadEyebrow} title={c.downloadTitle}>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
           <div className="space-y-8">
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href={appStore} variant="brand" icon={<Download aria-hidden className="size-5" />}>
                 App Store
               </Button>
               <Button href={playStore} variant="brand" icon={<Download aria-hidden className="size-5" />}>
                 Google Play
+              </Button>
+              <Button href={HUAWEI_APK} variant="brand" icon={<Download aria-hidden className="size-5" />}>
+                {c.huawei}
               </Button>
             </div>
             <div>

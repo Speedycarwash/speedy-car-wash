@@ -13,9 +13,10 @@ type Props = {
   label: string;
   items: ServicePrice[];
   callLines: CallLine[];
+  support: { display: string; url: string };
 };
 
-export function PriceGroup({ id, label, items, callLines }: Props) {
+export function PriceGroup({ id, label, items, callLines, support }: Props) {
   const headingId = `heading-${id}`;
   return (
     <section
@@ -53,6 +54,7 @@ export function PriceGroup({ id, label, items, callLines }: Props) {
                   {isBattery ? (
                     <CallChooser
                       lines={callLines}
+                      support={support}
                       aria-label={`Call an outlet to enquire about ${p.name}`}
                       className="bevel inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-sun px-6 font-bold text-brand-ink transition-[transform,background-color] duration-150 hover:bg-sun-deep active:translate-y-px active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >

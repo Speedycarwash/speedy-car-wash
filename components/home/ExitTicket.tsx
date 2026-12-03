@@ -289,6 +289,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                     </Button>
                     <CallChooser
                       lines={callLines}
+                      support={{ display: settings.whatsappDisplay, url: settings.whatsappUrl }}
                       className="inline-flex min-h-12 flex-1 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand px-4 text-base font-bold tracking-[0.01em] text-brand transition-colors duration-150 hover:bg-brand hover:text-white"
                     >
                       <Phone size={20} aria-hidden />

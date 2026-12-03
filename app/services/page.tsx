@@ -61,7 +61,7 @@ export default async function ServicesPage() {
         <CategoryNav items={groups.map(({ id, label }) => ({ id, label }))} />
         <div className="space-y-10 lg:block lg:columns-2 lg:gap-x-10 lg:space-y-0 [&>section]:lg:mb-14 [&>section]:lg:break-inside-avoid">
           {groups.map((g) => (
-            <PriceGroup key={g.id} id={g.id} label={g.label} items={g.items} callLines={lines} />
+            <PriceGroup key={g.id} id={g.id} label={g.label} items={g.items} callLines={lines} support={{ display: settings.whatsappDisplay, url: settings.whatsappUrl }} />
           ))}
         </div>
       </Section>

@@ -66,12 +66,20 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header logoSrc={img("logo-square")} callLines={lines} />
+        <Header
+          logoSrc={img("logo-square")}
+          callLines={lines}
+          support={{ display: settings.whatsappDisplay, url: settings.whatsappUrl }}
+        />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer settings={settings} outlets={outlets} />
-        <MobileActionBar callLines={lines} whatsappUrl={settings.whatsappUrl} />
+        <MobileActionBar
+          callLines={lines}
+          whatsappUrl={settings.whatsappUrl}
+          whatsappDisplay={settings.whatsappDisplay}
+        />
       </body>
     </html>
   );
