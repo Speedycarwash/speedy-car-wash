@@ -2,7 +2,7 @@
 // car batteries and anti-bacteria fogging.
 // Prices come from the content data; the wording only repeats what the price list and FAQ say.
 import Image from "next/image";
-import { Bug, Check, CloudFog, MessageCircle, Palette, Phone, SprayCan, Truck } from "lucide-react";
+import { Bug, Check, CloudFog, CreditCard, MessageCircle, Palette, Phone, SprayCan, Truck } from "lucide-react";
 import { CallChooser } from "@/components/layout/CallChooser";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -12,12 +12,18 @@ import type { Lang } from "@/lib/seo";
 import type { Outlet, Promotion, Settings } from "@/lib/types";
 
 const BRANDS = ["Yokohama", "Yoko", "Yokobatt", "Yokogrid", "Amaron"];
+const PAY_LATER = ["Atome", "GrabPay Later", "Shopee PayLater"];
 
 const COPY = {
   en: {
     eyebrow: "Featured products & services",
     title: "More than a wash",
     intro: "Pick these up from Speedy and keep your car clean, fresh and ready to start.",
+    pay: {
+      title: "Pay in instalments",
+      more: "& more",
+      note: "Subject to the provider's terms and approval. Ask us on WhatsApp.",
+    },
     mat: {
       title: "Motto car mats",
       hook: "Why choose Motto mats?",
@@ -80,6 +86,11 @@ const COPY = {
     eyebrow: "Produk & servis pilihan",
     title: "Bukan sekadar cuci kereta",
     intro: "Dapatkan di Speedy supaya kereta anda kekal bersih, segar dan sedia dihidupkan.",
+    pay: {
+      title: "Boleh bayar secara ansuran",
+      more: "& lain-lain",
+      note: "Tertakluk kepada terma dan kelulusan penyedia. Tanya kami di WhatsApp.",
+    },
     mat: {
       title: "Karpet Motto",
       hook: "Kenapa pilih karpet Motto?",
@@ -142,6 +153,11 @@ const COPY = {
     eyebrow: "精选产品与服务",
     title: "不只是洗车",
     intro: "在 Speedy 选购，让您的爱车保持干净清新、随时启动。",
+    pay: {
+      title: "支持分期付款",
+      more: "等",
+      note: "须符合服务商条款并通过审核。详情请 WhatsApp 咨询。",
+    },
     mat: {
       title: "Motto 汽车脚垫",
       hook: "为什么选择 Motto 脚垫？",
@@ -203,6 +219,26 @@ const COPY = {
 } as const;
 
 const amount = (price: string) => Number(price.replace(/[^\d.]/g, ""));
+
+function PayLater({ title, more, note }: { title: string; more: string; note: string }) {
+  return (
+    <div className="mt-5 rounded-2xl bg-white p-4 text-brand-ink">
+      <p className="flex items-center gap-2 text-lg font-extrabold leading-snug">
+        <CreditCard aria-hidden className="size-5 shrink-0 text-brand" />
+        {title}
+      </p>
+      <ul className="mt-3 flex flex-wrap items-center gap-2">
+        {PAY_LATER.map((name) => (
+          <li key={name} className="rounded-full bg-sun px-3.5 py-1.5 text-sm font-extrabold">
+            {name}
+          </li>
+        ))}
+        <li className="px-1 text-sm font-bold">{more}</li>
+      </ul>
+      <p className="mt-3 text-sm font-semibold text-muted">{note}</p>
+    </div>
+  );
+}
 
 export function FeaturedProducts({
   lang,
@@ -278,6 +314,7 @@ export function FeaturedProducts({
               <p className="mt-6 text-sm font-bold uppercase tracking-wider text-white/75">{c.mat.from}</p>
               <p className="font-display text-7xl font-black italic leading-none text-sun">RM388</p>
               <p className="mt-2 text-sm text-white/75">{c.mat.price}</p>
+              <PayLater {...c.pay} />
               <div className="mt-5">
                 <Button
                   href={whatsapp(c.mat.message)}
@@ -383,6 +420,7 @@ export function FeaturedProducts({
                 {c.battery.brandsLabel}: {BRANDS.join(", ")}.
               </p>
               <p className="mt-4 text-2xl font-bold text-sun">{c.battery.price}</p>
+              <PayLater {...c.pay} />
               <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
                 <Button
                   href={whatsapp(c.battery.message)}
