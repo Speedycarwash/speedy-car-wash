@@ -3,6 +3,9 @@
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Outlet, Settings } from "@/lib/types";
+import { tr, trHours } from "@/lib/ui-text";
+import { localHref } from "@/lib/lang-path";
+import type { Lang } from "@/lib/seo";
 
 function Arrow() {
   return (
@@ -16,9 +19,9 @@ const action =
   "inline-flex min-h-11 items-center justify-center rounded-full border-2 border-white/80 px-5 text-sm font-bold " +
   "text-white transition-colors hover:bg-white hover:text-brand-deep motion-reduce:transition-none";
 
-export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings: Settings }) {
+export function OutletExits({ lang, outlets, settings }: { lang: Lang; outlets: Outlet[]; settings: Settings }) {
   const list = [...outlets].sort((a, b) => a.sort - b.sort);
-  const hours = settings.hours.replace(/^Daily\s+/i, "daily, ").replace(" - ", " to ");
+  const hours = lang === "en" ? settings.hours.replace(/^Daily\s+/i, "daily, ").replace(" - ", " to ") : trHours(lang, settings.hours).replace(/^Setiap/, "setiap");
 
   return (
     <section
@@ -32,9 +35,9 @@ export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings
           id="outlets-title"
           className="text-[clamp(3.2rem,10vw,7rem)] font-black leading-[0.86] tracking-[-0.02em]"
         >
-          {outlets.length} lanes across Sabah.
+          {tr(lang, "{count} lanes across Sabah.", { count: outlets.length })}
         </h2>
-        <p className="mt-5 max-w-md text-lg font-medium">Open {hours}. Pick the one on your way.</p>
+        <p className="mt-5 max-w-md text-lg font-medium">{tr(lang, "Open {hours}. Pick the one on your way.", { hours })}</p>
 
         <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.09}>
           {list.map((o) => (
@@ -44,7 +47,7 @@ export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings
                   <Arrow />
                   {o.expressLane && (
                     <span className="rounded-full bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-brand-ink">
-                      Express Lane
+                      {tr(lang, "Express Lane")}
                     </span>
                   )}
                 </div>
@@ -55,7 +58,7 @@ export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings
                 <p className="num mt-1 text-sm font-bold text-sun">{o.phoneDisplay}</p>
                 <div className="mt-auto flex flex-wrap gap-2 pt-5">
                   <a href={o.mapsUrl} target="_blank" rel="noopener noreferrer" className={action}>
-                    Maps
+                    {tr(lang, "Maps")}
                   </a>
                   {o.wazeUrl && (
                     <a href={o.wazeUrl} target="_blank" rel="noopener noreferrer" className={action}>
@@ -63,7 +66,7 @@ export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings
                     </a>
                   )}
                   <a href={o.phoneTel} className={action}>
-                    Call<span className="sr-only"> {o.name}</span>
+                    {tr(lang, "Call")}<span className="sr-only"> {o.name}</span>
                   </a>
                 </div>
               </div>
@@ -72,8 +75,8 @@ export function OutletExits({ outlets, settings }: { outlets: Outlet[]; settings
         </Reveal>
 
         <div className="mt-10">
-          <Button href="/outlets/" variant="sun">
-            All outlet details
+          <Button href={localHref(lang, "/outlets/")} variant="sun">
+            {tr(lang, "All outlet details")}
           </Button>
         </div>
       </div>

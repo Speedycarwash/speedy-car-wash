@@ -7,6 +7,8 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 type Frames = { dusty: string; foam: string; rinse: string; shine: string };
 type Props = { frames: Frames; rainbowSmall?: string; rainbowBig?: string };
@@ -60,31 +62,32 @@ function Sparkle() {
 
 export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang();
 
   const states = [
     {
       key: "dusty" as const,
-      word: "Dusty.",
+      word: tr(lang, "Dusty."),
       tone: "text-white/90",
-      say: "A week of Sabah roads on it. Not for long.",
+      say: tr(lang, "A week of Sabah roads on it. Not for long."),
     },
     {
       key: "foam" as const,
-      word: "Foam!",
+      word: tr(lang, "Foam!"),
       tone: "text-sun",
-      say: "Rainbow Shampoo in red, yellow and blue. Imported, with added wax for a smoother shine.",
+      say: tr(lang, "Rainbow Shampoo in red, yellow and blue. Imported, with added wax for a smoother shine."),
     },
     {
       key: "rinse" as const,
-      word: "Rinse.",
+      word: tr(lang, "Rinse."),
       tone: "text-white",
-      say: "Every colour rinses off clean. It never stains your paint.",
+      say: tr(lang, "Every colour rinses off clean. It never stains your paint."),
     },
     {
       key: "shine" as const,
-      word: "Shine.",
+      word: tr(lang, "Shine."),
       tone: "text-sun",
-      say: "Glossy, smooth, and out you roll.",
+      say: tr(lang, "Glossy, smooth, and out you roll."),
     },
   ];
 
@@ -196,7 +199,7 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
       <div className="motion-only scene-foam">
         <div data-stage className="scene-stage relative">
           <h2 id="foam-title" className="sr-only">
-            The wash: dusty, rainbow foam, rinse, shine
+            {tr(lang, "The wash: dusty, rainbow foam, rinse, shine")}
           </h2>
 
           <div
@@ -212,7 +215,7 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
               >
                 <Image
                   src={frames[s.key]}
-                  alt={FRAME_ALT[s.key]}
+                  alt={tr(lang, FRAME_ALT[s.key])}
                   fill
                   sizes="100vw"
                   className="object-cover object-[70%_50%] md:object-[60%_50%]"
@@ -324,8 +327,8 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
                     {s.key === "foam" && rainbowSmall && (
                       <p className="mt-4 inline-flex flex-wrap items-center gap-x-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-bold text-brand-ink md:text-base">
                         <span aria-hidden className="rainbow-bands size-6 rounded-full" />
-                        Rainbow Wash {rainbowSmall}
-                        {rainbowBig && <span className="font-medium text-muted">(big car {rainbowBig})</span>}
+                        {tr(lang, "Rainbow Wash")} {rainbowSmall}
+                        {rainbowBig && <span className="font-medium text-muted">{tr(lang, "(big car {price})", { price: rainbowBig })}</span>}
                       </p>
                     )}
                   </div>
@@ -340,7 +343,7 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
       <div className="static-only py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="text-5xl text-white sm:text-6xl md:text-7xl">
-            Dusty to shining, <span className="text-sun">in about 4 minutes.</span>
+            {tr(lang, "Dusty to shining,")} <span className="text-sun">{tr(lang, "in about 4 minutes.")}</span>
           </h2>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2">
             {states.map((s) => (
@@ -348,7 +351,7 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
                 <div className="relative aspect-[16/9]">
                   <Image
                     src={frames[s.key]}
-                    alt={FRAME_ALT[s.key]}
+                    alt={tr(lang, FRAME_ALT[s.key])}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover object-[65%_50%]"
@@ -359,8 +362,8 @@ export function FoamTunnel({ frames, rainbowSmall, rainbowBig }: Props) {
                   <p className="mt-2 text-white/90">{s.say}</p>
                   {s.key === "foam" && rainbowSmall && (
                     <p className="mt-2 font-bold text-sun">
-                      Rainbow Wash {rainbowSmall}
-                      {rainbowBig ? ` (big car ${rainbowBig})` : ""}
+                      {tr(lang, "Rainbow Wash")} {rainbowSmall}
+                      {rainbowBig ? ` ${tr(lang, "(big car {price})", { price: rainbowBig })}` : ""}
                     </p>
                   )}
                 </div>

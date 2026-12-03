@@ -1,5 +1,5 @@
 // Maps a page path to its counterpart in another language, for the header language switch.
-// Pages with no translation (promotion, about, contact...) fall back to the target language's home.
+// Pages with no translation (privacy policy) fall back to the target language's home.
 export type SiteLang = "en" | "ms" | "zh";
 
 // One row per translated section: [en, ms, zh]. Home pages are handled separately.
@@ -9,6 +9,9 @@ const SECTIONS: Record<SiteLang, string>[] = [
   { en: "/faq/", ms: "/ms/soalan-lazim/", zh: "/zh/faq/" },
   { en: "/blog/", ms: "/ms/blog/", zh: "/zh/blog/" },
   { en: "/mobile-app/", ms: "/ms/aplikasi/", zh: "/zh/mobile-app/" },
+  { en: "/promotion/", ms: "/ms/promosi/", zh: "/zh/promotion/" },
+  { en: "/about-us/", ms: "/ms/tentang-kami/", zh: "/zh/about-us/" },
+  { en: "/contacts/", ms: "/ms/hubungi/", zh: "/zh/contacts/" },
 ];
 
 const HOME: Record<SiteLang, string> = { en: "/", ms: "/ms/", zh: "/zh/" };
@@ -36,4 +39,12 @@ export function langPath(pathname: string | null, target: SiteLang): string {
     }
   }
   return HOME[target];
+}
+
+/** An English site path ("/services/", "/#top") as the same page in `lang`. */
+export function localHref(lang: SiteLang, href: string): string {
+  if (lang === "en" || !href.startsWith("/")) return href;
+  const [path, hash] = href.split("#");
+  const target = path === "/privacy/" ? path : langPath(path || "/", lang);
+  return hash ? `${target}#${hash}` : target;
 }

@@ -1,4 +1,4 @@
-// "Featured products" block on the three price pages: Motto car mats, Dr Fresh,
+// "Featured products" block on the three price pages (via PriceBody): Motto car mats, Dr Fresh,
 // car batteries and anti-bacteria fogging.
 // Prices come from the content data; the wording only repeats what the price list and FAQ say.
 import Image from "next/image";

@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "@/lib/gsap";
 
 export type NavItem = { id: string; label: string };
 
-export function CategoryNav({ items }: { items: NavItem[] }) {
+export function CategoryNav({ items, ariaLabel = "Price categories" }: { items: NavItem[]; ariaLabel?: string }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const rowRef = useRef<HTMLUListElement>(null);
 
@@ -42,7 +42,7 @@ export function CategoryNav({ items }: { items: NavItem[] }) {
 
   return (
     <nav
-      aria-label="Price categories"
+      aria-label={ariaLabel}
       className="ground-night sticky top-16 z-40 -mx-4 mb-10 border-y-2 border-white/10 px-4 py-2.5 sm:-mx-6 sm:px-6 md:top-20 md:mx-0 md:rounded-full md:border-2 md:px-3"
     >
       <ul

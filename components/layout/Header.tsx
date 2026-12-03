@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV } from "@/lib/nav";
-import { currentLang, langPath } from "@/lib/lang-path";
+import { currentLang, langPath, localHref } from "@/lib/lang-path";
+import { htmlLang, tr } from "@/lib/ui-text";
 import type { CallLine } from "@/lib/types";
 import { CallChooser } from "./CallChooser";
 
@@ -40,11 +41,23 @@ export function Header({ logoSrc, callLines, support }: Props) {
 
   const lang = currentLang(pathname);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname?.startsWith(href.replace(/\/$/, ""));
+  const nav = NAV.map((n) => ({ href: localHref(lang, n.href), label: tr(lang, n.label), home: n.href === "/" }));
+  const isActive = (n: { href: string; home: boolean }) => {
+    const here = `${(pathname ?? "/").replace(/\/$/, "")}/`;
+    return n.home ? here === n.href : here.startsWith(n.href);
+  };
 
   return (
+    <>
+    <a
+      href="#main"
+      lang={htmlLang(lang)}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:font-bold"
+    >
+      {tr(lang, "Skip to content")}
+    </a>
     <header
+      lang={htmlLang(lang)}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         scrolled || open ? "bg-brand-deep shadow-card" : "bg-transparent"
       }`}
@@ -56,7 +69,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
         }`}
       />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 md:h-20">
-        <Link href="/" className="flex items-center gap-2" aria-label="Speedy Car Wash home">
+        <Link href={localHref(lang, "/")} className="flex items-center gap-2" aria-label={tr(lang, "Speedy Car Wash home")}>
           <Image
             src={logoSrc}
             alt=""
@@ -65,20 +78,20 @@ export function Header({ logoSrc, callLines, support }: Props) {
             className="size-10 -rotate-3 rounded-xl object-cover shadow-card md:size-11"
             preload
           />
-          <span className="font-display text-xl font-black italic leading-none sm:whitespace-nowrap sm:text-2xl tracking-tight text-white md:text-[1.7rem] xl:text-2xl">
+          <span className="latin font-display text-xl font-black italic leading-none sm:whitespace-nowrap sm:text-2xl tracking-tight text-white md:text-[1.7rem] xl:text-2xl">
             SPEEDY <span className="block whitespace-nowrap text-sun sm:inline">CAR WASH</span>
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden xl:block">
+        <nav aria-label={tr(lang, "Main")} className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
-                  aria-current={isActive(n.href) ? "page" : undefined}
+                  aria-current={isActive(n) ? "page" : undefined}
                   className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-bold transition-colors duration-150 ${
-                    isActive(n.href) ? "bg-sun text-brand-ink" : "text-white hover:bg-white/12 hover:text-sun"
+                    isActive(n) ? "bg-sun text-brand-ink" : "text-white hover:bg-white/12 hover:text-sun"
                   }`}
                 >
                   {n.label}
@@ -91,7 +104,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
         <div className="flex items-center gap-2">
           <div
             role="group"
-            aria-label="Language"
+            aria-label={tr(lang, "Language")}
             className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border-2 border-white/70 p-0.5 text-sm font-extrabold"
           >
             {LANGS.map((l) =>
@@ -123,12 +136,12 @@ export function Header({ logoSrc, callLines, support }: Props) {
             className="bevel hidden min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-sun px-4 text-sm font-extrabold text-brand-ink transition-[background-color,transform] duration-150 hover:bg-sun-deep active:scale-[0.97] md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />
-            Call an outlet
+            {tr(lang, "Call an outlet")}
           </CallChooser>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={tr(lang, open ? "Close menu" : "Open menu")}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -140,19 +153,19 @@ export function Header({ logoSrc, callLines, support }: Props) {
 
       <nav
         id="mobile-menu"
-        aria-label="Mobile"
+        aria-label={tr(lang, "Mobile")}
         hidden={!open}
         className="h-[calc(100dvh-4rem)] overflow-y-auto bg-brand-deep px-4 pb-28 pt-4 xl:hidden"
       >
         <ul className="flex flex-col">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <li key={n.href} className="border-b border-white/10">
               <Link
                 href={n.href}
-                aria-current={isActive(n.href) ? "page" : undefined}
+                aria-current={isActive(n) ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={`flex min-h-16 items-center font-display text-4xl font-black italic ${
-                  isActive(n.href) ? "text-sun" : "text-white"
+                  isActive(n) ? "text-sun" : "text-white"
                 }`}
               >
                 {n.label}
@@ -162,5 +175,6 @@ export function Header({ logoSrc, callLines, support }: Props) {
         </ul>
       </nav>
     </header>
+    </>
   );
 }

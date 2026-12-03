@@ -139,7 +139,7 @@ Speedy 把车分为三类：
 
 ## 在哪里可以彩虹洗车？
 
-Speedy 全部六家分店都提供彩色洗车：Putatan、Likas、Kepayan、Tuaran、Penampang 和 Telipok。请从分店页面挑选离您最近的一家，如果您使用 Speedy 应用，也可以在[优惠页面](/promotion/)查看其他服务的会员价。
+Speedy 全部六家分店都提供彩色洗车：Putatan、Likas、Kepayan、Tuaran、Penampang 和 Telipok。请从分店页面挑选离您最近的一家，如果您使用 Speedy 应用，也可以在[优惠页面](/zh/promotion/)查看其他服务的会员价。
 
 自 2015 年起，我们就在沙巴各地洗车。理念始终如一：快速、实惠、干净，只需几令吉、几分钟。
 

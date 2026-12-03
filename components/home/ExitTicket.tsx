@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { CallChooser } from "@/components/layout/CallChooser";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import type { CallLine, Outlet, Settings } from "@/lib/types";
+import { tr, trHours } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 type Props = { settings: Settings; outlets: Outlet[]; callLines: CallLine[]; price: number };
 
@@ -45,6 +47,7 @@ function Row({ label, value }: { label: string; value: string }) {
 
 export function ExitTicket({ settings, outlets, callLines, price }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang();
   const selectId = useId();
   const [slug, setSlug] = useState("");
   const [locating, setLocating] = useState(false);
@@ -91,16 +94,16 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
 
   function findNearest() {
     if (typeof navigator === "undefined" || !("geolocation" in navigator)) {
-      setNotice({ tone: "info", text: "Your browser can't share your location. Pick an outlet below instead." });
+      setNotice({ tone: "info", text: tr(lang, "Your browser can't share your location. Pick an outlet below instead.") });
       return;
     }
     const withCoords = outlets.filter((o) => o.lat !== null && o.lng !== null);
     if (withCoords.length === 0) {
-      setNotice({ tone: "info", text: "We can't measure distances right now. Pick an outlet below instead." });
+      setNotice({ tone: "info", text: tr(lang, "We can't measure distances right now. Pick an outlet below instead.") });
       return;
     }
     setLocating(true);
-    setNotice({ tone: "info", text: "Finding the closest outlet..." });
+    setNotice({ tone: "info", text: tr(lang, "Finding the closest outlet...") });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude, longitude } = pos.coords;
@@ -117,17 +120,17 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
         setLocating(false);
         setNotice({
           tone: "ok",
-          text: `Closest to you: ${best.name}, about ${bestKm < 10 ? bestKm.toFixed(1) : Math.round(bestKm)} km away.`,
+          text: tr(lang, "Closest to you: {name}, about {km} km away.", { name: best.name, km: bestKm < 10 ? bestKm.toFixed(1) : Math.round(bestKm) }),
         });
       },
       (err) => {
         setLocating(false);
         if (err.code === err.PERMISSION_DENIED) {
-          setNotice({ tone: "info", text: "No worries, location is off. Pick your outlet below instead." });
+          setNotice({ tone: "info", text: tr(lang, "No worries, location is off. Pick your outlet below instead.") });
         } else if (err.code === err.TIMEOUT) {
-          setNotice({ tone: "info", text: "That took too long. Try again, or pick an outlet below." });
+          setNotice({ tone: "info", text: tr(lang, "That took too long. Try again, or pick an outlet below.") });
         } else {
-          setNotice({ tone: "info", text: "We couldn't work out where you are. Pick an outlet below instead." });
+          setNotice({ tone: "info", text: tr(lang, "We couldn't work out where you are. Pick an outlet below instead.") });
         }
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
@@ -148,17 +151,17 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
           {/* Heading */}
           <div>
             <p className="mb-4 inline-flex -skew-x-6 rounded-md bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink sm:text-sm">
-              <span className="skew-x-6">Exit gate</span>
+              <span className="skew-x-6">{tr(lang, "Exit gate")}</span>
             </p>
             <h2
               id="exit-title"
               className="text-[clamp(3.4rem,11vw,8.5rem)] font-black leading-[0.86] tracking-[-0.02em]"
             >
-              Ready for a <span className="text-sun">clean car?</span>
+              {tr(lang, "Ready for a")} <span className="text-sun">{tr(lang, "clean car?")}</span>
             </h2>
             <div aria-hidden className="lane-dash mt-6 h-1 w-40 text-sun/70 md:mt-8 md:w-56" />
             <p className="mt-5 max-w-sm text-lg font-semibold leading-snug text-white/90 md:text-xl">
-              Take your ticket, find your nearest outlet, then roll in.
+              {tr(lang, "Take your ticket, find your nearest outlet, then roll in.")}
             </p>
           </div>
 
@@ -167,7 +170,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
             {/* The slot bar: dark, wider than the ticket, sits over its top edge */}
             <div className="relative z-20 flex h-10 items-center justify-between rounded-xl bg-night px-4 ring-1 ring-white/15">
               <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-white/70">
-                Take ticket
+                {tr(lang, "Take ticket")}
               </span>
               <span aria-hidden className="absolute inset-x-[22%] top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-black ring-1 ring-white/10" />
               <span aria-hidden className="flex gap-1.5">
@@ -186,16 +189,16 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                       SPEEDY CAR WASH
                     </p>
                     <p className="mt-1 text-xs font-extrabold uppercase tracking-[0.22em] text-muted">
-                      Wash ticket
+                      {tr(lang, "Wash ticket")}
                     </p>
                   </div>
 
                   <div aria-hidden className="lane-dash my-3 h-0.5 text-brand-ink/40" />
 
                   <div className="space-y-1.5">
-                    <Row label="Wash time" value="about 4:00" />
-                    <Row label="Normal Wash" value={`from RM${price}`} />
-                    <Row label="Open" value={settings.hours.replace(" - ", " to ")} />
+                    <Row label={tr(lang, "Wash time")} value={tr(lang, "about 4:00")} />
+                    <Row label={tr(lang, "Normal Wash")} value={tr(lang, "from RM{price}", { price })} />
+                    <Row label={tr(lang, "Open")} value={lang === "en" ? settings.hours.replace(" - ", " to ") : trHours(lang, settings.hours)} />
                   </div>
 
                   <div aria-hidden className="lane-dash my-3 h-0.5 text-brand-ink/40" />
@@ -203,7 +206,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                   {/* Nearest outlet */}
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-muted">
-                      Nearest outlet
+                      {tr(lang, "Nearest outlet")}
                     </p>
                     <button
                       type="button"
@@ -212,7 +215,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                       className="mt-2 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 text-base font-bold text-white transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-80"
                     >
                       <LocateFixed size={18} aria-hidden />
-                      {locating ? "Finding..." : "Find my nearest"}
+                      {tr(lang, locating ? "Finding..." : "Find my nearest")}
                     </button>
                     <p
                       role="status"
@@ -225,7 +228,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                     </p>
 
                     <label htmlFor={selectId} className="mt-2 block text-sm font-semibold text-muted">
-                      Or choose an outlet
+                      {tr(lang, "Or choose an outlet")}
                     </label>
                     <select
                       id={selectId}
@@ -236,7 +239,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                       }}
                       className="mt-1 min-h-11 w-full cursor-pointer rounded-xl border-2 border-brand-line bg-white px-3 text-base font-semibold text-brand-ink"
                     >
-                      <option value="">Choose an outlet</option>
+                      <option value="">{tr(lang, "Choose an outlet")}</option>
                       {outlets.map((o) => (
                         <option key={o.slug} value={o.slug}>
                           {o.name}
@@ -258,14 +261,14 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                             className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-brand underline"
                           >
                             <MapPin size={16} aria-hidden />
-                            Open in Maps
+                            {tr(lang, "Open in Maps")}
                           </a>
                           <a
                             href={chosen.phoneTel}
                             className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-brand underline"
                           >
                             <Phone size={16} aria-hidden />
-                            Call {chosen.name}
+                            {tr(lang, "Call {name}", { name: chosen.name })}
                             <span className="num font-semibold text-muted no-underline">
                               {chosen.phoneDisplay}
                             </span>
@@ -285,7 +288,7 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                       icon={<MessageCircle size={20} aria-hidden />}
                       className="flex-1 px-4"
                     >
-                      WhatsApp us
+                      {tr(lang, "WhatsApp us")}
                     </Button>
                     <CallChooser
                       lines={callLines}
@@ -293,16 +296,16 @@ export function ExitTicket({ settings, outlets, callLines, price }: Props) {
                       className="inline-flex min-h-12 flex-1 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand px-4 text-base font-bold tracking-[0.01em] text-brand transition-colors duration-150 hover:bg-brand hover:text-white"
                     >
                       <Phone size={20} aria-hidden />
-                      Call an outlet
+                      {tr(lang, "Call an outlet")}
                     </CallChooser>
                   </div>
 
                   <div className="mt-4 text-center">
-                    <p lang="ms" className="font-display text-xl font-black italic leading-tight">
-                      Cepat, Murah &amp; Bersih.
+                    <p lang={lang === "zh" ? "zh-Hans" : "ms"} className="font-display text-xl font-black italic leading-tight">
+                      {tr(lang, "Cepat, Murah & Bersih.")}
                     </p>
-                    <p lang="ms" className="mt-0.5 text-sm font-bold text-muted">
-                      Jumpa lagi!
+                    <p lang={lang === "zh" ? "zh-Hans" : "ms"} className="mt-0.5 text-sm font-bold text-muted">
+                      {tr(lang, "Jumpa lagi!")}
                     </p>
                   </div>
                 </div>

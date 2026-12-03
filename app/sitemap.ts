@@ -21,10 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pair("/outlets/", "/ms/cawangan/", "/zh/outlets/", SITE_UPDATED, 0.9),
     ...pair("/faq/", "/ms/soalan-lazim/", "/zh/faq/", SITE_UPDATED, 0.7),
     ...pair("/blog/", "/ms/blog/", "/zh/blog/", SITE_UPDATED, 0.7),
-    { url: abs("/promotion/"), lastModified: SITE_UPDATED, priority: 0.6 },
+    ...pair("/promotion/", "/ms/promosi/", "/zh/promotion/", SITE_UPDATED, 0.6),
     ...pair("/mobile-app/", "/ms/aplikasi/", "/zh/mobile-app/", SITE_UPDATED, 0.6),
-    { url: abs("/about-us/"), lastModified: SITE_UPDATED, priority: 0.5 },
-    { url: abs("/contacts/"), lastModified: SITE_UPDATED, priority: 0.6 },
+    ...pair("/about-us/", "/ms/tentang-kami/", "/zh/about-us/", SITE_UPDATED, 0.5),
+    ...pair("/contacts/", "/ms/hubungi/", "/zh/contacts/", SITE_UPDATED, 0.6),
     { url: abs("/privacy/"), lastModified: SITE_UPDATED, priority: 0.2 },
   ];
 

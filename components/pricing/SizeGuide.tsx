@@ -3,38 +3,96 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { img } from "@/lib/images";
+import type { Lang } from "@/lib/seo";
 
-const SIZES = [
-  {
-    key: "size-vios",
-    label: "Small Car",
-    types: "Sedan / Compact",
-    example: "e.g. Toyota Vios",
-    alt: "A Toyota Vios sedan, an example of a small car",
-    wide: false,
-  },
-  {
-    key: "size-hilux",
-    label: "Big Car",
-    types: "MPV / 4WD / SUV",
-    example: "e.g. Toyota Hilux",
-    alt: "A Toyota Hilux pickup, an example of a big car",
-    wide: false,
-  },
-  {
-    key: "size-van",
-    label: "High Roof Van",
-    types: "Toyota LiteAce / Hiace / Nissan Urvan",
-    example: "Priced separately in the list below",
-    alt: "A high roof van such as a Toyota Hiace",
-    wide: true,
-  },
-] as const;
+const SIZES = {
+  en:
+  [
+    {
+      key: "size-vios",
+      label: "Small Car",
+      types: "Sedan / Compact",
+      example: "e.g. Toyota Vios",
+      alt: "A Toyota Vios sedan, an example of a small car",
+      wide: false,
+    },
+    {
+      key: "size-hilux",
+      label: "Big Car",
+      types: "MPV / 4WD / SUV",
+      example: "e.g. Toyota Hilux",
+      alt: "A Toyota Hilux pickup, an example of a big car",
+      wide: false,
+    },
+    {
+      key: "size-van",
+      label: "High Roof Van",
+      types: "Toyota LiteAce / Hiace / Nissan Urvan",
+      example: "Priced separately in the list below",
+      alt: "A high roof van such as a Toyota Hiace",
+      wide: true,
+    },
+  ],
+  ms:
+  [
+    {
+      key: "size-vios",
+      label: "Kereta Kecil",
+      types: "Sedan / Kompak",
+      example: "Contoh: Toyota Vios",
+      alt: "Toyota Vios, contoh kereta kecil",
+      wide: false,
+    },
+    {
+      key: "size-hilux",
+      label: "Kereta Besar",
+      types: "MPV / 4WD / SUV",
+      example: "Contoh: Toyota Hilux",
+      alt: "Toyota Hilux, contoh kereta besar",
+      wide: false,
+    },
+    {
+      key: "size-van",
+      label: "Van Bumbung Tinggi",
+      types: "Toyota LiteAce / Hiace / Nissan Urvan",
+      example: "Ada harga sendiri dalam senarai",
+      alt: "Van bumbung tinggi seperti Toyota Hiace",
+      wide: true,
+    },
+  ],
+  zh:
+  [
+    {
+      key: "size-vios",
+      label: "小型车",
+      types: "轿车 / 紧凑型",
+      example: "例如：Toyota Vios",
+      alt: "Toyota Vios，小型车示例",
+      wide: false,
+    },
+    {
+      key: "size-hilux",
+      label: "大型车",
+      types: "MPV / 四驱 / SUV",
+      example: "例如：Toyota Hilux",
+      alt: "Toyota Hilux，大型车示例",
+      wide: false,
+    },
+    {
+      key: "size-van",
+      label: "高顶厢型车",
+      types: "Toyota LiteAce / Hiace / Nissan Urvan",
+      example: "价格表中有单独定价",
+      alt: "Toyota Hiace 等高顶厢型车",
+      wide: true,
+    },
+  ],
+};
 
-export function SizeGuide() {
+export function SizeGuide({ lang = "en" }: { lang?: Lang }) {
   return (
     <Reveal as="ul" className="grid list-none gap-5 sm:grid-cols-2 md:gap-6">
-      {SIZES.map((s) => (
+      {SIZES[lang].map((s) => (
         <li
           key={s.key}
           data-reveal

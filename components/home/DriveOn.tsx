@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { img } from "@/lib/images";
 import { ScrollWipe } from "./ScrollWipe";
+import { tr } from "@/lib/ui-text";
+import type { Lang } from "@/lib/seo";
 
-export function DriveOn() {
+export function DriveOn({ lang }: { lang: Lang }) {
   return (
     <section
       id="drive-on"
@@ -22,20 +24,19 @@ export function DriveOn() {
             id="drive-on-title"
             className="text-[clamp(3.4rem,11vw,7.5rem)] font-black leading-[0.86] tracking-[-0.02em]"
           >
-            Stay in
+            {tr(lang, "Stay in")}
             <br />
-            your seat.
+            {tr(lang, "your seat.")}
           </h2>
           <p className="mt-6 max-w-md text-lg font-medium md:text-xl">
-            Roll onto the Flat Conveyor, the first in Malaysia. It takes every car, low-chassis
-            ones too. Hands off the wheel, the tunnel does the rest.
+            {tr(lang, "Roll onto the Flat Conveyor, the first in Malaysia. It takes every car, low-chassis ones too. Hands off the wheel, the tunnel does the rest.")}
           </p>
         </div>
         <ScrollWipe from="left" className="relative md:col-span-6 md:-mr-10 lg:-mr-24">
           <div className="relative aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-brand-ink shadow-lift">
             <Image
               src={img("feature-technology")}
-              alt="The flat conveyor at the entrance of a Speedy wash tunnel"
+              alt={tr(lang, "The flat conveyor at the entrance of a Speedy wash tunnel")}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"

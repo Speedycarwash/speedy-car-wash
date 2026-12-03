@@ -6,6 +6,9 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
 import type { ServicePrice } from "@/lib/types";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
+import { localHref } from "@/lib/lang-path";
 
 type Group = { title: string; small?: ServicePrice; big?: ServicePrice };
 
@@ -26,6 +29,7 @@ function Row({ label, sp }: { label: string; sp: ServicePrice }) {
 }
 
 export function PriceBoard({ groups }: { groups: Group[] }) {
+  const lang = useLang();
   const root = useRef<HTMLElement>(null);
   const receipt = useRef<HTMLDivElement>(null);
   const rows = groups.filter((g) => g.small || g.big);
@@ -94,17 +98,17 @@ export function PriceBoard({ groups }: { groups: Group[] }) {
             id="pay-title"
             className="text-[clamp(3.2rem,9vw,6.5rem)] font-black leading-[0.86] tracking-[-0.02em]"
           >
-            That&rsquo;s the whole bill.
+            {tr(lang, "That’s the whole bill.")}
           </h2>
           <p className="mt-6 max-w-sm text-lg font-medium">
-            The price is on the board when you drive in. Pick your wash, pay, roll on.
+            {tr(lang, "The price is on the board when you drive in. Pick your wash, pay, roll on.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/services/" variant="brand">
-              See the full price list
+            <Button href={localHref(lang, "/services/")} variant="brand">
+              {tr(lang, "See the full price list")}
             </Button>
-            <Button href="/promotion/" variant="outline">
-              Member prices
+            <Button href={localHref(lang, "/promotion/")} variant="outline">
+              {tr(lang, "Member prices")}
             </Button>
           </div>
         </div>
@@ -122,10 +126,10 @@ export function PriceBoard({ groups }: { groups: Group[] }) {
               <div className="mt-6 space-y-8">
                 {rows.map((g) => (
                   <div key={g.title}>
-                    <h3 className="text-xl font-extrabold uppercase tracking-wide">{g.title}</h3>
+                    <h3 className="text-xl font-extrabold uppercase tracking-wide">{tr(lang, g.title)}</h3>
                     <div className="mt-3 space-y-3">
-                      {g.small && <Row label="Small car" sp={g.small} />}
-                      {g.big && <Row label="Big car" sp={g.big} />}
+                      {g.small && <Row label={tr(lang, "Small car")} sp={g.small} />}
+                      {g.big && <Row label={tr(lang, "Big car")} sp={g.big} />}
                     </div>
                   </div>
                 ))}

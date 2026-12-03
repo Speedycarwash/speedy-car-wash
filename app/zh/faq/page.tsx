@@ -160,7 +160,7 @@ export default async function FaqPageZh() {
             <>
               是的。Speedy 应用会员可享部分服务与产品的会员价。例如，小型车水镀膜会员价 RM10，原价
               RM12。最新列表请见
-              <Link href="/promotion/">优惠页面</Link>。
+              <Link href="/zh/promotion/">优惠页面</Link>。
             </>
           ),
         },

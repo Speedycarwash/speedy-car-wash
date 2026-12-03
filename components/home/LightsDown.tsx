@@ -4,11 +4,14 @@
 // as you scroll. Not dead scroll: it is the breath before the foam.
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 const LAMPS = ["bg-rain-red", "bg-rain-yellow", "bg-rain-blue"];
 
 export function LightsDown() {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang();
   useGSAP(
     () => {
       if (!ref.current || prefersReducedMotion()) return;
@@ -41,7 +44,7 @@ export function LightsDown() {
       ref={ref}
       id="lights-down"
       data-station="lights-down"
-      aria-label="Into the tunnel"
+      aria-label={tr(lang, "Into the tunnel")}
       className="ground-night relative flex min-h-[95svh] items-end overflow-hidden pb-24 pt-32 md:pb-32"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -54,7 +57,7 @@ export function LightsDown() {
           data-hold
           className="font-display text-[clamp(3.6rem,13vw,9rem)] font-black italic leading-[0.86] tracking-[-0.02em] text-white"
         >
-          Hold on.
+          {tr(lang, "Hold on.")}
         </p>
       </div>
     </section>

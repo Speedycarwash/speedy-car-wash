@@ -159,7 +159,7 @@ export default async function SoalanLazimPage() {
             <>
               Ya. Ahli aplikasi Speedy dapat harga ahli untuk perkhidmatan dan produk tertentu.
               Contohnya, water coating kereta kecil RM10 untuk ahli, bukannya RM12. Lihat senarai
-              terkini di <Link href="/promotion/">halaman promosi</Link>.
+              terkini di <Link href="/ms/promosi/">halaman promosi</Link>.
             </>
           ),
         },

@@ -4,6 +4,8 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import type { Review, Settings } from "@/lib/types";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 export function OutStation({
   price,
@@ -15,6 +17,7 @@ export function OutStation({
   settings: Settings;
 }) {
   const root = useRef<HTMLElement>(null);
+  const lang = useLang();
   const stamp = useRef<HTMLDivElement>(null);
 
   const quotes = reviews.filter((r) => r.featured).sort((a, b) => a.sort - b.sort);
@@ -53,7 +56,7 @@ export function OutStation({
             id="out-title"
             className="text-[clamp(3.2rem,10vw,7rem)] font-black leading-[0.86] tracking-[-0.02em]"
           >
-            Out in about 4 minutes.
+            {tr(lang, "Out in about 4 minutes.")}
           </h2>
           <p
             lang="ms"
@@ -61,7 +64,7 @@ export function OutStation({
           >
             &ldquo;4 minit sahaja!&rdquo;
           </p>
-          <p className="mt-1 text-base text-muted">That&rsquo;s what the signboard says.</p>
+          <p className="mt-1 text-base text-muted">{tr(lang, "That’s what the signboard says.")}</p>
         </div>
 
         <div className="flex md:col-span-5 md:items-start md:justify-end">
@@ -94,7 +97,7 @@ export function OutStation({
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center text-brand underline hover:text-brand-deep"
             >
-              {settings.googleRating} on Google from {settings.googleReviewCount} reviews
+              {tr(lang, "{rating} on Google from {count} reviews", { rating: settings.googleRating, count: settings.googleReviewCount })}
             </a>
           </p>
         </div>
@@ -104,15 +107,16 @@ export function OutStation({
 }
 
 function StampFace({ price }: { price: number }) {
+  const lang = useLang();
   return (
     <div className="px-4">
       <p className="font-display text-lg font-extrabold uppercase italic leading-none tracking-wide">
-        from
+        {tr(lang, "from")}
       </p>
       <p className="num font-display text-7xl font-black italic leading-[0.9] lg:text-8xl">
         RM{price}
       </p>
-      <p className="mt-1 text-sm font-bold leading-tight">Normal Wash, small car</p>
+      <p className="mt-1 text-sm font-bold leading-tight">{tr(lang, "Normal Wash, small car")}</p>
     </div>
   );
 }

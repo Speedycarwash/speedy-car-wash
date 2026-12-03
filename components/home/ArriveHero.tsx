@@ -9,6 +9,9 @@ import { useRef } from "react";
 import { MapPin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
+import { localHref } from "@/lib/lang-path";
 
 type Props = { price: number; whatsappUrl: string; plateSrc: string; carSrc: string };
 
@@ -64,6 +67,7 @@ function Bubbles({ items, box, id }: { items: typeof FG_WIDE; box: string; id: s
 
 export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang();
 
   useGSAP(
     () => {
@@ -137,18 +141,18 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
             data-intro="kicker"
             className="mb-3 inline-flex -skew-x-6 rounded-md bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink sm:text-sm"
           >
-            <span className="skew-x-6">Auto drive-thru car wash, Sabah</span>
+            <span className="skew-x-6">{tr(lang, "Auto drive-thru car wash, Sabah")}</span>
           </p>
           <h1
             id="arrive-title"
             className="text-[clamp(3.6rem,min(15vw,17svh),9.5rem)] font-black leading-[0.86] tracking-[-0.02em] [text-shadow:0_4px_30px_rgb(11_26_58/0.35)]"
           >
             <span className="block overflow-hidden pb-1">
-              <span data-intro="line" className="block">Fast, cheap</span>
+              <span data-intro="line" className="block">{tr(lang, "Fast, cheap")}</span>
             </span>
             <span className="block overflow-hidden pb-1">
               <span data-intro="line" className="block">
-                &amp; <span className="text-sun">clean.</span>
+                {tr(lang, "&")} <span className="text-sun">{tr(lang, "clean.")}</span>
               </span>
             </span>
           </h1>
@@ -158,7 +162,7 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
             data-intro="copy"
             className="max-w-[21rem] text-lg font-semibold leading-snug text-white [text-shadow:0_2px_14px_rgb(11_26_58/0.7)] md:max-w-sm md:text-xl"
           >
-            Stay in your seat. About 4 minutes, from{" "}
+            {tr(lang, "Stay in your seat. About 4 minutes, from")}{" "}
             <span className="whitespace-nowrap rounded-md bg-sun px-1.5 font-extrabold text-brand-ink [text-shadow:none]">
               RM{price}
             </span>
@@ -166,10 +170,10 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
           </p>
           <div data-intro="copy" className="mt-6 hidden gap-3 md:flex">
             <Button href={whatsappUrl} variant="sun" icon={<MessageCircle size={20} aria-hidden />}>
-              WhatsApp us
+              {tr(lang, "WhatsApp us")}
             </Button>
-            <Button href="/outlets/" variant="ghost" icon={<MapPin size={20} aria-hidden />}>
-              Find an outlet
+            <Button href={localHref(lang, "/outlets/")} variant="ghost" icon={<MapPin size={20} aria-hidden />}>
+              {tr(lang, "Find an outlet")}
             </Button>
           </div>
         </div>
@@ -183,7 +187,7 @@ export function ArriveHero({ price, whatsappUrl, plateSrc, carSrc }: Props) {
           <div data-intro="car">
             <Image
               src={carSrc}
-              alt="A dusty yellow car rolling up the lane towards a Speedy wash tunnel"
+              alt={tr(lang, "A dusty yellow car rolling up the lane towards a Speedy wash tunnel")}
               width={1600}
               height={1067}
               preload

@@ -5,6 +5,7 @@ import { Download, Gift } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import type { Lang } from "@/lib/seo";
+import { localHref } from "@/lib/lang-path";
 import { BenefitGrid, type Benefit, type Tier } from "@/components/app/BenefitGrid";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
@@ -297,7 +298,7 @@ export async function AppPage({ lang }: { lang: Lang }) {
           </table>
           <p className="mt-4 text-sm text-white/70">{c.tierNote}</p>
           <div className="mt-6">
-            <Button href="/promotion/" variant="ghost">
+            <Button href={localHref(lang, "/promotion/")} variant="ghost">
               {c.memberPrices}
             </Button>
           </div>

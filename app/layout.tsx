@@ -60,12 +60,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="pb-action-bar flex min-h-dvh flex-col">
         <JsonLd data={[organizationSchema(settings), websiteSchema()]} />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:font-bold"
-        >
-          Skip to content
-        </a>
         <Header
           logoSrc={img("logo-square")}
           callLines={lines}

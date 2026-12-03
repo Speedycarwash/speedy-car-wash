@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import { getContent } from "@/lib/content";
+import { tr } from "@/lib/ui-text";
 
 export type ContactField = "name" | "phone" | "email" | "outlet" | "message" | "consent";
 
@@ -41,6 +42,9 @@ export async function submitEnquiry(
     return { status: "success" };
   }
 
+  const raw = text(formData, "lang");
+  const lang = raw === "ms" || raw === "zh" ? raw : "en";
+
   const name = text(formData, "name");
   const phone = text(formData, "phone");
   const email = text(formData, "email");
@@ -53,37 +57,37 @@ export async function submitEnquiry(
 
   const fieldErrors: ContactState["fieldErrors"] = {};
 
-  if (name.length < LIMITS.name.min) fieldErrors.name = "Please enter your name.";
+  if (name.length < LIMITS.name.min) fieldErrors.name = tr(lang, "Please enter your name.");
   else if (name.length > LIMITS.name.max)
-    fieldErrors.name = `Please keep your name under ${LIMITS.name.max} characters.`;
+    fieldErrors.name = tr(lang, "Please keep your name under {max} characters.", { max: LIMITS.name.max });
 
   if (phone.length < LIMITS.phone.min || phone.length > LIMITS.phone.max)
-    fieldErrors.phone = `Please enter a phone number between ${LIMITS.phone.min} and ${LIMITS.phone.max} characters.`;
+    fieldErrors.phone = tr(lang, "Please enter a phone number between {min} and {max} characters.", { min: LIMITS.phone.min, max: LIMITS.phone.max });
   else if (!/^[0-9+()\-\s.]+$/.test(phone))
-    fieldErrors.phone = "Phone numbers can only include digits, spaces, + and -.";
+    fieldErrors.phone = tr(lang, "Phone numbers can only include digits, spaces, + and -.");
   else if (phone.replace(/\D/g, "").length < 6)
-    fieldErrors.phone = "Please enter a valid phone number.";
+    fieldErrors.phone = tr(lang, "Please enter a valid phone number.");
 
   if (email) {
     if (email.length > LIMITS.email.max)
-      fieldErrors.email = `Please keep your email under ${LIMITS.email.max} characters.`;
+      fieldErrors.email = tr(lang, "Please keep your email under {max} characters.", { max: LIMITS.email.max });
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      fieldErrors.email = "Please enter a valid email address, or leave it blank.";
+      fieldErrors.email = tr(lang, "Please enter a valid email address, or leave it blank.");
   }
 
   if (outletValue && outletValue !== NOT_SURE && !outletMatch)
-    fieldErrors.outlet = "Please choose an outlet from the list.";
+    fieldErrors.outlet = tr(lang, "Please choose an outlet from the list.");
 
-  if (message.length < LIMITS.message.min) fieldErrors.message = "Please type your message.";
+  if (message.length < LIMITS.message.min) fieldErrors.message = tr(lang, "Please type your message.");
   else if (message.length > LIMITS.message.max)
-    fieldErrors.message = `Please keep your message under ${LIMITS.message.max} characters.`;
+    fieldErrors.message = tr(lang, "Please keep your message under {max} characters.", { max: LIMITS.message.max });
 
-  if (!consent) fieldErrors.consent = "Please tick the box so we can reply to you.";
+  if (!consent) fieldErrors.consent = tr(lang, "Please tick the box so we can reply to you.");
 
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: "error",
-      message: "Please check the highlighted fields and try again.",
+      message: tr(lang, "Please check the highlighted fields and try again."),
       fieldErrors,
       values: { name, phone, email, outlet: outletValue, message, consent: consent ? "on" : "" },
     };
@@ -92,7 +96,7 @@ export async function submitEnquiry(
   const failure: ContactState = {
     status: "error",
     message:
-      "Sorry, we couldn't send your enquiry just now. Please message us on WhatsApp instead and we will help you there.",
+      tr(lang, "Sorry, we couldn't send your enquiry just now. Please message us on WhatsApp instead and we will help you there."),
     whatsappUrl: settings.whatsappUrl,
     values: { name, phone, email, outlet: outletValue, message, consent: "on" },
   };
@@ -102,11 +106,11 @@ export async function submitEnquiry(
   if (!url || !key) {
     // No database configured yet: hand the enquiry to WhatsApp, pre-filled.
     const lines = [
-      "Hi Speedy Car Wash, I have an enquiry.",
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      email ? `Email: ${email}` : "",
-      outletMatch ? `Outlet: ${outletMatch.name}` : "",
+      tr(lang, "Hi Speedy Car Wash, I have an enquiry."),
+      tr(lang, "Name: {value}", { value: name }),
+      tr(lang, "Phone: {value}", { value: phone }),
+      email ? tr(lang, "Email: {value}", { value: email }) : "",
+      outletMatch ? tr(lang, "Outlet: {value}", { value: outletMatch.name }) : "",
       "",
       message,
     ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""));

@@ -6,6 +6,8 @@
 // Reads [data-station] scenes on the page; writes straight to the DOM (no re-renders).
 import { useEffect, useRef } from "react";
 import { STOPS, SEGMENTS, formatClock } from "./stations";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = ([a, b]: [number, number], t: number) => a + (b - a) * t;
@@ -31,6 +33,7 @@ function LaneCar({ className = "" }: { className?: string }) {
 }
 
 export function WashLane() {
+  const lang = useLang();
   const deskRef = useRef<HTMLElement>(null);
   const mobRef = useRef<HTMLDivElement>(null);
 
@@ -88,7 +91,7 @@ export function WashLane() {
         lastStop = stop;
         stopEls.forEach((s, i) => s.toggleAttribute("data-on", i === stop));
         mobDots.forEach((d, i) => d.toggleAttribute("data-on", i <= stop));
-        if (mobLabel) mobLabel.textContent = STOPS[stop].label;
+        if (mobLabel) mobLabel.textContent = tr(lang, STOPS[stop].label);
       }
 
       // Step aside once the footer is in view, and keep the phone strip out of the hero's first frame.
@@ -111,7 +114,7 @@ export function WashLane() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [lang]);
 
   const jump = (target: string, sub: number) => (e: React.MouseEvent) => {
     const el = document.getElementById(target);
@@ -128,7 +131,7 @@ export function WashLane() {
     <>
       <nav
         ref={deskRef}
-        aria-label="Wash stations"
+        aria-label={tr(lang, "Wash stations")}
         className="pointer-events-none fixed inset-x-4 bottom-4 z-40 hidden transition-[transform,opacity] duration-300 ease-(--ease-out-soft) data-away:translate-y-[140%] data-away:opacity-0 md:block"
       >
         <div className="pointer-events-auto mx-auto flex max-w-5xl items-center gap-3 rounded-full bg-night p-1.5 pr-4 text-white shadow-ticket ring-1 ring-white/10">
@@ -137,9 +140,9 @@ export function WashLane() {
               4:00
             </span>
             <span className="text-[0.62rem] font-extrabold uppercase leading-[1.05] tracking-[0.08em]">
-              Wash
+              {tr(lang, "Wash")}
               <br />
-              clock
+              {tr(lang, "clock")}
             </span>
           </p>
           <div className="relative h-12 flex-1">
@@ -157,7 +160,7 @@ export function WashLane() {
                       aria-hidden
                       className="absolute top-[12px] size-2 rounded-full bg-white/35 transition-colors group-data-on:bg-sun"
                     />
-                    {s.label}
+                    {tr(lang, s.label)}
                   </a>
                 </li>
               ))}
@@ -180,7 +183,7 @@ export function WashLane() {
           4:00
         </span>
         <span data-label className="w-16 shrink-0 text-[0.68rem] font-extrabold uppercase tracking-[0.1em]">
-          Arrive
+          {tr(lang, "Arrive")}
         </span>
         <div className="relative h-full flex-1">
           <div className="lane-dash absolute inset-x-1 top-1/2 h-[2px] -translate-y-1/2 text-white/25" />

@@ -1,30 +1,35 @@
+"use client";
 import Link from "next/link";
 import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import type { Outlet, Settings } from "@/lib/types";
 import { callLines } from "@/lib/phones";
 import { NAV } from "@/lib/nav";
+import { localHref } from "@/lib/lang-path";
+import { htmlLang, tr, trHours } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 type Props = { settings: Settings; outlets: Outlet[] };
 
 const link = "inline-flex min-h-11 items-center gap-3 transition-colors duration-150 hover:text-sun";
 
 export function Footer({ settings, outlets }: Props) {
+  const lang = useLang();
   return (
-    <footer className="ground-night relative overflow-hidden text-white/80">
+    <footer lang={htmlLang(lang)} className="ground-night relative overflow-hidden text-white/80">
       <div aria-hidden className="rainbow-bands h-2" />
       <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 md:pt-20">
-        <p className="font-display text-5xl font-black italic leading-[0.9] text-white sm:text-6xl md:text-7xl">
+        <p className="latin font-display text-5xl font-black italic leading-[0.9] text-white sm:text-6xl md:text-7xl">
           SPEEDY <span className="text-sun">CAR WASH</span>
         </p>
         <p className="mt-3 max-w-md text-lg">
-          Auto drive-thru car wash in Sabah since {settings.foundedYear}. Fast, cheap &amp; clean.
+          {tr(lang, "Auto drive-thru car wash in Sabah since {year}. Fast, cheap & clean.", { year: settings.foundedYear })}
         </p>
         <div aria-hidden className="lane-dash mt-10 h-[3px] w-full text-white/20" />
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">Talk to us</p>
+          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">{tr(lang, "Talk to us")}</p>
           <ul className="space-y-1">
             <li>
               <a
@@ -56,18 +61,18 @@ export function Footer({ settings, outlets }: Props) {
             </li>
             <li className="flex min-h-11 items-center gap-3">
               <Clock className="size-5 text-sun" aria-hidden />
-              {settings.hours}, all outlets
+              {tr(lang, "{hours}, all outlets", { hours: trHours(lang, settings.hours) })}
             </li>
           </ul>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
-          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">Explore</p>
+        <nav aria-label={tr(lang, "Footer")} className="md:col-span-3 md:col-start-7">
+          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">{tr(lang, "Explore")}</p>
           <ul>
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className={link}>
-                  {n.label}
+                <Link href={localHref(lang, n.href)} className={link}>
+                  {tr(lang, n.label)}
                 </Link>
               </li>
             ))}
@@ -105,7 +110,7 @@ export function Footer({ settings, outlets }: Props) {
         </nav>
 
         <div className="md:col-span-3">
-          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">Outlets</p>
+          <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.16em] text-sun">{tr(lang, "Outlets")}</p>
           <ul>
             {outlets.map((o) => (
               <li key={o.slug}>
@@ -113,7 +118,7 @@ export function Footer({ settings, outlets }: Props) {
                   {o.name}
                   {o.expressLane && (
                     <span className="rounded-full bg-sun px-2 py-0.5 text-xs font-extrabold text-brand-ink">
-                      Express Lane
+                      {tr(lang, "Express Lane")}
                     </span>
                   )}
                 </a>

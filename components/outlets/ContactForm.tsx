@@ -4,6 +4,8 @@
 import { useActionState, useEffect, useRef } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import { submitEnquiry, type ContactField, type ContactState } from "@/app/contacts/actions";
+import { tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 type OutletOption = { slug: string; name: string };
 
@@ -25,6 +27,7 @@ export function ContactForm({
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
+  const lang = useLang();
 
   useEffect(() => {
     if (state.status === "success") {
@@ -45,10 +48,10 @@ export function ContactForm({
       >
         <p className="flex items-center gap-2 font-display text-3xl font-extrabold italic text-success">
           <CircleCheck className="size-7" aria-hidden />
-          Thank you!
+          {tr(lang, "Thank you!")}
         </p>
         <p className="mt-2 text-base text-brand-ink">
-          We have received your enquiry and will reply using the details you gave us.
+          {tr(lang, "We have received your enquiry and will reply using the details you gave us.")}
         </p>
       </div>
     );
@@ -71,6 +74,7 @@ export function ContactForm({
 
   return (
     <form ref={formRef} action={action} noValidate className="space-y-5">
+      <input type="hidden" name="lang" value={lang} />
       {state.status === "error" && state.message && (
         <div
           ref={alertRef}
@@ -86,7 +90,7 @@ export function ContactForm({
               rel="noopener noreferrer"
               className="mt-2 inline-flex min-h-12 items-center font-bold text-brand underline underline-offset-4"
             >
-              Message us on WhatsApp
+              {tr(lang, "Message us on WhatsApp")}
             </a>
           )}
         </div>
@@ -94,7 +98,7 @@ export function ContactForm({
 
       <div>
         <label htmlFor="name" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
-          Your name
+          {tr(lang, "Your name")}
         </label>
         <input
           id="name"
@@ -112,7 +116,7 @@ export function ContactForm({
 
       <div>
         <label htmlFor="phone" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
-          Phone number
+          {tr(lang, "Phone number")}
         </label>
         <input
           id="phone"
@@ -131,7 +135,7 @@ export function ContactForm({
 
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
-          Email <span className="font-normal text-muted">(optional)</span>
+          {tr(lang, "Email")} <span className="font-normal text-muted">{tr(lang, "(optional)")}</span>
         </label>
         <input
           id="email"
@@ -148,7 +152,7 @@ export function ContactForm({
 
       <div>
         <label htmlFor="outlet" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
-          Which outlet is this about?
+          {tr(lang, "Which outlet is this about?")}
         </label>
         <select
           id="outlet"
@@ -157,7 +161,7 @@ export function ContactForm({
           className={inputCls}
           {...fieldProps("outlet")}
         >
-          <option value="not-sure">Not sure</option>
+          <option value="not-sure">{tr(lang, "Not sure")}</option>
           {outlets.map((o) => (
             <option key={o.slug} value={o.slug}>
               {o.name}
@@ -169,7 +173,7 @@ export function ContactForm({
 
       <div>
         <label htmlFor="message" className="mb-1.5 block text-sm font-extrabold uppercase tracking-[0.12em]">
-          Your message
+          {tr(lang, "Your message")}
         </label>
         <textarea
           id="message"
@@ -186,7 +190,7 @@ export function ContactForm({
 
       {/* Honeypot: hidden from sight and assistive tech. Bots fill it, people do not. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="website">Leave this field empty</label>
+        <label htmlFor="website">{tr(lang, "Leave this field empty")}</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -202,7 +206,7 @@ export function ContactForm({
             {...fieldProps("consent")}
           />
           <span>
-            I agree that Speedy Car Wash may store my details to reply to this enquiry.
+            {tr(lang, "I agree that Speedy Car Wash may store my details to reply to this enquiry.")}
           </span>
         </label>
         {err("consent")}
@@ -216,12 +220,12 @@ export function ContactForm({
         {pending ? (
           <>
             <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden />
-            Sending…
+            {tr(lang, "Sending…")}
           </>
         ) : (
           <>
             <Send className="size-5" aria-hidden />
-            Send enquiry
+            {tr(lang, "Send enquiry")}
           </>
         )}
       </button>

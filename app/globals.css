@@ -286,9 +286,12 @@ html {
 :lang(zh) :is(p, li, dt, dd, a, span, td, th, button, label) {
   font-family: var(--font-cjk);
 }
-/* Keep the Latin price numerals in the display face. */
-:lang(zh-Hans) .num,
-:lang(zh) .num {
+/* Keep the Latin price numerals and the brand name in the (narrow) display face, including any
+   spans nested inside them: the CJK font is much wider and overflows tickets and the header. */
+:lang(zh-Hans) :is(.num, .latin),
+:lang(zh) :is(.num, .latin),
+:lang(zh-Hans) :is(.num, .latin) *,
+:lang(zh) :is(.num, .latin) * {
   font-family: var(--font-display);
   font-style: italic;
 }

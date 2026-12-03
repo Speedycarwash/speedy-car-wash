@@ -7,6 +7,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { prefersReducedMotion } from "@/lib/gsap";
 import type { Outlet } from "@/lib/types";
 import { imgPosition } from "@/lib/images";
+import Link from "next/link";
+import { ROUTES } from "@/lib/i18n";
+import { tr, trHours } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 export type OutletView = Outlet & { imageSrc: string };
 
@@ -59,6 +63,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
     () => outlets.find((o) => o.lat !== null && o.lng !== null)?.slug ?? null,
   );
   const mapRef = useRef<HTMLDivElement>(null);
+  const lang = useLang();
 
   const distances = useMemo(() => {
     const map = new Map<string, number>();
@@ -113,12 +118,12 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
 
   const message =
     status === "ok"
-      ? "Sorted from nearest to farthest."
+      ? tr(lang, "Sorted from nearest to farthest.")
       : status === "locating"
-        ? "Finding your location…"
+        ? tr(lang, "Finding your location…")
         : status === "idle"
           ? ""
-          : MESSAGES[status];
+          : tr(lang, MESSAGES[status]);
 
   return (
     <div>
@@ -130,7 +135,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
           className={`${linkSun} bevel self-start disabled:cursor-wait disabled:opacity-70`}
         >
           <LocateFixed className="size-5" aria-hidden />
-          {status === "locating" ? "Finding you…" : "Find my nearest outlet"}
+          {tr(lang, status === "locating" ? "Finding you…" : "Find my nearest outlet")}
         </button>
         <p
           role="status"
@@ -150,7 +155,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
           <>
             <iframe
               key={current.slug}
-              title={`Map showing Speedy Car Wash ${current.name}`}
+              title={tr(lang, "Map showing Speedy Car Wash {name}", { name: current.name })}
               src={`https://www.google.com/maps?q=${current.lat},${current.lng}&z=15&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -158,12 +163,12 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
             />
             <p className="flex items-center gap-2 px-2 pb-1 pt-3 text-base font-bold text-white sm:px-3">
               <MapPin className="size-5 text-sun" aria-hidden />
-              Showing Speedy Car Wash {current.name}
+              {tr(lang, "Showing Speedy Car Wash {name}", { name: current.name })}
             </p>
           </>
         ) : (
           <p className="p-6 text-base text-white/90">
-            Choose an outlet with &ldquo;Show on map&rdquo; to see it here.
+            {tr(lang, "Choose an outlet with “Show on map” to see it here.")}
           </p>
         )}
       </div>
@@ -197,7 +202,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
               >
                 <Image
                   src={o.imageSrc}
-                  alt={`Speedy Car Wash ${o.name}: the drive-thru wash bay and price signboard`}
+                  alt={tr(lang, "Speedy Car Wash {name}: the drive-thru wash bay and price signboard", { name: o.name })}
                   fill
                   sizes={
                     wide
@@ -211,7 +216,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                 {o.expressLane && (
                   <span className="absolute left-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-sm font-extrabold uppercase tracking-wide text-brand-ink">
                     <Zap className="size-4" aria-hidden />
-                    Express Lane
+                    {tr(lang, "Express Lane")}
                   </span>
                 )}
               </div>
@@ -220,7 +225,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                   <h3 className="text-5xl text-white">{o.name}</h3>
                   {km !== undefined && (
                     <span className="num mt-1 shrink-0 rounded-full bg-sun px-3 py-1 text-sm font-extrabold text-brand-ink">
-                      {km.toFixed(1)} km away
+                      {tr(lang, "{km} km away", { km: km.toFixed(1) })}
                     </span>
                   )}
                 </div>
@@ -230,7 +235,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                 </p>
                 <p className="mt-2 flex items-center gap-2 text-base text-white/90">
                   <Clock className="size-5 shrink-0 text-sun" aria-hidden />
-                  {o.hours}
+                  {trHours(lang, o.hours)}
                 </p>
 
                 <div className={`grid grid-cols-2 gap-2 pt-5 ${wide ? "lg:mt-0" : "mt-auto"}`}>
@@ -256,7 +261,7 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                   )}
                   <a href={o.phoneTel} className={`${linkSun} bevel col-span-2`}>
                     <Phone className="size-5" aria-hidden />
-                    Call {o.phoneDisplay}
+                    {tr(lang, "Call {phone}", { phone: o.phoneDisplay })}
                   </a>
                 </div>
 
@@ -268,9 +273,15 @@ export function OutletsExplorer({ outlets }: { outlets: OutletView[] }) {
                     className="mt-2 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full text-base font-bold text-white underline-offset-4 hover:underline hover:decoration-sun active:opacity-80"
                   >
                     <MapIcon className="size-5 text-sun" aria-hidden />
-                    {isSelected ? "Shown on map" : "Show on map"}
+                    {tr(lang, isSelected ? "Shown on map" : "Show on map")}
                   </button>
                 )}
+                <Link
+                  href={ROUTES[lang].outlet(o.slug)}
+                  className="inline-flex min-h-11 items-center justify-center text-base font-bold text-sun underline underline-offset-4"
+                >
+                  {tr(lang, "Outlet details")}<span className="sr-only"> {o.name}</span>
+                </Link>
               </div>
             </li>
           );

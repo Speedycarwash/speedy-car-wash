@@ -5,6 +5,8 @@
 import { useId, useRef, type ReactNode } from "react";
 import { MessageCircle, Phone, X } from "lucide-react";
 import type { CallLine } from "@/lib/types";
+import { htmlLang, tr } from "@/lib/ui-text";
+import { useLang } from "@/lib/ui-text/use-lang";
 
 type Props = {
   lines: CallLine[];
@@ -17,6 +19,7 @@ type Props = {
 export function CallChooser({ lines, support, className = "", children, ...rest }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const lang = useLang();
 
   return (
     <>
@@ -31,6 +34,7 @@ export function CallChooser({ lines, support, className = "", children, ...rest 
       </button>
       <dialog
         ref={ref}
+        lang={htmlLang(lang)}
         aria-labelledby={titleId}
         className="m-auto w-[min(92vw,26rem)] rounded-(--radius-card) bg-foam p-0 text-brand-ink shadow-lift backdrop:bg-brand-ink/60"
         onClick={(e) => {
@@ -42,15 +46,15 @@ export function CallChooser({ lines, support, className = "", children, ...rest 
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
               <h2 id={titleId} className="text-3xl">
-                Call an outlet
+                {tr(lang, "Call an outlet")}
               </h2>
-              <p className="mt-1 text-sm text-muted">Pick the outlet nearest to you.</p>
+              <p className="mt-1 text-sm text-muted">{tr(lang, "Pick the outlet nearest to you.")}</p>
             </div>
             <button
               type="button"
               onClick={() => ref.current?.close()}
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-brand-soft"
-              aria-label="Close"
+              aria-label={tr(lang, "Close")}
             >
               <X className="size-5" aria-hidden />
             </button>
@@ -73,7 +77,7 @@ export function CallChooser({ lines, support, className = "", children, ...rest 
               </li>
             ))}
             <li className="rounded-2xl border-2 border-brand bg-brand-soft px-4 py-3">
-              <p className="font-bold">Customer Service</p>
+              <p className="font-bold">{tr(lang, "Customer Service")}</p>
               <p className="tabular-nums text-muted">{support.display}</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <a
@@ -81,7 +85,7 @@ export function CallChooser({ lines, support, className = "", children, ...rest 
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun px-3 font-bold text-brand-ink transition-colors hover:bg-sun-deep"
                 >
                   <Phone className="size-5" aria-hidden />
-                  Call
+                  {tr(lang, "Call")}
                 </a>
                 <a
                   href={support.url}
