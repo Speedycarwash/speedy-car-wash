@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QA, type QAItem } from "@/components/seo/QA";
 import { getContent } from "@/lib/content";
 import { callLines } from "@/lib/phones";
-import { alternatesFor, breadcrumbSchema } from "@/lib/seo";
+import { alternatesFor, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "常见问题：价格、营业时间与洗车方式",
@@ -192,6 +192,7 @@ export default async function FaqPageZh() {
 
   return (
     <div lang="zh-Hans">
+      <JsonLd data={faqSchema(groups.flatMap((g) => g.items))} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "首页", path: "/zh/" },

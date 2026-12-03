@@ -1,6 +1,7 @@
 // LOCKED INTERFACE (SEO session). Site URL, hreflang alternates and Schema.org builders.
 // All JSON-LD on the site is built here and rendered with <JsonLd> (components/seo/JsonLd.tsx).
 import type { Metadata } from "next";
+import { isValidElement, type ReactNode } from "react";
 import type { Outlet, ServicePrice, Settings } from "./types";
 import { img } from "./images";
 
@@ -161,6 +162,29 @@ export function outletSchema(o: Outlet, prices: ServicePrice[], path: string, la
 }
 
 /** Breadcrumbs: [{ name: "Home", path: "/" }, { name: "Outlets", path: "/outlets/" }, ...] */
+/** Plain text of a JSX answer (links and spans flattened), for schema text fields. */
+export function plainText(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(plainText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return plainText(node.props.children);
+  return "";
+}
+
+/** FAQPage for the FAQ pages. Google no longer shows FAQ rich results for most sites,
+ * but Bing and AI answer engines still read the question/answer pairs. */
+export function faqSchema(items: { q: string; a: ReactNode }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: plainText(it.a).replace(/\s+/g, " ").trim() },
+    })),
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]): Json {
   return {
     "@context": "https://schema.org",

@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QA, type QAItem } from "@/components/seo/QA";
 import { getContent } from "@/lib/content";
 import { callLines } from "@/lib/phones";
-import { alternatesFor, breadcrumbSchema } from "@/lib/seo";
+import { alternatesFor, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Soalan Lazim: Harga, Waktu dan Cara Cuci",
@@ -192,6 +192,7 @@ export default async function SoalanLazimPage() {
 
   return (
     <div lang="ms">
+      <JsonLd data={faqSchema(groups.flatMap((g) => g.items))} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Utama", path: "/ms/" },

@@ -1,5 +1,5 @@
 // Visible question-and-answer list. Plain h3 + p so people and AI engines can read and quote it.
-// Deliberately NOT FAQPage schema (Google retired FAQ rich results).
+// The FAQ pages add FAQPage schema via faqSchema() in lib/seo.ts (for Bing and AI engines).
 import type { ReactNode } from "react";
 
 export type QAItem = { q: string; a: ReactNode };
