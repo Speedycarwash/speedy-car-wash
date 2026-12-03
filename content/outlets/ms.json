@@ -63,7 +63,7 @@
       },
       {
         "q": "Nombor mana untuk telefon {name}, dan boleh WhatsApp?",
-        "a": "Telefon {phone} untuk cawangan ini. {sisterLine} Untuk soalan umum, anda boleh WhatsApp khidmat pelanggan di {wa}. Nombor itu untuk WhatsApp sahaja, bukan untuk panggilan."
+        "a": "Telefon {phone} untuk cawangan ini. {sisterLine} Untuk soalan umum, anda boleh WhatsApp atau telefon khidmat pelanggan di {wa}."
       }
     ],
     "faqSister": "Talian itu dikongsi dengan {sister}, jadi sebut anda bertanya tentang {name}.",

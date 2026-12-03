@@ -141,8 +141,9 @@ export default async function SoalanLazimPage() {
           q: "Ada jual bateri kereta?",
           a: (
             <>
-              Kami ada bateri kereta jenama Yokohama, Yokobatt dan Amaron. Sila telefon cawangan
-              terdekat untuk bertanya: {callList}.
+              Kami ada bateri kereta jenama Yokohama, Yokobatt dan Amaron. Kami juga boleh hantar dan
+              pasang di lokasi anda dalam kawasan Kota Kinabalu. Sila telefon cawangan terdekat untuk
+              bertanya: {callList}.
             </>
           ),
         },
@@ -176,8 +177,8 @@ export default async function SoalanLazimPage() {
           q: "Macam mana nak hubungi Speedy Car Wash?",
           a: (
             <>
-              Khidmat pelanggan di WhatsApp: {wa}. Nombor ini untuk mesej WhatsApp sahaja, bukan
-              untuk panggilan. Untuk bercakap dengan cawangan, guna nombor telefon di bawah.
+              Khidmat pelanggan: {wa}. Nombor ini boleh dihubungi melalui WhatsApp atau panggilan.
+              Untuk bercakap dengan cawangan tertentu, guna nombor cawangan di bawah.
             </>
           ),
         },

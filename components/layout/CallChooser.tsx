@@ -1,7 +1,7 @@
 "use client";
 // Site-wide "Call" button. Speedy has no single call number: each outlet pair has its
 // own line, so this opens a small dialog to pick the outlet to call.
-// Customer service is listed last and opens WhatsApp: that number takes messages, not calls.
+// Customer service is listed last and can be called or messaged on WhatsApp.
 import { useId, useRef, type ReactNode } from "react";
 import { MessageCircle, Phone, X } from "lucide-react";
 import type { CallLine } from "@/lib/types";
@@ -72,22 +72,27 @@ export function CallChooser({ lines, support, className = "", children, ...rest 
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={support.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-16 items-center gap-4 rounded-2xl border-2 border-brand bg-brand-soft px-4 py-3 transition-colors hover:border-brand-deep"
-              >
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+            <li className="rounded-2xl border-2 border-brand bg-brand-soft px-4 py-3">
+              <p className="font-bold">Customer Service</p>
+              <p className="tabular-nums text-muted">{support.display}</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <a
+                  href={`tel:+6${support.display.replace(/\D/g, "")}`}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun px-3 font-bold text-brand-ink transition-colors hover:bg-sun-deep"
+                >
+                  <Phone className="size-5" aria-hidden />
+                  Call
+                </a>
+                <a
+                  href={support.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-3 font-bold text-white transition-colors hover:bg-brand-deep"
+                >
                   <MessageCircle className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block font-bold">Customer Service (WhatsApp)</span>
-                  <span className="block tabular-nums text-muted">{support.display}</span>
-                  <span className="block text-sm text-muted">Messages only, no calls</span>
-                </span>
-              </a>
+                  WhatsApp
+                </a>
+              </div>
             </li>
           </ul>
         </div>

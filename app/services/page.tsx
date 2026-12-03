@@ -12,6 +12,7 @@ import { Section } from "@/components/ui/Section";
 import { CategoryNav } from "@/components/pricing/CategoryNav";
 import { PriceGroup } from "@/components/pricing/PriceGroup";
 import { SizeGuide } from "@/components/pricing/SizeGuide";
+import { FeaturedProducts } from "@/components/products/FeaturedProducts";
 import { callLines } from "@/lib/phones";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ const ORDER: { id: PriceCategory; label: string }[] = [
 ];
 
 export default async function ServicesPage() {
-  const { prices, services, settings, outlets } = await getContent();
+  const { prices, services, settings, outlets, promotions } = await getContent();
 
   const groups = ORDER.map((c) => ({
     ...c,
@@ -51,11 +52,19 @@ export default async function ServicesPage() {
         eyebrow="Services & Prices"
         title="Honest prices. No surprises."
         intro="Car wash from RM9. Check your car size, find your service, and know the price before you drive in."
-      />
+      >
+        <div className="mt-6">
+          <Button href="#products" variant="ghost">
+            Car mats, fogging, Dr Fresh & batteries
+          </Button>
+        </div>
+      </PageHero>
 
       <Section tone="white" title="Which size is your car?" intro="Prices depend on your car size. Match your car below, then read the price list.">
         <SizeGuide />
       </Section>
+
+      <FeaturedProducts lang="en" promotions={promotions} outlets={outlets} settings={settings} />
 
       <Section tone="deep" eyebrow="Price list" title="Everything, with the price">
         <CategoryNav items={groups.map(({ id, label }) => ({ id, label }))} />

@@ -63,7 +63,7 @@ export interface Review {
 
 export interface Settings {
   whatsappUrl: string; // customer service WhatsApp, "https://wa.me/60165835885"
-  whatsappDisplay: string; // "016-583 5885" (WhatsApp only, not a call line)
+  whatsappDisplay: string; // "016-583 5885" (customer service: WhatsApp and calls)
   email: string;
   hours: string; // "Daily 8AM - 8PM"
   facebookUrl: string;

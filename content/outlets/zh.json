@@ -63,7 +63,7 @@
       },
       {
         "q": "{name} 的电话是多少？可以用 WhatsApp 吗？",
-        "a": "此分店请拨打 {phone}。{sisterLine}一般问题可以 WhatsApp 客服 {wa}。该号码仅限 WhatsApp，不接听电话。"
+        "a": "此分店请拨打 {phone}。{sisterLine}一般问题可以 WhatsApp 或致电客服 {wa}。"
       }
     ],
     "faqSister": "这条线路与 {sister} 共用，所以请说明您询问的是 {name}。",

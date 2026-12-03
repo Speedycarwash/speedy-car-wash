@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FeaturedProducts } from "@/components/products/FeaturedProducts";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import { callLines } from "@/lib/phones";
@@ -103,7 +104,7 @@ const SIZES = [
 ] as const;
 
 export default async function PricesPageZh() {
-  const { prices, outlets, settings } = await getContent();
+  const { prices, outlets, settings, promotions } = await getContent();
   const lines = callLines(outlets);
 
   const groups = ORDER.map((c) => ({
@@ -123,7 +124,13 @@ export default async function PricesPageZh() {
         eyebrow="价格"
         title="价格透明，没有意外。"
         intro="洗车 RM9 起。先确认您的车型，选好服务，进场前就知道价格。"
-      />
+      >
+        <div className="mt-6">
+          <Button href="#products" variant="ghost">
+            脚垫、雾化消毒、Dr Fresh 与电池
+          </Button>
+        </div>
+      </PageHero>
 
       <Section
         tone="white"
@@ -156,7 +163,9 @@ export default async function PricesPageZh() {
         </ul>
       </Section>
 
-      <Section tone="soft" eyebrow="价格表" title="全部服务，附上价格">
+      <FeaturedProducts lang="zh" promotions={promotions} outlets={outlets} settings={settings} />
+
+      <Section tone="soft" className="border-t-2 border-brand-line" eyebrow="价格表" title="全部服务，附上价格">
         <nav aria-label="价格分类" className="mb-10 flex flex-wrap gap-2">
           {groups.map((g) => (
             <a

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FeaturedProducts } from "@/components/products/FeaturedProducts";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
 import { callLines } from "@/lib/phones";
@@ -100,7 +101,7 @@ const SIZES = [
 ] as const;
 
 export default async function HargaPage() {
-  const { prices, outlets, settings } = await getContent();
+  const { prices, outlets, settings, promotions } = await getContent();
   const lines = callLines(outlets);
 
   const groups = ORDER.map((c) => ({
@@ -120,7 +121,13 @@ export default async function HargaPage() {
         eyebrow="Harga"
         title="Harga jujur. Tiada kejutan."
         intro="Cuci kereta dari RM9. Semak saiz kereta anda, pilih servis dan tahu harganya sebelum masuk."
-      />
+      >
+        <div className="mt-6">
+          <Button href="#products" variant="ghost">
+            Karpet, fogging, Dr Fresh & bateri
+          </Button>
+        </div>
+      </PageHero>
 
       <Section
         tone="white"
@@ -153,7 +160,9 @@ export default async function HargaPage() {
         </ul>
       </Section>
 
-      <Section tone="soft" eyebrow="Senarai harga" title="Semua servis, lengkap dengan harga">
+      <FeaturedProducts lang="ms" promotions={promotions} outlets={outlets} settings={settings} />
+
+      <Section tone="soft" className="border-t-2 border-brand-line" eyebrow="Senarai harga" title="Semua servis, lengkap dengan harga">
         <nav aria-label="Kategori harga" className="mb-10 flex flex-wrap gap-2">
           {groups.map((g) => (
             <a

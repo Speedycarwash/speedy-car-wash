@@ -143,7 +143,7 @@ export default async function FaqPageZh() {
           q: "有卖汽车电池吗？",
           a: (
             <>
-              我们有 Yokohama、Yokobatt 和 Amaron 品牌的汽车电池。请致电最近的分店咨询：
+              我们有 Yokohama、Yokobatt 和 Amaron 品牌的汽车电池，亚庇地区还可送货上门并安装。请致电最近的分店咨询：
               {callList}。
             </>
           ),
@@ -178,7 +178,7 @@ export default async function FaqPageZh() {
           q: "如何联系 Speedy Car Wash？",
           a: (
             <>
-              客服 WhatsApp：{wa}。此号码仅接收 WhatsApp 消息，不接听电话。若要与分店通话，请拨打下方的电话号码。
+              客服 WhatsApp：{wa}。此号码可以 WhatsApp，也可以致电。若要联系特定分店，请拨打下方的分店电话。
             </>
           ),
         },

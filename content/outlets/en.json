@@ -63,7 +63,7 @@
       },
       {
         "q": "What number do I call for {name}, and can I WhatsApp?",
-        "a": "Call {phone} for this outlet. {sisterLine} For general questions you can WhatsApp customer service on {wa}. That number is for WhatsApp only, not for calls."
+        "a": "Call {phone} for this outlet. {sisterLine} For general questions you can WhatsApp or call customer service on {wa}."
       }
     ],
     "faqSister": "That line is shared with {sister}, so say you are asking about {name}.",

@@ -139,8 +139,9 @@ export default async function FaqPage() {
           q: "Do you sell car batteries?",
           a: (
             <>
-              We list Yokohama, Yokobatt and Amaron car batteries. Please call your nearest outlet to
-              enquire: {callList}.
+              We list Yokohama, Yokobatt and Amaron car batteries. We can also deliver and install one at
+              your location in the Kota Kinabalu area. Please call your nearest outlet to enquire:{" "}
+              {callList}.
             </>
           ),
         },
@@ -174,8 +175,8 @@ export default async function FaqPage() {
           q: "How do I contact Speedy Car Wash?",
           a: (
             <>
-              WhatsApp customer service on {wa}. This number is for WhatsApp messages only, not
-              calls. To speak to an outlet, use the call numbers below.
+              WhatsApp or call customer service on {wa}. To speak to a particular outlet, use the
+              outlet numbers below.
             </>
           ),
         },
