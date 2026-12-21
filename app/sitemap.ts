@@ -3,8 +3,10 @@ import { getContent } from "@/lib/content";
 import { getAllPosts, postPath } from "@/lib/blog";
 import { abs, HREFLANG } from "@/lib/seo";
 
-// Fixed dates (no Date.now under Cache Components). Bump when a page's content changes.
+// Fixed dates (no Date.now under Cache Components). Bump a page's date when its content changes.
 const SITE_UPDATED = "2026-11-12";
+const REDESIGNED = "2026-12-03"; // Malay and Chinese pages rebuilt to match English; FAQ schema
+const PRICES_UPDATED = "2026-12-21"; // wiper removed, pay-later info added
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -16,20 +18,20 @@ function pair(en: string, ms: string, zh: string, lastModified: string, priority
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { outlets } = await getContent();
   const entries: MetadataRoute.Sitemap = [
-    ...pair("/", "/ms/", "/zh/", SITE_UPDATED, 1),
-    ...pair("/services/", "/ms/harga/", "/zh/prices/", SITE_UPDATED, 0.9),
-    ...pair("/outlets/", "/ms/cawangan/", "/zh/outlets/", SITE_UPDATED, 0.9),
-    ...pair("/faq/", "/ms/soalan-lazim/", "/zh/faq/", SITE_UPDATED, 0.7),
+    ...pair("/", "/ms/", "/zh/", REDESIGNED, 1),
+    ...pair("/services/", "/ms/harga/", "/zh/prices/", PRICES_UPDATED, 0.9),
+    ...pair("/outlets/", "/ms/cawangan/", "/zh/outlets/", REDESIGNED, 0.9),
+    ...pair("/faq/", "/ms/soalan-lazim/", "/zh/faq/", REDESIGNED, 0.7),
     ...pair("/blog/", "/ms/blog/", "/zh/blog/", SITE_UPDATED, 0.7),
-    ...pair("/promotion/", "/ms/promosi/", "/zh/promotion/", SITE_UPDATED, 0.6),
+    ...pair("/promotion/", "/ms/promosi/", "/zh/promotion/", PRICES_UPDATED, 0.6),
     ...pair("/mobile-app/", "/ms/aplikasi/", "/zh/mobile-app/", SITE_UPDATED, 0.6),
-    ...pair("/about-us/", "/ms/tentang-kami/", "/zh/about-us/", SITE_UPDATED, 0.5),
-    ...pair("/contacts/", "/ms/hubungi/", "/zh/contacts/", SITE_UPDATED, 0.6),
+    ...pair("/about-us/", "/ms/tentang-kami/", "/zh/about-us/", REDESIGNED, 0.5),
+    ...pair("/contacts/", "/ms/hubungi/", "/zh/contacts/", REDESIGNED, 0.6),
     { url: abs("/privacy/"), lastModified: SITE_UPDATED, priority: 0.2 },
   ];
 
   for (const o of outlets) {
-    entries.push(...pair(`/outlets/${o.slug}/`, `/ms/cawangan/${o.slug}/`, `/zh/outlets/${o.slug}/`, SITE_UPDATED, 0.8));
+    entries.push(...pair(`/outlets/${o.slug}/`, `/ms/cawangan/${o.slug}/`, `/zh/outlets/${o.slug}/`, REDESIGNED, 0.8));
   }
 
   const en = getAllPosts("en");
