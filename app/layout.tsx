@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},3000)", }} />
       </head>
       <body className="pb-action-bar flex min-h-dvh flex-col">
-        <JsonLd data={[organizationSchema(settings), websiteSchema()]} />
+        <JsonLd data={[organizationSchema(settings, outlets), websiteSchema()]} />
         <Header
           logoSrc={img("logo-square")}
           callLines={lines}

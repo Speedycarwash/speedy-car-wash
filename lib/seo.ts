@@ -66,7 +66,7 @@ function parseHours(hours: string): { opens: string; closes: string } {
 /** "+60122347263" from "tel:+60122347263". */
 const e164 = (tel: string) => tel.replace(/^tel:/, "");
 
-export function organizationSchema(settings: Settings): Json {
+export function organizationSchema(settings: Settings, outlets: Outlet[] = []): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -94,6 +94,8 @@ export function organizationSchema(settings: Settings): Json {
       settings.instagramUrl,
       settings.tiktokUrl,
       "https://play.google.com/store/apps/details?id=my.trilobyte.speedycarwash",
+      "https://apps.apple.com/my/app/speedy-car-wash/id1565298898",
+      ...outlets.map((o) => o.mapsUrl),
     ],
   };
 }
@@ -151,6 +153,7 @@ export function outletSchema(o: Outlet, prices: ServicePrice[], path: string, la
     priceRange: amounts.length ? `RM${Math.min(...amounts)}-RM${Math.max(...amounts)}` : "RM",
     currenciesAccepted: "MYR",
     hasMap: o.mapsUrl,
+    sameAs: [o.mapsUrl],
     areaServed: { "@type": "City", name: o.name },
   };
   if (o.lat !== null && o.lng !== null) {
