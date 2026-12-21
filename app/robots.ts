@@ -18,6 +18,5 @@ export default function robots(): MetadataRoute.Robots {
       ...AI_AND_SEARCH_BOTS.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
     sitemap: abs("/sitemap.xml"),
-    host: abs("/"),
   };
 }
