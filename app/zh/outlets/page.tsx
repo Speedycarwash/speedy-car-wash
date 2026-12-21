@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     title: index.title,
     description: index.description,
     url: "/zh/outlets/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: drive-thru car wash in Sabah from RM9" }],
   },
 };
 

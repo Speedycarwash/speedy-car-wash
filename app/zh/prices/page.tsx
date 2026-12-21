@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Speedy Car Wash 沙巴价格表：洗车 RM9 起，另有吸尘、摩托车清洗、打蜡、抛光及其他附加服务。先确认您的车型。",
   alternates: alternatesFor("zh", { en: "/services/", ms: "/ms/harga/", zh: "/zh/prices/" }),
-  openGraph: { locale: "zh_CN" },
+  openGraph: { locale: "zh_CN", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: drive-thru car wash in Sabah from RM9" }] },
 };
 
 export default function PricesPageZh() {

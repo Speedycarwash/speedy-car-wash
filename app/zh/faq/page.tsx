@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Speedy Car Wash 常见问题：RM9 起的价格、洗车需要多久、车型分类、彩虹洗车液、营业时间、分店与会员价（沙巴）。",
   alternates: alternatesFor("zh", { en: "/faq/", ms: "/ms/soalan-lazim/", zh: "/zh/faq/" }),
-  openGraph: { locale: "zh_CN" },
+  openGraph: { locale: "zh_CN", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: drive-thru car wash in Sabah from RM9" }] },
 };
 
 export default async function FaqPageZh() {

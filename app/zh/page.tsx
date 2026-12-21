@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "沙巴免下车洗车，RM9 起。亚庇与斗亚兰共六家分店，每天早上 8 点至晚上 8 点营业，约 4 分钟完成。",
   alternates: alternatesFor("zh", { en: "/", ms: "/ms/", zh: "/zh/" }),
-  openGraph: { locale: "zh_CN", siteName: "Speedy Car Wash", type: "website" },
+  openGraph: { locale: "zh_CN", siteName: "Speedy Car Wash", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: drive-thru car wash in Sabah from RM9" }] },
 };
 
 export default function ChineseHubPage() {
