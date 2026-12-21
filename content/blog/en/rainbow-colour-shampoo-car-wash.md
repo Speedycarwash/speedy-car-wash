@@ -1,5 +1,6 @@
 ---
 title: "Rainbow (colour) shampoo car wash: what it is and will it stain?"
+metaTitle: "Rainbow Shampoo Wash: Will It Stain?"
 description: "Rainbow shampoo is a colour foam wash with added wax. Will it stain your car? Here is how it works, what it costs at Speedy (from RM10) and who it suits."
 date: "2026-11-12"
 lang: en

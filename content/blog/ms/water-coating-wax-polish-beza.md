@@ -1,5 +1,6 @@
 ---
 title: "Water coating, wax, polish dan glass coating: kereta anda perlukan yang mana?"
+metaTitle: "Water Coating, Wax & Polish: Beza?"
 description: "Water coating, wax, polish atau glass coating? Panduan ringkas fungsi, bila perlu pilih dan harga di Speedy Car Wash Sabah, bermula dari RM12."
 date: "2026-11-12"
 lang: ms

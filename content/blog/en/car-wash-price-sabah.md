@@ -1,5 +1,6 @@
 ---
 title: "Car wash prices in Sabah (2026): what you'll actually pay"
+metaTitle: "Car Wash Prices in Sabah (2026)"
 description: "A normal drive-thru car wash at Speedy starts from RM9 and takes about 4 minutes. See every price for small cars, big cars, vans, motorbikes and add-ons."
 date: 2026-11-12
 lang: en

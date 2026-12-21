@@ -1,5 +1,6 @@
 ---
 title: "Jaga kereta musim hujan di Kota Kinabalu: rutin yang mudah"
+metaTitle: "Jaga Kereta Musim Hujan Kota Kinabalu"
 description: "Rutin mudah jaga kereta musim hujan di Kota Kinabalu: pengelap, glass coating, cuci lepas hujan dan jalan berlumpur, harga Speedy dari RM10 hingga RM100."
 date: "2026-11-12"
 lang: ms

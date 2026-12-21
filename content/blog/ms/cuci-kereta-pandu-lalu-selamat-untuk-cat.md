@@ -1,5 +1,6 @@
 ---
 title: "Adakah cuci kereta pandu lalu selamat untuk cat kereta anda?"
+metaTitle: "Cuci Pandu Lalu Selamat untuk Cat?"
 description: "Pandangan jujur tentang cuci kereta pandu lalu dan cat: kebaikan, risiko sebenar, conveyor rata dan syampu berlilin Speedy, serta tip sebelum masuk."
 date: 2026-11-12
 lang: ms

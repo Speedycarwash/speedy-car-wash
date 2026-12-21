@@ -11,7 +11,7 @@ import { callLines } from "@/lib/phones";
 import { alternatesFor, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Soalan Lazim: Harga, Waktu dan Cara Cuci",
+  title: "Soalan Lazim: Harga dan Waktu Buka",
   description:
     "Soalan lazim Speedy Car Wash: harga dari RM9, berapa lama cuci, saiz kereta, Syampu Pelangi, waktu operasi, cawangan dan harga ahli di Sabah.",
   alternates: alternatesFor("ms", { en: "/faq/", ms: "/ms/soalan-lazim/", zh: "/zh/faq/" }),

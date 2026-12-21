@@ -1,5 +1,6 @@
 ---
 title: "Water coating vs wax vs polish vs glass coating: which does your car need?"
+metaTitle: "Water Coating vs Wax vs Polish"
 description: "Water coating, wax, polish or glass coating? A plain guide to what each does, when to pick it and what it costs at Speedy Car Wash in Sabah, from RM12."
 date: "2026-11-12"
 lang: en

@@ -1,5 +1,6 @@
 ---
 title: "Car caught in a flood? What to do first"
+metaTitle: "Flooded Car? What to Do First"
 description: "If floodwater reached your car's interior or engine bay, do not start it. Here are the safe first steps, and how Speedy helps with cleaning afterwards."
 date: 2026-11-12
 lang: en

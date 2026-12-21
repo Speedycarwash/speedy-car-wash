@@ -1,5 +1,6 @@
 ---
 title: "Is a drive-thru car wash safe for your car's paint?"
+metaTitle: "Is a Drive-Thru Wash Safe for Paint?"
 description: "An honest look at drive-thru car washes and paint: the pros, the real risks, how Speedy's flat conveyor and wax shampoo help, and tips before you go in."
 date: 2026-11-12
 lang: en

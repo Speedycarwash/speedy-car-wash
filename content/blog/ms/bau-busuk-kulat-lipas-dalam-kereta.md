@@ -1,5 +1,6 @@
 ---
 title: "Kereta berbau busuk, berkulat atau ada lipas? Cara menghilangkannya"
+metaTitle: "Kereta Bau Busuk, Berkulat, Lipas"
 description: "Kereta berbau, berkulat atau ada lipas? Cari puncanya, ikut langkah demi langkah, dan semak harga vakum, fogging, cuci kusyen dan Dr Fresh di Speedy Sabah."
 date: "2026-11-12"
 lang: ms

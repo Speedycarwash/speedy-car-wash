@@ -1,5 +1,6 @@
 ---
 title: "Rainy season car care in Kota Kinabalu: a simple routine"
+metaTitle: "Rainy Season Car Care, Kota Kinabalu"
 description: "A simple rainy season car care routine for Kota Kinabalu: wipers, glass coating, washing after rain and muddy roads, with Speedy prices from RM10 to RM100."
 date: "2026-11-12"
 lang: en

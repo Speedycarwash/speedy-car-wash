@@ -1,5 +1,6 @@
 ---
 title: "How often should you wash your car in Sabah's weather?"
+metaTitle: "How Often to Wash Your Car in Sabah"
 description: "Wash your car every 1 to 2 weeks in Sabah, and sooner after rain, mud or bird droppings. Here is why, and how a RM9 drive-thru wash fits in."
 date: 2026-11-12
 lang: en

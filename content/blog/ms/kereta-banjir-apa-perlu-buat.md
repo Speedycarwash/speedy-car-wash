@@ -1,5 +1,6 @@
 ---
 title: "Kereta dimasuki air banjir? Ini yang perlu dibuat dulu"
+metaTitle: "Kereta Banjir: Apa Perlu Buat Dulu"
 description: "Kalau air banjir sampai ke dalam kereta atau ruang enjin, jangan hidupkan enjin. Ini langkah selamat yang pertama, dan bantuan cucian Speedy selepas itu."
 date: 2026-11-12
 lang: ms

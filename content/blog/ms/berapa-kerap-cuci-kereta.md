@@ -1,5 +1,6 @@
 ---
 title: "Berapa kerap patut cuci kereta dalam cuaca Sabah?"
+metaTitle: "Berapa Kerap Cuci Kereta di Sabah?"
 description: "Cuci kereta setiap 1 hingga 2 minggu di Sabah, dan lebih awal selepas hujan, lumpur atau tahi burung. Ini sebabnya, dan cuci pandu lalu bermula dari RM9."
 date: 2026-11-12
 lang: ms

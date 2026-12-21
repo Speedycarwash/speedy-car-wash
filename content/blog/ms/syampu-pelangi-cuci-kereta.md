@@ -1,5 +1,6 @@
 ---
 title: "Cuci kereta syampu pelangi: apa itu dan adakah warnanya melekat pada kereta?"
+metaTitle: "Syampu Pelangi: Adakah Ia Melekat?"
 description: "Syampu pelangi ialah buih berwarna dengan kandungan wax. Takut kereta kena warna? Ini penjelasan, harga di Speedy (dari RM10) dan siapa yang sesuai."
 date: "2026-11-12"
 lang: ms

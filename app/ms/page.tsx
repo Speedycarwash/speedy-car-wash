@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { alternatesFor, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Cuci Kereta Murah Kota Kinabalu, Pandu Lalu dari RM9",
+  title: "Cuci Kereta Murah Kota Kinabalu dari RM9",
   description:
     "Cuci kereta pandu lalu di Sabah dari RM9. Enam cawangan sekitar Kota Kinabalu dan Tuaran, buka setiap hari 8 pagi hingga 8 malam. Lebih kurang 4 minit.",
   alternates: alternatesFor("ms", { en: "/", ms: "/ms/", zh: "/zh/" }),

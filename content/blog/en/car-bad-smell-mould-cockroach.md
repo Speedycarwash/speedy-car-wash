@@ -1,5 +1,6 @@
 ---
 title: "Bad smell, mould or cockroaches in your car? How to get rid of them"
+metaTitle: "Car Bad Smell, Mould & Cockroaches"
 description: "Car smells bad, has mould or cockroaches? Find the cause, fix it step by step, and see Speedy's vacuum, fogging, cushion wash and Dr Fresh prices in Sabah."
 date: "2026-11-12"
 lang: en

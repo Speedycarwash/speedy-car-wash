@@ -18,6 +18,8 @@ export interface PostMeta {
   slug: string;
   lang: Lang;
   title: string;
+  /** Shorter text for the <title> tag (page heading stays `title`). */
+  metaTitle?: string;
   description: string;
   date: string;
   updated?: string;
@@ -53,6 +55,7 @@ function load(lang: Lang, file: string): Post {
     slug,
     lang,
     title: String(data.title),
+    metaTitle: data.metaTitle ? String(data.metaTitle) : undefined,
     description: String(data.description),
     date: toDate(data.date)!,
     updated: toDate(data.updated),
