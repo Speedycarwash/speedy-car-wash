@@ -5,7 +5,9 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/outlets/ContactForm";
 import { getContent } from "@/lib/content";
+import { ROUTES } from "@/lib/i18n";
 import { callLines } from "@/lib/phones";
+import Link from "next/link";
 import type { Lang } from "@/lib/seo";
 import { tr, trHours } from "@/lib/ui-text";
 
@@ -156,6 +158,31 @@ export async function ContactBody({ lang }: { lang: Lang }) {
             </li>
           ))}
         </Reveal>
+      </Section>
+
+      <Section
+        tone="white"
+        title={tr(lang, "Our outlets")}
+        intro={tr(lang, "Name, address and phone of every outlet. Tap a name for the map and directions.")}
+      >
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {outlets.map((o) => (
+            <li key={o.slug} className="rounded-2xl bg-brand-soft p-5">
+              <h3 className="text-2xl">
+                <Link href={ROUTES[lang].outlet(o.slug)} className="underline decoration-sun decoration-2 underline-offset-4">
+                  Speedy Car Wash {o.name}
+                </Link>
+              </h3>
+              <address className="mt-2 not-italic text-muted">{o.address}</address>
+              <p className="mt-2">
+                <a href={o.phoneTel} className="num font-bold text-brand">
+                  {o.phoneDisplay}
+                </a>
+                <span className="text-muted"> · {trHours(lang, o.hours)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="soft">

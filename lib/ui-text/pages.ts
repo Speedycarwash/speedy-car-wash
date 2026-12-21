@@ -1,6 +1,7 @@
 // [Malay, Chinese] for each English string on the Promotion, About and Contact pages.
 export const PAGES: Record<string, [string, string]> = {
   "Member Price": ["Harga Ahli", "会员价"],
+  "Name, address and phone of every outlet. Tap a name for the map and directions.": ["Nama, alamat dan telefon setiap cawangan. Tekan nama untuk peta dan arah.", "每家分店的名称、地址和电话。点击名称查看地图和路线。"],
   "Save more as a Speedy member.": ["Lebih jimat sebagai ahli Speedy.", "成为 Speedy 会员，省更多。"],
   "Members pay less on selected services and products. Here is every member price next to the normal price.": ["Ahli membayar lebih murah untuk servis dan produk terpilih. Ini semua harga ahli bersebelahan harga biasa.", "会员享有指定服务与产品优惠。下面列出所有会员价与原价对比。"],
   "Member prices on services": ["Harga ahli untuk servis", "服务会员价"],
