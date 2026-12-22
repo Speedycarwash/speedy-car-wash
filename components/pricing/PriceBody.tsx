@@ -16,6 +16,7 @@ import { callLines } from "@/lib/phones";
 import type { Lang } from "@/lib/seo";
 import { localHref } from "@/lib/lang-path";
 import type { PriceCategory } from "@/lib/types";
+import { SERVICE_PAGES, servicePath } from "@/lib/service-pages";
 
 const CATEGORIES: PriceCategory[] = ["car-wash", "vacuum", "motor", "add-on", "other", "retail", "battery"];
 
@@ -296,6 +297,31 @@ export async function PriceBody({ lang }: { lang: Lang }) {
           </Reveal>
         </Section>
       )}
+
+      <Section
+        tone="white"
+        title={lang === "ms" ? "Panduan setiap servis" : lang === "zh" ? "各项服务详解" : "Guide to each service"}
+        intro={
+          lang === "ms"
+            ? "Harga, apa yang termasuk dan soalan lazim untuk setiap servis."
+            : lang === "zh"
+              ? "每项服务的价格、包含内容和常见问题。"
+              : "Price, what is included and common questions for each service."
+        }
+      >
+        <ul className="flex flex-wrap gap-3">
+          {SERVICE_PAGES.map((sp) => (
+            <li key={sp.slug}>
+              <Link
+                href={servicePath(lang, sp.slug)}
+                className="inline-flex min-h-11 items-center rounded-full bg-brand-soft px-5 font-bold text-brand ring-1 ring-brand-line hover:bg-brand hover:text-white"
+              >
+                {sp.name[lang]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <section className="ground-sun py-16 text-center sm:py-20 md:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

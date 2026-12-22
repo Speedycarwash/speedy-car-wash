@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
 import { getAllPosts, postPath } from "@/lib/blog";
+import { SERVICE_PAGES, servicePath } from "@/lib/service-pages";
 import { abs, HREFLANG } from "@/lib/seo";
 
 // Fixed dates (no Date.now under Cache Components). Bump a page's date when its content changes.
@@ -32,6 +33,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const o of outlets) {
     entries.push(...pair(`/outlets/${o.slug}/`, `/ms/cawangan/${o.slug}/`, `/zh/outlets/${o.slug}/`, REDESIGNED, 0.8));
+  }
+
+  for (const s of SERVICE_PAGES) {
+    entries.push(...pair(servicePath("en", s.slug), servicePath("ms", s.slug), servicePath("zh", s.slug), PRICES_UPDATED, 0.8));
   }
 
   const en = getAllPosts("en");
