@@ -188,6 +188,37 @@ export function faqSchema(items: { q: string; a: ReactNode }[]): Json {
   };
 }
 
+/** One service page: a Service offered by the organization in Sabah, with the prices that have a fixed amount. */
+export function serviceSchema(s: {
+  name: string;
+  description: string;
+  path: string;
+  lang: Lang;
+  offers: { name: string; price: number }[];
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    description: s.description,
+    url: abs(s.path),
+    inLanguage: HREFLANG[s.lang],
+    serviceType: s.name,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "State", name: "Sabah" },
+    ...(s.offers.length
+      ? {
+          offers: s.offers.map((o) => ({
+            "@type": "Offer",
+            name: o.name,
+            price: o.price,
+            priceCurrency: "MYR",
+          })),
+        }
+      : {}),
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]): Json {
   return {
     "@context": "https://schema.org",

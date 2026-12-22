@@ -35,7 +35,7 @@ export function langPath(pathname: string | null, target: SiteLang): string {
     if (p === row[from]) return row[target];
     if (p.startsWith(row[from])) {
       // Outlet pages map 1:1 by slug. Blog posts do not (their slugs differ), so they go to the blog index.
-      return row.en === "/outlets/" ? row[target] + p.slice(row[from].length) : row[target];
+      return row.en === "/outlets/" || row.en === "/services/" ? row[target] + p.slice(row[from].length) : row[target];
     }
   }
   return HOME[target];
