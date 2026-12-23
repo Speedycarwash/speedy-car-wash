@@ -254,7 +254,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     related: ["wax-and-polish", "normal-car-wash"],
     blog: "water-coating-vs-wax-vs-polish",
-    allOutlets: false,
+    allOutlets: true,
     name: { en: "Water coating", ms: "Water coating", zh: "水镀膜（Water Coating）" },
     metaTitle: { en: "Water Coating from RM12", ms: "Water Coating dari RM12", zh: "水镀膜 RM12 起" },
     metaDescription: {
@@ -285,17 +285,17 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: {
       en: [
         { q: "How much is water coating at Speedy?", a: "RM12 for a small car and RM15 for a big car. App members pay RM10 and RM12." },
-        { q: "How long does water coating last?", a: "We cannot give a number of months. It depends on the car, where it is parked, how often it rains and how often you wash it." },
+        { q: "How long does water coating last?", a: "Usually about 3 to 4 weeks. It depends on the car, where it is parked, how often it rains and how often you wash it." },
         { q: "What is the difference between water coating, wax and polish?", a: "Water coating is a water-repellent coating. Wax Body adds a protective layer, and Polish Body removes minor scratches and swirls. Our blog post compares them." },
       ],
       ms: [
         { q: "Berapa harga water coating di Speedy?", a: "RM12 untuk kereta kecil dan RM15 untuk kereta besar. Ahli app bayar RM10 dan RM12." },
-        { q: "Berapa lama water coating bertahan?", a: "Kami tidak boleh beri bilangan bulan. Ia bergantung pada kereta, tempat letak, kekerapan hujan dan kekerapan anda mencuci." },
+        { q: "Berapa lama water coating bertahan?", a: "Biasanya lebih kurang 3 hingga 4 minggu. Ia bergantung pada kereta, tempat letak, kekerapan hujan dan kekerapan anda mencuci." },
         { q: "Apa beza water coating, wax dan polish?", a: "Water coating ialah salutan tahan air. Wax Body menambah lapisan pelindung, dan Polish Body membuang calar halus dan swirl. Artikel blog kami membandingkannya." },
       ],
       zh: [
         { q: "Speedy 水镀膜多少钱？", a: "小型车 RM12，大型车 RM15。应用会员价 RM10 和 RM12。" },
-        { q: "水镀膜能维持多久？", a: "我们无法给出具体月数。这取决于车辆、停放位置、下雨频率和洗车频率。" },
+        { q: "水镀膜能维持多久？", a: "通常约 3 至 4 周。具体取决于车辆、停放位置、下雨频率和洗车频率。" },
         { q: "水镀膜、打蜡和抛光有什么区别？", a: "水镀膜是防水涂层。车身打蜡增加一层保护层，车身抛光去除轻微刮痕和旋纹。我们的博客文章有详细比较。" },
       ],
     },
@@ -313,7 +313,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     related: ["water-coating", "normal-car-wash"],
     blog: "water-coating-vs-wax-vs-polish",
-    allOutlets: false,
+    allOutlets: true,
     name: { en: "Wax and polish", ms: "Wax dan polish", zh: "打蜡与抛光" },
     metaTitle: { en: "Car Wax and Polish from RM90", ms: "Wax dan Polish Kereta dari RM90", zh: "车身打蜡抛光 RM90 起" },
     metaDescription: {
@@ -368,7 +368,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     related: ["vacuum", "normal-car-wash"],
     blog: "car-bad-smell-mould-cockroach",
-    allOutlets: false,
+    allOutlets: true,
     name: { en: "Anti-bacteria fogging", ms: "Fogging anti bakteria", zh: "抗菌雾化消毒" },
     metaTitle: { en: "Anti-Bacteria Car Fogging from RM25", ms: "Fogging Anti Bakteria Kereta dari RM25", zh: "汽车抗菌雾化 RM25 起" },
     metaDescription: {
@@ -421,18 +421,18 @@ export const SERVICE_PAGES: ServicePage[] = [
       { id: "wash-motor-colour-shampoo", label: { en: "Colour shampoo", ms: "Syampu warna", zh: "彩色洗车液" } },
     ],
     related: ["rainbow-wash", "normal-car-wash"],
-    allOutlets: false,
+    allOutlets: true,
     name: { en: "Motorbike wash", ms: "Cuci motosikal", zh: "摩托车清洗" },
     metaTitle: { en: "Motorbike Wash from RM6", ms: "Cuci Motosikal dari RM6", zh: "摩托车清洗 RM6 起" },
     metaDescription: {
-      en: "Motorbike wash at Speedy is RM6 with normal shampoo and RM8 with colour shampoo. See the price and ask an outlet to confirm before you go.",
-      ms: "Cuci motosikal di Speedy RM6 dengan syampu biasa dan RM8 dengan syampu warna. Lihat harga dan tanya cawangan untuk pastikan sebelum anda datang.",
-      zh: "Speedy 摩托车清洗，普通洗车液 RM6，彩色洗车液 RM8。查看价格，出发前可向分店确认。",
+      en: "Motorbike wash at Speedy is RM6 with normal shampoo and RM8 with colour shampoo. Available at all six outlets, open daily.",
+      ms: "Cuci motosikal di Speedy RM6 dengan syampu biasa dan RM8 dengan syampu warna. Ada di semua enam cawangan, buka setiap hari.",
+      zh: "Speedy 摩托车清洗，普通洗车液 RM6，彩色洗车液 RM8。六家分店均提供，每天营业。",
     },
     answer: {
-      en: "A motorbike wash at Speedy is RM6 with normal shampoo and RM8 with colour shampoo. The colours in the Rainbow Shampoo do not stain. If you are not sure which outlet to go to, WhatsApp us and we will confirm.",
-      ms: "Cuci motosikal di Speedy RM6 dengan syampu biasa dan RM8 dengan syampu warna. Warna dalam Syampu Pelangi tidak meninggalkan kesan. Kalau tidak pasti cawangan mana untuk dituju, WhatsApp kami dan kami akan sahkan.",
-      zh: "Speedy 摩托车清洗，普通洗车液 RM6，彩色洗车液 RM8。彩虹洗车液的颜色不会留下痕迹。如果不确定去哪家分店，请 WhatsApp 我们确认。",
+      en: "A motorbike wash at Speedy is RM6 with normal shampoo and RM8 with colour shampoo. The colours in the Rainbow Shampoo do not stain. All six outlets wash motorbikes, open daily from 8AM to 8PM.",
+      ms: "Cuci motosikal di Speedy RM6 dengan syampu biasa dan RM8 dengan syampu warna. Warna dalam Syampu Pelangi tidak meninggalkan kesan. Semua enam cawangan cuci motosikal, buka setiap hari 8 pagi hingga 8 malam.",
+      zh: "Speedy 摩托车清洗，普通洗车液 RM6，彩色洗车液 RM8。彩虹洗车液的颜色不会留下痕迹。六家分店均可清洗摩托车，每天早上 8 点至晚上 8 点营业。",
     },
     who: {
       en: "Motorbike riders who want a clean bike at a low price.",
@@ -453,17 +453,17 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: [
         { q: "How much is a motorbike wash?", a: "RM6 with normal shampoo and RM8 with colour shampoo." },
         { q: "Does the colour shampoo stain?", a: "No. The red, blue and yellow colours do not stain after washing." },
-        { q: "Which outlets wash motorbikes?", a: "Please WhatsApp us or call your outlet to confirm before you go." },
+        { q: "Which outlets wash motorbikes?", a: "All six Speedy outlets." },
       ],
       ms: [
         { q: "Berapa harga cuci motosikal?", a: "RM6 dengan syampu biasa dan RM8 dengan syampu warna." },
         { q: "Adakah syampu warna meninggalkan kesan?", a: "Tidak. Warna merah, biru dan kuning tidak meninggalkan kesan selepas dicuci." },
-        { q: "Cawangan mana yang cuci motosikal?", a: "Sila WhatsApp kami atau telefon cawangan anda untuk pastikan sebelum datang." },
+        { q: "Cawangan mana yang cuci motosikal?", a: "Semua enam cawangan Speedy." },
       ],
       zh: [
         { q: "摩托车清洗多少钱？", a: "普通洗车液 RM6，彩色洗车液 RM8。" },
         { q: "彩色洗车液会留下痕迹吗？", a: "不会。红、蓝、黄三种颜色洗后不会留下痕迹。" },
-        { q: "哪些分店可以洗摩托车？", a: "出发前请 WhatsApp 我们或致电分店确认。" },
+        { q: "哪些分店可以洗摩托车？", a: "Speedy 全部六家分店。" },
       ],
     },
   },
@@ -477,7 +477,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     related: ["normal-car-wash", "rainbow-wash"],
     blog: "car-wash-price-sabah",
-    allOutlets: false,
+    allOutlets: true,
     name: { en: "Van and big car wash", ms: "Cuci van dan kereta besar", zh: "厢型车与大型车清洗" },
     metaTitle: { en: "Van and Big Car Wash Prices", ms: "Harga Cuci Van dan Kereta Besar", zh: "厢型车与大型车洗车价格" },
     metaDescription: {
@@ -537,9 +537,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       zh: "快速通道仅设于 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。每天早上 8 点至晚上 8 点营业。",
     },
     answer: {
-      en: "The Express Lane is only at Speedy Car Wash Likas, on Jalan Tuaran. Drive up to it when you are in a hurry and the car is done within minutes. The standard drive-thru wash takes about 4 minutes, and Likas is open daily from 8AM to 8PM.",
-      ms: "Lorong Ekspres hanya ada di Speedy Car Wash Likas, di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
-      zh: "快速通道仅设于 Jalan Tuaran 的 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。标准免下车洗车约 4 分钟，Likas 每天早上 8 点至晚上 8 点营业。",
+      en: "The Express Lane, from RM6, is only at Speedy Car Wash Likas on Jalan Tuaran. Drive up to it when you are in a hurry and the car is done within minutes. The standard drive-thru wash takes about 4 minutes, and Likas is open daily from 8AM to 8PM.",
+      ms: "Lorong Ekspres, dari RM6, hanya ada di Speedy Car Wash Likas di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
+      zh: "快速通道 RM6 起，仅设于 Jalan Tuaran 的 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。标准免下车洗车约 4 分钟，Likas 每天早上 8 点至晚上 8 点营业。",
     },
     who: {
       en: "Drivers who need the car clean fast and cannot spare long.",
@@ -559,18 +559,18 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: {
       en: [
         { q: "Which Speedy outlet has the Express Lane?", a: "Only Likas. The other outlets have the standard drive-thru wash." },
-        { q: "What is the Express Lane price?", a: "Please call Speedy Car Wash Likas on 012-234 7263 or WhatsApp us on 016-583 5885 to ask." },
-        { q: "When is Likas open?", a: "Every day, 8AM to 8PM. WhatsApp us to check the hours on public holidays." },
+        { q: "What is the Express Lane price?", a: "It starts from RM6. For your car, call Speedy Car Wash Likas on 012-234 7263 or WhatsApp us on 016-583 5885." },
+        { q: "When is Likas open?", a: "Every day, 8AM to 8PM, including public holidays unless we announce a change." },
       ],
       ms: [
         { q: "Cawangan Speedy mana yang ada Lorong Ekspres?", a: "Hanya Likas. Cawangan lain ada cuci pandu lalu biasa." },
-        { q: "Berapa harga Lorong Ekspres?", a: "Sila telefon Speedy Car Wash Likas di 012-234 7263 atau WhatsApp kami di 016-583 5885 untuk bertanya." },
-        { q: "Pukul berapa Likas buka?", a: "Setiap hari, 8 pagi hingga 8 malam. WhatsApp kami untuk semak waktu semasa cuti umum." },
+        { q: "Berapa harga Lorong Ekspres?", a: "Bermula dari RM6. Untuk kereta anda, telefon Speedy Car Wash Likas di 012-234 7263 atau WhatsApp kami di 016-583 5885." },
+        { q: "Pukul berapa Likas buka?", a: "Setiap hari, 8 pagi hingga 8 malam, termasuk cuti umum kecuali ada makluman pertukaran waktu." },
       ],
       zh: [
         { q: "哪家 Speedy 分店有快速通道？", a: "只有 Likas。其他分店提供标准免下车洗车。" },
-        { q: "快速通道价格是多少？", a: "请致电 Speedy Car Wash Likas 012-234 7263，或 WhatsApp 016-583 5885 询问。" },
-        { q: "Likas 几点营业？", a: "每天早上 8 点至晚上 8 点。公共假期的营业时间，请 WhatsApp 向我们确认。" },
+        { q: "快速通道价格是多少？", a: "RM6 起。您的车型价格请致电 Speedy Car Wash Likas 012-234 7263，或 WhatsApp 016-583 5885。" },
+        { q: "Likas 几点营业？", a: "每天早上 8 点至晚上 8 点，公共假期照常营业，除非另行公布。" },
       ],
     },
   },

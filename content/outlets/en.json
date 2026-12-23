@@ -55,7 +55,7 @@
       },
       {
         "q": "What time is {name} open, and how long does a wash take?",
-        "a": "{name} is open every day from 8AM to 8PM. The drive-thru wash takes about 4 minutes and you stay in your car. Vacuum and add-ons are priced separately. Before a public holiday visit, call {phone} to check."
+        "a": "{name} is open every day from 8AM to 8PM. The drive-thru wash takes about 4 minutes and you stay in your car. Vacuum and add-ons are priced separately. We also open on public holidays unless we announce a change; you can call {phone} to check."
       },
       {
         "q": "Can I bring a low car to {name}?",

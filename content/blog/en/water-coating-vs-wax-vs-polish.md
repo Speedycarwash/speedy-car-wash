@@ -146,7 +146,7 @@ A sensible order, if you do want more than one, is polish first, then wax or coa
 
 ## Will it last?
 
-We cannot give you a number of months. How long a treatment lasts depends on the car, where it is parked, how often it rains and how often you wash it. Washing a coated car regularly, with a gentle wash and no harsh scrubbing, is the best way to look after it.
+Water coating usually lasts about 3 to 4 weeks. How long a treatment lasts depends on the car, where it is parked, how often it rains and how often you wash it. Washing a coated car regularly, with a gentle wash and no harsh scrubbing, is the best way to look after it.
 
 ## Where to get it done
 

@@ -76,6 +76,10 @@ export default async function SoalanLazimPage() {
       title: "Datang ke cawangan",
       items: [
         {
+          q: "Speedy ni cuci kereta auto guna mesin ke?",
+          a: "Ya. Speedy ialah cuci kereta auto guna mesin, secara pandu lalu. Anda kekal dalam kereta dan cucian siap dalam lebih kurang 4 minit.",
+        },
+        {
           q: "Berapa lama masa cuci, dan perlu keluar kereta?",
           a: "Lebih kurang 4 minit. Ia pandu lalu, jadi anda kekal dalam kereta dan biarkan mesin serta pasukan kami buat kerja.",
         },
@@ -106,8 +110,8 @@ export default async function SoalanLazimPage() {
           q: "Pukul berapa buka?",
           a: (
             <>
-              Semua cawangan buka setiap hari, 8 pagi hingga 8 malam. Untuk waktu operasi semasa cuti
-              umum, sila WhatsApp kami untuk semak: {wa}.
+              Semua cawangan buka setiap hari, 8 pagi hingga 8 malam, termasuk cuti umum, kecuali
+              ada makluman pertukaran waktu.
             </>
           ),
         },
@@ -123,7 +127,7 @@ export default async function SoalanLazimPage() {
         },
         {
           q: "Cara bayaran apa yang diterima?",
-          a: <>Sila WhatsApp kami untuk semak sebelum datang: {wa}.</>,
+          a: "Kami terima tunai, bayaran QR, app Speedy dan e-wallet seperti Shopee dan Grab. Kami tidak terima kad.",
         },
       ],
     },
@@ -163,7 +167,7 @@ export default async function SoalanLazimPage() {
           a: (
             <>
               Water coating ialah lapisan kalis air yang bantu lindungi cat daripada UV dan kekalkan kilat.
-              Kami tidak boleh beri bilangan bulan sebab ia bergantung pada panas, hujan dan kekerapan cuci.
+              Biasanya tahan lebih kurang 3 hingga 4 minggu, bergantung pada panas, hujan dan kekerapan cuci.
               Lihat <Link href="/ms/harga/water-coating/">water coating</Link>.
             </>
           ),
@@ -173,7 +177,7 @@ export default async function SoalanLazimPage() {
           a: (
             <>
               Boleh. 4WD dikira kereta besar. Motosikal bermula dari {P("wash-motor-normal-shampoo", "RM6")} dan van bumbung tinggi
-              dari {P("high-roof-van-normal-shampoo", "RM12")}. Sila tanya cawangan dahulu sebelum bawa motosikal atau van. Lihat{" "}
+              dari {P("high-roof-van-normal-shampoo", "RM12")}. Semua enam cawangan ada servis ini. Lihat{" "}
               <Link href="/ms/harga/motorbike-wash/">cuci motosikal</Link> dan <Link href="/ms/harga/van-and-big-car-wash/">cuci van dan kereta besar</Link>.
             </>
           ),

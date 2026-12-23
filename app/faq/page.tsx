@@ -104,8 +104,8 @@ export default async function FaqPage() {
           q: "What time are you open?",
           a: (
             <>
-              Every outlet is open daily, 8AM to 8PM. For public holiday hours, please WhatsApp us
-              to check: {wa}.
+              Every outlet is open daily, 8AM to 8PM, including public holidays, unless we announce a
+              change of hours.
             </>
           ),
         },
@@ -121,7 +121,7 @@ export default async function FaqPage() {
         },
         {
           q: "Which payment methods do you accept?",
-          a: <>Please WhatsApp us to check before you visit: {wa}.</>,
+          a: "We accept cash, QR payment, the Speedy app and e-wallets such as Shopee and Grab. We do not accept cards.",
         },
       ],
     },
@@ -161,7 +161,7 @@ export default async function FaqPage() {
           a: (
             <>
               Water coating is a water-repellent layer that helps protect paint from UV damage and keeps
-              the shine. We cannot give a number of months, because it depends on sun, rain and how often
+              the shine. It usually lasts about 3 to 4 weeks, depending on sun, rain and how often
               you wash. See <Link href="/services/water-coating/">water coating</Link>.
             </>
           ),
@@ -171,7 +171,7 @@ export default async function FaqPage() {
           a: (
             <>
               Yes. A 4WD is priced as a big car. Motorcycles start from {P("wash-motor-normal-shampoo", "RM6")} and high roof vans
-              from {P("high-roof-van-normal-shampoo", "RM12")}. Please ask your outlet before you bring a motorbike or van. See{" "}
+              from {P("high-roof-van-normal-shampoo", "RM12")}. All six outlets do this. See{" "}
               <Link href="/services/motorbike-wash/">motorbike wash</Link> and <Link href="/services/van-and-big-car-wash/">van and big car wash</Link>.
             </>
           ),

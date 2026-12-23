@@ -29,7 +29,6 @@ const COPY = {
     timeTitle: "How long it takes",
     whereTitle: "Where you can get it",
     all: "Every Speedy outlet. Open daily 8AM to 8PM.",
-    some: "Please WhatsApp us or call your outlet to confirm this service before you go.",
     likas: "Speedy Car Wash Likas only.",
     faqTitle: "Common questions",
     moreTitle: "Keep reading",
@@ -55,7 +54,6 @@ const COPY = {
     timeTitle: "Berapa lama",
     whereTitle: "Di mana boleh dapat",
     all: "Semua cawangan Speedy. Buka setiap hari 8 pagi hingga 8 malam.",
-    some: "Sila WhatsApp kami atau telefon cawangan anda untuk pastikan servis ini sebelum datang.",
     likas: "Speedy Car Wash Likas sahaja.",
     faqTitle: "Soalan lazim",
     moreTitle: "Baca lagi",
@@ -81,7 +79,6 @@ const COPY = {
     timeTitle: "所需时间",
     whereTitle: "哪里可以做",
     all: "所有 Speedy 分店。每天早上 8 点至晚上 8 点营业。",
-    some: "出发前请 WhatsApp 我们或致电分店确认此服务。",
     likas: "仅限 Speedy Car Wash Likas。",
     faqTitle: "常见问题",
     moreTitle: "延伸阅读",
@@ -221,7 +218,7 @@ export async function ServicePageBody({ lang, slug }: { lang: Lang; slug: string
             <div>
               <dt className="text-2xl font-extrabold text-brand-deep">{c.whereTitle}</dt>
               <dd className="mt-2 text-lg leading-relaxed">
-                {page.likasOnly ? c.likas : page.allOutlets ? c.all : c.some}{" "}
+                {page.likasOnly ? c.likas : c.all}{" "}
                 <Link href={R.outlets} className="font-semibold text-brand underline decoration-sun decoration-2 underline-offset-4">
                   {c.outletsLink}
                 </Link>

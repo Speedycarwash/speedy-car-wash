@@ -8,11 +8,11 @@ Claude cannot edit Google Business Profile. Staff do it, and this file says exac
 |---|---|
 | Primary category | Car wash |
 | Business name format | `Speedy Car Wash <Outlet>` (example: Speedy Car Wash Putatan). Do not add keywords such as "cheap" or "Kota Kinabalu" to the name. |
-| Opening hours | Every day, 8:00 AM to 8:00 PM. **QUESTION:** public holiday hours (set Special hours in the profile). |
+| Opening hours | Every day, 8:00 AM to 8:00 PM. Public holidays: open as usual unless a change is announced. |
 | Appointment / order link | https://wa.me/60165835885 (WhatsApp, customer service 016-583 5885) |
 | Services to list | Normal wash, Rainbow (colour) shampoo wash, Machine wash only, Motorbike wash, Vacuum, Water coating, Wax and polish, Anti-bacteria fogging. **QUESTION:** which outlet offers which add-on. Do not list one the outlet does not offer. |
 | Prices | Add the main wash prices as a service price list. Use the current numbers on https://speedycarwash.com.my/services/ |
-| Attributes | **QUESTION:** payment methods accepted (cash, card, e-wallet, instalment), free Wi-Fi, waiting area, wheelchair access. Tick only what is true. |
+| Attributes | Payments: cash, QR, Speedy app, e-wallets (Shopee, Grab). No cards. **QUESTION:** free Wi-Fi, waiting area, wheelchair access. Tick only what is true. |
 | Photos | At least 5 per outlet: signboard, wash lane, vacuum area, waiting area, clean car coming out. Daylight, landscape, 1600 px wide or more. No number plates or faces without permission. |
 
 ## Per outlet

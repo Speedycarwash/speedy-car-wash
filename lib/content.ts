@@ -19,13 +19,16 @@ const FALLBACK = fallback as SiteContent;
 
 type Row = Record<string, unknown>;
 
+// Map pins for outlets whose database row has no coordinates yet (from their Google Maps listing).
+const PINS: Record<string, [number, number]> = { telipok: [6.078881, 116.1888776] };
+
 function mapOutlet(r: Row): Outlet {
   return {
     slug: r.slug as string,
     name: r.name as string,
     address: r.address as string,
-    lat: (r.lat as number | null) ?? null,
-    lng: (r.lng as number | null) ?? null,
+    lat: (r.lat as number | null) ?? PINS[r.slug as string]?.[0] ?? null,
+    lng: (r.lng as number | null) ?? PINS[r.slug as string]?.[1] ?? null,
     mapsUrl: r.maps_url as string,
     wazeUrl: (r.waze_url as string | null) ?? null,
     hours: r.hours as string,

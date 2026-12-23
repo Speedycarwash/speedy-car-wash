@@ -26,7 +26,7 @@ const COPY = {
     faqTitle: "Common questions",
     faq: [
       { q: "How long does a car wash take?", a: "About 4 minutes. You stay in your car the whole time." },
-      { q: "What time is Speedy open?", a: "Every outlet is open daily, 8AM to 8PM. For public holiday hours, please WhatsApp us to check." },
+      { q: "What time is Speedy open?", a: "Every outlet is open daily, 8AM to 8PM. We also open on public holidays, unless we announce a change of hours." },
       { q: "Can a low car be washed?", a: "Yes. Our flat conveyor suits all types of cars, including those with a low chassis." },
       { q: "Does Rainbow Shampoo stain my car?", a: "No. The red, blue and yellow colours do not stain your car." },
     ],
@@ -49,7 +49,7 @@ const COPY = {
     faqTitle: "Soalan lazim",
     faq: [
       { q: "Berapa lama masa untuk cuci kereta?", a: "Lebih kurang 4 minit. Anda kekal dalam kereta sepanjang masa." },
-      { q: "Pukul berapa Speedy buka?", a: "Semua cawangan buka setiap hari, 8 pagi hingga 8 malam. Untuk waktu semasa cuti umum, sila WhatsApp kami untuk semak." },
+      { q: "Pukul berapa Speedy buka?", a: "Semua cawangan buka setiap hari, 8 pagi hingga 8 malam. Cuti umum pun buka seperti biasa, kecuali ada makluman pertukaran waktu." },
       { q: "Kereta rendah boleh dicuci?", a: "Boleh. Konveyor rata kami sesuai untuk semua jenis kereta, termasuk yang casisnya rendah." },
       { q: "Adakah Syampu Pelangi meninggalkan kesan pada kereta?", a: "Tidak. Warna merah, biru dan kuning itu tidak meninggalkan kesan pada kereta anda selepas dicuci." },
     ],
@@ -72,7 +72,7 @@ const COPY = {
     faqTitle: "常见问题",
     faq: [
       { q: "洗一次车要多久？", a: "大约 4 分钟，全程留在车内。" },
-      { q: "Speedy 几点营业？", a: "所有分店每天早上 8 点至晚上 8 点营业。公共假期的营业时间，请 WhatsApp 向我们确认。" },
+      { q: "Speedy 几点营业？", a: "所有分店每天早上 8 点至晚上 8 点营业。公共假期照常营业，除非另行公布时间调整。" },
       { q: "底盘低的车可以洗吗？", a: "可以。我们的平板输送带适合各种车型，包括底盘较低的车。" },
       { q: "彩虹洗车液会在车上留下痕迹吗？", a: "不会。红、蓝、黄三种颜色洗后不会在您的车上留下任何痕迹。" },
     ],

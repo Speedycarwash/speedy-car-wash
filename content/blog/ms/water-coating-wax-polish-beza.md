@@ -146,7 +146,7 @@ Susunan yang masuk akal, kalau anda mahu lebih daripada satu, ialah polish dulu,
 
 ## Tahan berapa lama?
 
-Kami tak boleh beri bilangan bulan. Tempoh sesuatu rawatan bergantung pada kereta, tempat ia diletak, berapa kerap hujan dan berapa kerap anda cuci. Cuci kereta bersalut dengan kerap, secara lembut dan tanpa gosok kasar, ialah cara terbaik untuk menjaganya.
+Water coating biasanya tahan lebih kurang 3 hingga 4 minggu. Tempoh sesuatu rawatan bergantung pada kereta, tempat ia diletak, berapa kerap hujan dan berapa kerap anda cuci. Cuci kereta bersalut dengan kerap, secara lembut dan tanpa gosok kasar, ialah cara terbaik untuk menjaganya.
 
 ## Jaga selepas rawatan
 

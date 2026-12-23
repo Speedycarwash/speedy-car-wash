@@ -55,7 +55,7 @@
       },
       {
         "q": "Pukul berapa {name} buka, dan berapa lama satu basuhan?",
-        "a": "{name} buka setiap hari dari 8 pagi hingga 8 malam. Cuci pandu lalu mengambil masa lebih kurang 4 minit dan anda kekal dalam kereta. Vakum dan perkhidmatan tambahan dikenakan harga berasingan. Sebelum datang pada hari cuti umum, telefon {phone} untuk pastikan."
+        "a": "{name} buka setiap hari dari 8 pagi hingga 8 malam. Cuci pandu lalu mengambil masa lebih kurang 4 minit dan anda kekal dalam kereta. Vakum dan perkhidmatan tambahan dikenakan harga berasingan. Cuti umum pun buka seperti biasa kecuali ada makluman; boleh telefon {phone} untuk pastikan."
       },
       {
         "q": "Boleh ke saya bawa kereta rendah ke {name}?",

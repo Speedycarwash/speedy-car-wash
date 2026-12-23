@@ -105,8 +105,7 @@ export default async function FaqPageZh() {
           q: "几点营业？",
           a: (
             <>
-              所有分店每天营业，早上 8 点至晚上 8 点。公共假期的营业时间，请 WhatsApp 向我们确认：
-              {wa}。
+              所有分店每天营业，早上 8 点至晚上 8 点，公共假期照常营业，除非另行公布时间调整。
             </>
           ),
         },
@@ -122,7 +121,7 @@ export default async function FaqPageZh() {
         },
         {
           q: "接受哪些付款方式？",
-          a: <>来店前请先 WhatsApp 向我们确认：{wa}。</>,
+          a: "我们接受现金、二维码付款、Speedy 应用，以及 Shopee、Grab 等电子钱包。我们不接受银行卡。",
         },
       ],
     },
@@ -159,7 +158,7 @@ export default async function FaqPageZh() {
           q: "什么是水镀膜？能维持多久？",
           a: (
             <>
-              水镀膜是一层防水涂层，帮助车漆抵挡紫外线并保持光泽。由于受日晒、雨水和洗车频率影响，我们无法给出确切月数。详见<Link href="/zh/prices/water-coating/">水镀膜</Link>。
+              水镀膜是一层防水涂层，帮助车漆抵挡紫外线并保持光泽。通常可维持约 3 至 4 周，视日晒、雨水和洗车频率而定。详见<Link href="/zh/prices/water-coating/">水镀膜</Link>。
             </>
           ),
         },
@@ -167,7 +166,7 @@ export default async function FaqPageZh() {
           q: "摩托车、厢型车或四驱车可以洗吗？",
           a: (
             <>
-              可以。四驱车按大型车收费。摩托车 {P("wash-motor-normal-shampoo", "RM6")} 起，高顶厢型车 {P("high-roof-van-normal-shampoo", "RM12")} 起。摩托车或厢型车请先向分店确认。详见<Link href="/zh/prices/motorbike-wash/">摩托车清洗</Link>和<Link href="/zh/prices/van-and-big-car-wash/">厢型车与大型车清洗</Link>。
+              可以。四驱车按大型车收费。摩托车 {P("wash-motor-normal-shampoo", "RM6")} 起，高顶厢型车 {P("high-roof-van-normal-shampoo", "RM12")} 起。六家分店均提供。详见<Link href="/zh/prices/motorbike-wash/">摩托车清洗</Link>和<Link href="/zh/prices/van-and-big-car-wash/">厢型车与大型车清洗</Link>。
             </>
           ),
         },
