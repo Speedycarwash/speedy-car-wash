@@ -18,7 +18,7 @@ const PREVIEW_HTML = `<!doctype html>
 <meta property="og:site_name" content="Speedy Car Wash">
 <meta property="og:title" content="Speedy Car Wash App">
 <meta property="og:description" content="Top up pertama RM10, dapat 1 cucian biasa PERCUMA. Muat turun di App Store dan Google Play.">
-<meta property="og:image" content="https://speedy-car-wash-sigma.vercel.app/opengraph-image/">
+<meta property="og:image" content="https://speedycarwash.com.my/opengraph-image/">
 <meta name="robots" content="noindex">
 </head><body><p>Speedy Car Wash App: <a href="${APP_STORE}">App Store</a> | <a href="${GOOGLE_PLAY}">Google Play</a></p></body></html>`;
 

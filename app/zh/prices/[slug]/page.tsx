@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/zh/prices/[slug]"
       ms: servicePath("ms", slug),
       zh: servicePath("zh", slug),
     }),
-    openGraph: { locale: "zh_CN" },
+    openGraph: { locale: "zh_CN", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Speedy Car Wash: drive-thru car wash in Sabah from RM9" }] },
   };
 }
 
