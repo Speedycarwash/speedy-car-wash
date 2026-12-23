@@ -152,7 +152,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
                 <span className="block text-2xl font-black italic leading-none">{s.off}</span>
                 <span className="block text-[0.65rem] font-extrabold uppercase">{c.off}</span>
               </span>
-              <Image src={`/images/partners/${s.logo}.webp`} alt="" width={96} height={96} className="mt-10 size-20 rounded-2xl sm:mt-6 sm:size-24" />
+              <Image src={`/images/partner-logos/${s.logo}.webp`} alt="" width={96} height={96} className="mt-10 size-20 rounded-2xl sm:mt-6 sm:size-24" />
               <h3 className="mt-3 text-2xl sm:text-3xl">{s.name}</h3>
               {s.note && <p className="mt-1 text-sm text-muted">{s.note[lang]}</p>}
             </li>

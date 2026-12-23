@@ -34,7 +34,7 @@ export function PartnersLink({ lang }: { lang: Lang }) {
           <ul aria-hidden className="mt-7 grid w-fit list-none grid-cols-4 gap-3 sm:flex sm:flex-wrap">
             {LOGOS.map((l) => (
               <li key={l}>
-                <Image src={`/images/partners/${l}.webp`} alt="" width={64} height={64} className="size-14 rounded-xl bg-white shadow-card sm:size-16" />
+                <Image src={`/images/partner-logos/${l}.webp`} alt="" width={64} height={64} className="size-14 rounded-xl bg-white shadow-card sm:size-16" />
               </li>
             ))}
           </ul>
