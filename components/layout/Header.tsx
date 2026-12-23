@@ -75,7 +75,7 @@ export function Header({ logoSrc, callLines, support }: Props) {
             alt=""
             width={44}
             height={44}
-            className="size-10 -rotate-3 rounded-xl object-cover shadow-card md:size-11"
+            className="size-10 rounded-xl object-cover shadow-card md:size-11"
             preload
           />
           <span className="latin font-display text-xl font-black italic leading-none sm:whitespace-nowrap sm:text-2xl tracking-tight text-white md:text-[1.7rem] xl:text-2xl">
