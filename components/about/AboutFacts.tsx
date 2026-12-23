@@ -10,7 +10,7 @@ const COPY = {
   en: {
     title: "Speedy Car Wash at a glance",
     summary: (company: string, year: number, count: number, from: string) =>
-      `Speedy Car Wash is a drive-thru car wash in Sabah, Malaysia, operated by ${company}. It started in ${year} and has ${count} outlets, open daily from 8AM to 8PM. A normal wash starts from ${from}, takes about 4 minutes, and you stay in your car.`,
+      `Speedy Car Wash is a drive-thru car wash in Sabah, Malaysia, operated by ${company.replace(/\.$/, "")}. It started in ${year} and has ${count} outlets, open daily from 8AM to 8PM. A normal wash starts from ${from}, takes about 4 minutes, and you stay in your car.`,
     company: "Company",
     started: "Started",
     outlets: "Outlets",
@@ -28,7 +28,7 @@ const COPY = {
   ms: {
     title: "Speedy Car Wash secara ringkas",
     summary: (company: string, year: number, count: number, from: string) =>
-      `Speedy Car Wash ialah cuci kereta pandu lalu di Sabah, Malaysia, dikendalikan oleh ${company}. Ia bermula pada ${year} dan ada ${count} cawangan, buka setiap hari 8 pagi hingga 8 malam. Cuci biasa dari ${from}, lebih kurang 4 minit, dan anda kekal dalam kereta.`,
+      `Speedy Car Wash ialah cuci kereta pandu lalu di Sabah, Malaysia, dikendalikan oleh ${company.replace(/\.$/, "")}. Ia bermula pada ${year} dan ada ${count} cawangan, buka setiap hari 8 pagi hingga 8 malam. Cuci biasa dari ${from}, lebih kurang 4 minit, dan anda kekal dalam kereta.`,
     company: "Syarikat",
     started: "Mula beroperasi",
     outlets: "Cawangan",
