@@ -78,6 +78,7 @@ export function organizationSchema(settings: Settings, outlets: Outlet[] = []): 
     description: BRAND_DESCRIPTION,
     foundingDate: String(settings.foundedYear),
     email: settings.email,
+    telephone: "+60165835885",
     areaServed: { "@type": "State", name: "Sabah" },
     contactPoint: [
       {
@@ -152,6 +153,7 @@ export function outletSchema(o: Outlet, prices: ServicePrice[], path: string, la
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS, opens, closes }],
     priceRange: amounts.length ? `RM${Math.min(...amounts)}-RM${Math.max(...amounts)}` : "RM",
     currenciesAccepted: "MYR",
+    paymentAccepted: "Cash, QR payment, Speedy app, e-wallets",
     hasMap: o.mapsUrl,
     sameAs: [o.mapsUrl],
     areaServed: { "@type": "City", name: o.name },

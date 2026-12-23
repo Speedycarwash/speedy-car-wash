@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { AboutFacts } from "@/components/about/AboutFacts";
 import { AboutStats } from "@/components/outlets/AboutStats";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
@@ -29,7 +30,8 @@ const values = [
 ];
 
 export async function AboutBody({ lang }: { lang: Lang }) {
-  const { settings, outlets } = await getContent();
+  const { settings, outlets, prices } = await getContent();
+  const from = prices.find((x) => x.id === "normal-wash-small-car")?.price ?? "RM9";
   // Outlets with Google data, highest rating first (exact average breaks ties).
   const ranked = outlets
     .flatMap((outlet) => {
@@ -101,6 +103,8 @@ export async function AboutBody({ lang }: { lang: Lang }) {
           </Reveal>
         </div>
       </Section>
+
+      <AboutFacts lang={lang} settings={settings} outlets={outlets} from={from} />
 
       <section className="ground-sun py-16 sm:py-20 md:py-28">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">

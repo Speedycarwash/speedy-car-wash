@@ -2,6 +2,7 @@
 // never drift apart. (Optional for Google Search; used by some AI tools.)
 import { getContent } from "@/lib/content";
 import { abs, BRAND } from "@/lib/seo";
+import { SERVICE_PAGES, servicePath } from "@/lib/service-pages";
 
 const PRICE_CATEGORIES = ["car-wash", "motor", "vacuum", "add-on", "other"];
 
@@ -14,6 +15,18 @@ export async function GET() {
     `> ${BRAND} is an affordable drive-thru car wash in Sabah, Malaysia, with ${outlets.length} outlets open daily ${settings.hours.replace(/^Daily\s*/i, "")}. Car wash from ${normal}.`,
     "",
     `Operated by ${settings.companyName} (${settings.companyReg}). Founded ${settings.foundedYear}.`,
+    "",
+    "## Good to know",
+    "",
+    "- Drive-thru: you stay in your car. A normal wash takes about 4 minutes.",
+    "- First in Malaysia with the flat conveyor, which suits low-chassis cars.",
+    "- Open on public holidays unless a change of hours is announced.",
+    "- Payment: cash, QR payment, the Speedy app and e-wallets such as Shopee and Grab. No cards.",
+    "- All outlets offer the services below, except the Express Lane, which is only at Likas (RM6).",
+    "",
+    "## Services",
+    "",
+    ...SERVICE_PAGES.map((s) => `- [${s.name.en}](${abs(servicePath("en", s.slug))}): ${s.metaDescription.en}`),
     "",
     `## Outlets (${settings.hours})`,
     "",
