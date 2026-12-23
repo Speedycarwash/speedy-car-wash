@@ -49,6 +49,7 @@ const COPY = {
     off: "off",
     jhTitle: "JH Bersatu Sdn Bhd, automotive centre",
     jhText: "Show your Speedy app account.",
+    jhCombo: "Spend RM100 or more on one receipt at JH Bersatu and get RM5 off the Car Wash + Water Coating combo at Speedy.",
     jhList: ["10% off lubricants", "8% off sport rims", "Free lifetime rotation and balancing when you buy 2 tyres or more"],
     aiTitle: "Speedy x Ai-CHA receipt swap: RM1 off",
     aiList: [
@@ -71,6 +72,7 @@ const COPY = {
     off: "diskaun",
     jhTitle: "JH Bersatu Sdn Bhd, pusat automotif",
     jhText: "Tunjukkan akaun app Speedy anda.",
+    jhCombo: "Berbelanja RM100 dan ke atas dalam satu resit di JH Bersatu dan nikmati diskaun RM5 untuk combo Cuci Kereta + Water Coating di Speedy.",
     jhList: ["Diskaun 10% minyak pelincir", "Diskaun 8% sport rim", "Percuma rotation dan balancing sepanjang hayat untuk pembelian 2 biji tayar ke atas"],
     aiTitle: "Resit Silang Speedy x Ai-CHA: diskaun RM1",
     aiList: [
@@ -93,6 +95,7 @@ const COPY = {
     off: "折扣",
     jhTitle: "JH Bersatu Sdn Bhd 汽车服务中心",
     jhText: "出示您的 Speedy 应用账户。",
+    jhCombo: "在 JH Bersatu 单张收据消费满 RM100 或以上，即可在 Speedy 享洗车 + 水镀膜（Water Coating）套餐减 RM5。",
     jhList: ["润滑油 10% 折扣", "运动轮圈 8% 折扣", "购买 2 条或以上轮胎，终身免费轮胎换位与平衡"],
     aiTitle: "Speedy x Ai-CHA 收据互惠：减 RM1",
     aiList: [
@@ -147,6 +150,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
       </Section>
 
       <Section title={c.jhTitle} intro={c.jhText}>
+        <p className="mb-8 rounded-(--radius-card) bg-sun p-6 text-lg font-bold text-brand-ink">{c.jhCombo}</p>
         <div className="grid items-start gap-8 md:grid-cols-2">
           <ul className="grid list-none gap-3">
             {c.jhList.map((n) => (
