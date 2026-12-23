@@ -83,6 +83,11 @@ export function Footer({ settings, outlets }: Props) {
               </Link>
             </li>
             <li>
+              <Link href={localHref(lang, "/partners/")} className={link}>
+                {{ en: "Partners", ms: "Rakan niaga", zh: "合作伙伴" }[lang]}
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy/" className={link}>
                 {{ en: "Privacy", ms: "Privasi", zh: "隐私政策" }[lang]}
               </Link>

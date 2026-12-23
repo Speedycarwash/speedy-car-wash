@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pair("/mobile-app/", "/ms/aplikasi/", "/zh/mobile-app/", SITE_UPDATED, 0.6),
     ...pair("/about-us/", "/ms/tentang-kami/", "/zh/about-us/", REDESIGNED, 0.5),
     ...pair("/contacts/", "/ms/hubungi/", "/zh/contacts/", REDESIGNED, 0.6),
+    ...pair("/partners/", "/ms/rakan-niaga/", "/zh/partners/", "2026-12-23", 0.5),
     { url: abs("/privacy/"), lastModified: SITE_UPDATED, priority: 0.2 },
   ];
 

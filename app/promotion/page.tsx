@@ -1,5 +1,6 @@
 import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
+import { PartnersLink } from "@/components/partners/PartnersLink";
 import { PromotionBody } from "@/components/pricing/PromotionBody";
 import { alternatesFor } from "@/lib/seo";
 
@@ -15,6 +16,7 @@ export default function PromotionPage() {
     <>
       <Crumbs lang="en" name="Member prices" path="/promotion/" />
       <PromotionBody lang="en" />
+      <PartnersLink lang="en" />
     </>
   );
 }

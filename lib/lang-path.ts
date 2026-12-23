@@ -12,6 +12,7 @@ const SECTIONS: Record<SiteLang, string>[] = [
   { en: "/promotion/", ms: "/ms/promosi/", zh: "/zh/promotion/" },
   { en: "/about-us/", ms: "/ms/tentang-kami/", zh: "/zh/about-us/" },
   { en: "/contacts/", ms: "/ms/hubungi/", zh: "/zh/contacts/" },
+  { en: "/partners/", ms: "/ms/rakan-niaga/", zh: "/zh/partners/" },
 ];
 
 const HOME: Record<SiteLang, string> = { en: "/", ms: "/ms/", zh: "/zh/" };

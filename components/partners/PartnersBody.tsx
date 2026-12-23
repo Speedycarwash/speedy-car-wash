@@ -1,0 +1,181 @@
+import Image from "next/image";
+import { PageHero } from "@/components/ui/PageHero";
+import { Section } from "@/components/ui/Section";
+import type { Lang } from "@/lib/seo";
+
+// From the partner posters supplied by the owner, December 2026. Do not add terms that are not on them.
+type Text = Record<Lang, string>;
+
+const MEMBER_SHOPS: { name: string; off: string; note?: Text }[] = [
+  { name: "One Stop Superstore", off: "5%" },
+  { name: "Warehouz", off: "5%" },
+  { name: "Seven Cloth & Co", off: "5%" },
+  { name: "Orange Convenience Store", off: "3%", note: { en: "Groceries only", ms: "Barangan runcit sahaja", zh: "仅限杂货" } },
+  { name: "Ninso", off: "2%" },
+  {
+    name: "Stanton Hotel",
+    off: "12%",
+    note: {
+      en: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo",
+      ms: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo",
+      zh: "现场入住（walk-in）。Stanton Sadong、Stanton Gaya、Stanton City、Stanton Borneo",
+    },
+  },
+];
+
+const AICHA_BRANCHES = [
+  "Royal Plaza Putatan", "Pekan Petagas Sabah", "Ketiau Tombovo Kota Kinabalu", "Plaza 333", "Megalong Mall Kota Kinabalu",
+  "Beverly Hills", "Taman Suria Penampang", "Plaza Kivatu Penampang Sabah", "ITCC Shopping Mall Sabah", "Uptown Penampang (SBH)",
+  "Bandar Baru Penampang", "Country Heights Plaza Sabah", "Central Shopping Plaza", "Cybercity Kepayan Kota Kinabalu",
+  "Market 88 Kepayan", "Aeropod Kota Kinabalu", "Lido Square", "Lintas Jaya Kota Kinabalu", "Damai Plaza Kota Kinabalu",
+  "City Parade", "KK Plaza Kota Kinabalu", "Centre Point Sabah", "Karamunsing Shopping KK", "Grace Square Kota Kinabalu",
+  "V21 Residence", "Anjung Selera Likas", "Likas Jaya Kota Kinabalu", "Metro Town Kota Kinabalu", "Jalan Kilang Kolombong",
+  "Inanam Mall Kota Kinabalu", "EG Mall Kota Kinabalu", "Menggatal Township", "One Borneo Hypermall Sabah",
+  "Sepanggar Sulaman Kota Kinabalu", "University Plaza Sulaman", "Polytechnic Commercial Centre", "Taman Putera Jaya Telipok",
+  "Telipok Ria", "UUC Telipok", "Tamparuli Point Sabah", "Tuaran Solaris", "Plaza Legacy Tuaran Sabah",
+  "Pekan Tuaran Kota Kinabalu",
+];
+
+const COPY = {
+  en: {
+    eyebrow: "Partners",
+    title: "Speedy partner deals",
+    intro: "Speedy app members get discounts at partner shops, and partner members get RM1 off a car wash.",
+    washTitle: "RM1 off your car wash",
+    washText: "Show your official membership card or app from any of these partners to the cashier. RM1 off a Normal Shampoo car wash at all Speedy outlets (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
+    washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (show your room card)"],
+    memberTitle: "Discounts for Speedy app members",
+    memberText: "Show the barcode under Member Corner in the Speedy app to the cashier.",
+    off: "off",
+    jhTitle: "JH Bersatu Sdn Bhd, automotive centre",
+    jhText: "Show your Speedy app account.",
+    jhList: ["10% off lubricants", "8% off sport rims", "Free lifetime rotation and balancing when you buy 2 tyres or more"],
+    aiTitle: "Speedy x Ai-CHA receipt swap: RM1 off",
+    aiList: [
+      "Show your Speedy receipt and spend at least RM5 at Ai-CHA to get RM1 off.",
+      "Show your Ai-CHA receipt and spend at least RM5 at Speedy to get RM1 off a Normal Shampoo car wash.",
+      "1 December 2026 to 31 March 2027.",
+    ],
+    branches: `See the ${AICHA_BRANCHES.length} Ai-CHA branches`,
+    poster: "poster",
+  },
+  ms: {
+    eyebrow: "Rakan niaga",
+    title: "Tawaran rakan niaga Speedy",
+    intro: "Ahli app Speedy dapat diskaun di kedai rakan niaga, dan ahli rakan niaga dapat diskaun RM1 untuk cuci kereta.",
+    washTitle: "Diskaun RM1 cuci kereta",
+    washText: "Tunjukkan kad keahlian atau app rasmi daripada rakan niaga berikut kepada juruwang. Diskaun RM1 untuk cuci kereta Shampoo Biasa di semua cawangan Speedy (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
+    washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (tunjukkan kad bilik penginapan)"],
+    memberTitle: "Diskaun untuk ahli app Speedy",
+    memberText: "Tunjukkan barcode di bahagian Member Corner dalam app Speedy kepada juruwang.",
+    off: "diskaun",
+    jhTitle: "JH Bersatu Sdn Bhd, pusat automotif",
+    jhText: "Tunjukkan akaun app Speedy anda.",
+    jhList: ["Diskaun 10% minyak pelincir", "Diskaun 8% sport rim", "Percuma rotation dan balancing sepanjang hayat untuk pembelian 2 biji tayar ke atas"],
+    aiTitle: "Resit Silang Speedy x Ai-CHA: diskaun RM1",
+    aiList: [
+      "Tunjukkan resit Speedy dan belanja minimum RM5 di Ai-CHA untuk diskaun RM1.",
+      "Tunjukkan resit Ai-CHA dan belanja minimum RM5 di Speedy untuk diskaun RM1 cuci kereta Shampoo Biasa.",
+      "1 Disember 2026 hingga 31 Mac 2027.",
+    ],
+    branches: `Lihat ${AICHA_BRANCHES.length} cawangan Ai-CHA`,
+    poster: "poster",
+  },
+  zh: {
+    eyebrow: "合作伙伴",
+    title: "Speedy 合作优惠",
+    intro: "Speedy 应用会员可在合作商家享折扣，合作商家会员洗车可减 RM1。",
+    washTitle: "洗车减 RM1",
+    washText: "向收银员出示以下合作商家的正式会员卡或应用，即可在所有 Speedy 分店（Putatan、Kepayan、Penampang、Likas、Telipok、Tuaran）享普通泡沫洗车减 RM1。",
+    washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel（出示房卡）"],
+    memberTitle: "Speedy 应用会员折扣",
+    memberText: "向收银员出示 Speedy 应用中 Member Corner 的条形码。",
+    off: "折扣",
+    jhTitle: "JH Bersatu Sdn Bhd 汽车服务中心",
+    jhText: "出示您的 Speedy 应用账户。",
+    jhList: ["润滑油 10% 折扣", "运动轮圈 8% 折扣", "购买 2 条或以上轮胎，终身免费轮胎换位与平衡"],
+    aiTitle: "Speedy x Ai-CHA 收据互惠：减 RM1",
+    aiList: [
+      "出示 Speedy 收据，在 Ai-CHA 消费满 RM5，减 RM1。",
+      "出示 Ai-CHA 收据，在 Speedy 消费满 RM5，普通泡沫洗车减 RM1。",
+      "2026 年 12 月 1 日至 2027 年 3 月 31 日。",
+    ],
+    branches: `查看 ${AICHA_BRANCHES.length} 家 Ai-CHA 分店`,
+    poster: "海报",
+  },
+};
+
+const card = "rounded-(--radius-card) border border-brand-line bg-foam p-6 shadow-card";
+
+function Poster({ src, alt }: { src: string; alt: string }) {
+  return (
+    <Image src={src} alt={alt} width={1020} height={1020} sizes="(min-width: 768px) 480px, 100vw" className="h-auto w-full rounded-(--radius-card) shadow-card" />
+  );
+}
+
+export function PartnersBody({ lang }: { lang: Lang }) {
+  const c = COPY[lang];
+  return (
+    <>
+      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
+
+      <Section title={c.washTitle} intro={c.washText}>
+        <ul className="grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {c.washList.map((n) => (
+            <li key={n} className={`${card} font-bold`}>{n}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="soft" title={c.memberTitle} intro={c.memberText}>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <ul className="grid list-none gap-3">
+            {MEMBER_SHOPS.map((s) => (
+              <li key={s.name} className={`${card} flex items-center justify-between gap-4`}>
+                <span>
+                  <span className="block text-lg font-bold">{s.name}</span>
+                  {s.note && <span className="block text-sm text-muted">{s.note[lang]}</span>}
+                </span>
+                <span className="num shrink-0 text-right text-2xl font-extrabold text-brand">
+                  {s.off} <span className="block text-xs uppercase">{c.off}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Poster src="/images/partner-member-discounts.webp" alt={`${c.memberTitle} (${c.poster})`} />
+        </div>
+      </Section>
+
+      <Section title={c.jhTitle} intro={c.jhText}>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <ul className="grid list-none gap-3">
+            {c.jhList.map((n) => (
+              <li key={n} className={`${card} font-bold`}>{n}</li>
+            ))}
+          </ul>
+          <Poster src="/images/partner-jh-bersatu.webp" alt={`JH Bersatu (${c.poster})`} />
+        </div>
+      </Section>
+
+      <Section tone="soft" title={c.aiTitle}>
+        <ul className="mb-8 list-disc space-y-2 pl-5 text-lg">
+          {c.aiList.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <Poster src="/images/partner-aicha.webp" alt={`Speedy x Ai-CHA (${c.poster})`} />
+          <Poster src="/images/partner-aicha-branches.webp" alt={`Ai-CHA (${c.poster})`} />
+        </div>
+        <details className={`${card} mt-8`}>
+          <summary className="min-h-11 cursor-pointer font-bold">{c.branches}</summary>
+          <ol className="mt-4 list-decimal gap-x-10 pl-6 sm:columns-2 lg:columns-3">
+            {AICHA_BRANCHES.map((b) => (
+              <li key={b}>Ai-CHA {b}</li>
+            ))}
+          </ol>
+        </details>
+      </Section>
+    </>
+  );
+}

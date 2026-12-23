@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PartnersLink } from "@/components/partners/PartnersLink";
 import { PromotionBody } from "@/components/pricing/PromotionBody";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ROUTES, t } from "@/lib/i18n";
@@ -20,6 +21,7 @@ export default function PromosiPage() {
         ])}
       />
       <PromotionBody lang="ms" />
+      <PartnersLink lang="ms" />
     </div>
   );
 }
