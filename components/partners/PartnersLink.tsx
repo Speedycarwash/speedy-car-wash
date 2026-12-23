@@ -9,7 +9,7 @@ const COPY = {
   zh: { eyebrow: "合作优惠", title: "在合作商家也能省", text: "Speedy 应用会员在合作商家享折扣，合作商家会员洗车减 RM1。", upTo: "高达", off: "折扣", link: "查看全部优惠", href: "/zh/partners/" },
 };
 
-const LOGOS = ["one-stop", "warehouz", "seven", "orange", "ninso", "stanton"];
+const LOGOS = ["one-stop", "warehouz", "seven", "orange", "ninso", "stanton", "jh-bersatu", "ai-cha"];
 
 // Banner on the promotion page. The whole card is one link.
 export function PartnersLink({ lang }: { lang: Lang }) {
