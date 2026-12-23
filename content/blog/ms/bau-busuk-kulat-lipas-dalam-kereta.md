@@ -76,7 +76,7 @@ Apa nak buat:
 
 Kalau kulat merebak di tempat duduk dan karpet, atau ada yang bermasalah pernafasan dalam kereta, lebih baik minta pakar bersihkan daripada buat sendiri.
 
-Untuk tempat duduk, **Wash Cushion** kami dari RM250. Speedy menerangkannya sebagai kaedah cuci tempat duduk yang menghilangkan kesan kotor, kuman dan bau busuk dari bahagian dalam kereta. Karpet pun boleh: **Clean Carpet** dari RM50 ke atas, dengan harga ditentukan oleh panjang, lebar dan ketebalan karpet.
+Untuk tempat duduk, **Wash Cushion** kami dari RM250. Speedy menerangkannya sebagai kaedah cuci tempat duduk yang menghilangkan kesan kotor, kuman dan bau busuk dari bahagian dalam kereta.
 
 ## Fogging anti bakteria: RM25 ke atas
 
@@ -117,7 +117,6 @@ Kalau bau masih ada selepas itu, sistem mungkin perlu diservis di bengkel. Cuci 
 | Serbuk makanan, habuk, bau ringan | Vakum | RM9 kecil, RM11 besar |
 | Tempat duduk kotor atau berbau | Wash Cushion | Dari RM250 |
 | Udara kabin rasa hapak | Fogging Anti Bacteria | RM25 ke atas |
-| Karpet lantai kotor atau berbau | Clean Carpet | Dari RM50 |
 | Lipas dan serangga | Dr Fresh | RM42 (ahli RM35) |
 | Penyegar akhir | Perfume | RM10 |
 

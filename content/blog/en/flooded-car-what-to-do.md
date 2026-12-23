@@ -20,7 +20,7 @@ faq:
   - q: "Does Speedy repair flood damaged engines or wiring?"
     a: "No. Mechanical and electrical checks are a workshop's job. Speedy cleans the outside and the inside of the car, once the workshop says it is safe to drive."
   - q: "How much does it cost to clean a flooded car interior at Speedy?"
-    a: "Vacuum is RM9 for a small car and RM11 for a big car. Wash Cushion seat cleaning starts from RM250, Clean Carpet from RM50, Anti Bacteria fogging from RM25 and Dr Fresh is RM42."
+    a: "Vacuum is RM9 for a small car and RM11 for a big car. Wash Cushion seat cleaning starts from RM250, Anti Bacteria fogging from RM25 and Dr Fresh is RM42."
   - q: "How fast should I dry the interior?"
     a: "As soon as it is safe, and the sooner the better. Open the doors, take out the mats and let air and sun get in. Damp interiors can start to smell and grow mould quickly."
   - q: "Will cleaning remove the flood smell for good?"
@@ -115,7 +115,6 @@ After your workshop clears the car, here is what we can do. All outlets are open
 | Vacuum | RM9 small car, RM11 big car |
 | Wash Cushion (seat cleaning) | from RM250 |
 | Anti Bacteria fogging | RM25 onwards |
-| Clean Carpet | from RM50 |
 | Dr Fresh | RM42 |
 
 **Exterior wash.** Mud and silt on the outside need to come off. A normal wash takes about 4 minutes and starts from RM9.
@@ -125,8 +124,6 @@ After your workshop clears the car, here is what we can do. All outlets are open
 **Wash Cushion.** Our seat cleaning method removes stains, germs and bad odour from the interior. Price starts from RM250.
 
 **Anti Bacteria fogging.** Speedy describes this as killing 99.9% of bacteria while helping to purify and deodorise the car. It starts at RM25. Members pay RM20 for a small car through the Speedy app.
-
-**Clean Carpet.** Priced by the length, width and thickness of the carpet, from RM50.
 
 **Dr Fresh.** An insect and bacteria killer, especially for cockroaches. It is RM42, or RM35 for members. Flooded cars can attract pests, so some drivers add it.
 

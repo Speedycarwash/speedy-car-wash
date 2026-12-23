@@ -195,7 +195,6 @@ export const SERVICE_PAGES: ServicePage[] = [
       { id: "vacuum-small-car", label: SMALL },
       { id: "vacuum-big-car", label: BIG },
       { id: "wash-cushion", label: { en: "Seat cleaning (Wash Cushion)", ms: "Cuci kusyen tempat duduk", zh: "座椅清洗" } },
-      { id: "clean-carpet", label: { en: "Clean carpet", ms: "Cuci karpet", zh: "清洗地毯" } },
     ],
     related: ["normal-car-wash", "anti-bacteria-fogging"],
     blog: "car-bad-smell-mould-cockroach",
@@ -203,19 +202,19 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: { en: "Vacuum and interior cleaning", ms: "Vakum dan pembersihan dalaman", zh: "吸尘与内饰清洁" },
     metaTitle: { en: "Car Vacuum and Interior Cleaning", ms: "Vakum dan Cuci Dalaman Kereta", zh: "车内吸尘与内饰清洁" },
     metaDescription: {
-      en: "Speedy car vacuum from RM9 (small car) and RM11 (big car): seats, carpet, windows, dashboard, drying and tyre wax. Seat and carpet cleaning prices too.",
-      ms: "Vakum kereta Speedy dari RM9 (kecil) dan RM11 (besar): tempat duduk, karpet, cermin, papan pemuka, pengeringan dan wax tayar. Harga cuci kusyen dan karpet turut disertakan.",
-      zh: "Speedy 车内吸尘小型车 RM9、大型车 RM11：座椅、地毯、车窗、仪表台、擦干与轮胎打蜡。另附座椅与地毯清洗价格。",
+      en: "Speedy car vacuum from RM9 (small car) and RM11 (big car): seats, carpet, windows, dashboard, drying and tyre wax. Seat cleaning price too.",
+      ms: "Vakum kereta Speedy dari RM9 (kecil) dan RM11 (besar): tempat duduk, karpet, cermin, papan pemuka, pengeringan dan wax tayar. Harga cuci kusyen turut disertakan.",
+      zh: "Speedy 车内吸尘小型车 RM9、大型车 RM11：座椅、地毯、车窗、仪表台、擦干与轮胎打蜡。另附座椅清洗价格。",
     },
     answer: {
-      en: "Speedy vacuum costs RM9 for a small car and RM11 for a big car. It covers car seat vacuuming, carpet, windows and dashboard cleaning, car drying and tyre waxing. For stains and bad odour, seat cleaning starts from RM250 and carpet cleaning from RM50.",
-      ms: "Vakum Speedy RM9 untuk kereta kecil dan RM11 untuk kereta besar. Ia meliputi vakum tempat duduk, pembersihan karpet, cermin dan papan pemuka, pengeringan kereta dan wax tayar. Untuk kesan kotoran dan bau busuk, cuci kusyen dari RM250 dan cuci karpet dari RM50.",
-      zh: "Speedy 吸尘小型车 RM9，大型车 RM11。包括座椅吸尘、地毯、车窗与仪表台清洁、擦干车身和轮胎打蜡。如需去除污渍和异味，座椅清洗 RM250 起，地毯清洗 RM50 起。",
+      en: "Speedy vacuum costs RM9 for a small car and RM11 for a big car. It covers car seat vacuuming, carpet, windows and dashboard cleaning, car drying and tyre waxing. For stains and bad odour, seat cleaning starts from RM250.",
+      ms: "Vakum Speedy RM9 untuk kereta kecil dan RM11 untuk kereta besar. Ia meliputi vakum tempat duduk, pembersihan karpet, cermin dan papan pemuka, pengeringan kereta dan wax tayar. Untuk kesan kotoran dan bau busuk, cuci kusyen dari RM250.",
+      zh: "Speedy 吸尘小型车 RM9，大型车 RM11。包括座椅吸尘、地毯、车窗与仪表台清洁、擦干车身和轮胎打蜡。如需去除污渍和异味，座椅清洗 RM250 起。",
     },
     who: {
-      en: "Drivers whose car interior has dust, crumbs or light dirt. For deeper stains and bad odour, ask about seat or carpet cleaning.",
-      ms: "Pemandu yang bahagian dalam keretanya berhabuk, bersepah serbuk atau kotor ringan. Untuk kesan kotoran yang dalam dan bau busuk, tanya tentang cuci kusyen atau karpet.",
-      zh: "车内有灰尘、碎屑或轻微脏污的车主。若有较深的污渍和异味，请咨询座椅或地毯清洗。",
+      en: "Drivers whose car interior has dust, crumbs or light dirt. For deeper stains and bad odour, ask about seat cleaning.",
+      ms: "Pemandu yang bahagian dalam keretanya berhabuk, bersepah serbuk atau kotor ringan. Untuk kesan kotoran yang dalam dan bau busuk, tanya tentang cuci kusyen.",
+      zh: "车内有灰尘、碎屑或轻微脏污的车主。若有较深的污渍和异味，请咨询座椅清洗。",
     },
     included: {
       en: ["Car seats vacuumed", "Carpet, windows and dashboard cleaned", "Car drying", "Tyre waxing"],
@@ -230,17 +229,17 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: {
       en: [
         { q: "What does the Speedy vacuum include?", a: "Car seats vacuuming, carpet, windows and dashboard cleaning, car drying and tyre waxing." },
-        { q: "How much is interior cleaning?", a: "Vacuum is RM9 for a small car and RM11 for a big car. Seat cleaning (Wash Cushion) is from RM250, and carpet cleaning is from RM50 depending on length, width and thickness." },
+        { q: "How much is interior cleaning?", a: "Vacuum is RM9 for a small car and RM11 for a big car. Seat cleaning (Wash Cushion) is from RM250." },
         { q: "Can you remove stains and bad odour from my seats?", a: "Our car seat cleaning method removes stains, germs and bad odour from your car's interior. It is priced from RM250." },
       ],
       ms: [
         { q: "Apa yang termasuk dalam vakum Speedy?", a: "Vakum tempat duduk kereta, pembersihan karpet, cermin dan papan pemuka, pengeringan kereta dan wax tayar." },
-        { q: "Berapa harga pembersihan dalaman?", a: "Vakum RM9 untuk kereta kecil dan RM11 untuk kereta besar. Cuci kusyen (Wash Cushion) dari RM250, dan cuci karpet dari RM50 mengikut panjang, lebar dan ketebalan." },
+        { q: "Berapa harga pembersihan dalaman?", a: "Vakum RM9 untuk kereta kecil dan RM11 untuk kereta besar. Cuci kusyen (Wash Cushion) dari RM250." },
         { q: "Boleh hilangkan kesan kotoran dan bau busuk pada tempat duduk?", a: "Kaedah cuci tempat duduk kami menghilangkan kesan kotoran, kuman dan bau busuk di bahagian dalam kereta. Harganya dari RM250." },
       ],
       zh: [
         { q: "Speedy 的吸尘包括什么？", a: "座椅吸尘、地毯、车窗和仪表台清洁、擦干车身和轮胎打蜡。" },
-        { q: "车内清洁多少钱？", a: "吸尘小型车 RM9，大型车 RM11。座椅清洗（Wash Cushion）RM250 起，地毯清洗 RM50 起，按长度、宽度和厚度计价。" },
+        { q: "车内清洁多少钱？", a: "吸尘小型车 RM9，大型车 RM11。座椅清洗（Wash Cushion）RM250 起。" },
         { q: "可以去除座椅的污渍和异味吗？", a: "我们的座椅清洗方式可去除车内的污渍、细菌和异味，价格 RM250 起。" },
       ],
     },
@@ -537,9 +536,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       zh: "快速通道仅设于 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。每天早上 8 点至晚上 8 点营业。",
     },
     answer: {
-      en: "The Express Lane, from RM6, is only at Speedy Car Wash Likas on Jalan Tuaran. Drive up to it when you are in a hurry and the car is done within minutes. The standard drive-thru wash takes about 4 minutes, and Likas is open daily from 8AM to 8PM.",
-      ms: "Lorong Ekspres, dari RM6, hanya ada di Speedy Car Wash Likas di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
-      zh: "快速通道 RM6 起，仅设于 Jalan Tuaran 的 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。标准免下车洗车约 4 分钟，Likas 每天早上 8 点至晚上 8 点营业。",
+      en: "The Express Lane, RM6 for all car sizes, is only at Speedy Car Wash Likas on Jalan Tuaran. Drive up to it when you are in a hurry and the car is done within minutes. The standard drive-thru wash takes about 4 minutes, and Likas is open daily from 8AM to 8PM.",
+      ms: "Lorong Ekspres, RM6 untuk semua saiz kereta, hanya ada di Speedy Car Wash Likas di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
+      zh: "快速通道 RM6（不分车型），仅设于 Jalan Tuaran 的 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。标准免下车洗车约 4 分钟，Likas 每天早上 8 点至晚上 8 点营业。",
     },
     who: {
       en: "Drivers who need the car clean fast and cannot spare long.",
@@ -559,17 +558,17 @@ export const SERVICE_PAGES: ServicePage[] = [
     faq: {
       en: [
         { q: "Which Speedy outlet has the Express Lane?", a: "Only Likas. The other outlets have the standard drive-thru wash." },
-        { q: "What is the Express Lane price?", a: "It starts from RM6. For your car, call Speedy Car Wash Likas on 012-234 7263 or WhatsApp us on 016-583 5885." },
+        { q: "What is the Express Lane price?", a: "RM6 for all car sizes." },
         { q: "When is Likas open?", a: "Every day, 8AM to 8PM, including public holidays unless we announce a change." },
       ],
       ms: [
         { q: "Cawangan Speedy mana yang ada Lorong Ekspres?", a: "Hanya Likas. Cawangan lain ada cuci pandu lalu biasa." },
-        { q: "Berapa harga Lorong Ekspres?", a: "Bermula dari RM6. Untuk kereta anda, telefon Speedy Car Wash Likas di 012-234 7263 atau WhatsApp kami di 016-583 5885." },
+        { q: "Berapa harga Lorong Ekspres?", a: "RM6 untuk semua saiz kereta." },
         { q: "Pukul berapa Likas buka?", a: "Setiap hari, 8 pagi hingga 8 malam, termasuk cuti umum kecuali ada makluman pertukaran waktu." },
       ],
       zh: [
         { q: "哪家 Speedy 分店有快速通道？", a: "只有 Likas。其他分店提供标准免下车洗车。" },
-        { q: "快速通道价格是多少？", a: "RM6 起。您的车型价格请致电 Speedy Car Wash Likas 012-234 7263，或 WhatsApp 016-583 5885。" },
+        { q: "快速通道价格是多少？", a: "所有车型一律 RM6。" },
         { q: "Likas 几点营业？", a: "每天早上 8 点至晚上 8 点，公共假期照常营业，除非另行公布。" },
       ],
     },

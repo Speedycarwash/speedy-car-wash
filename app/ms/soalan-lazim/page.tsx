@@ -183,11 +183,10 @@ export default async function SoalanLazimPage() {
           ),
         },
         {
-          q: "Ada cuci kusyen dan karpet kereta?",
+          q: "Ada cuci kusyen kereta?",
           a: (
             <>
-              Ada. Cuci kusyen (Wash Cushion) bermula dari {P("wash-cushion", "RM250")} dan cuci karpet dari{" "}
-              {P("clean-carpet", "RM50")}. Vakum {P("vacuum-small-car", "RM9")} untuk kereta kecil dan {P("vacuum-big-car", "RM11")} untuk kereta besar.
+              Ada. Cuci kusyen (Wash Cushion) bermula dari {P("wash-cushion", "RM250")}, dan vakum, termasuk karpet kereta, {P("vacuum-small-car", "RM9")} untuk kereta kecil dan {P("vacuum-big-car", "RM11")} untuk kereta besar.
             </>
           ),
         },

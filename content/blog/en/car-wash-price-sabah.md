@@ -86,7 +86,7 @@ These cost more because they are a different kind of job. Most are "from" prices
 
 | Add-on | Price |
 |---|---|
-| Clean carpet | from RM50 |
+| Home carpet cleaning | from RM50 |
 | Wax body | from RM90 |
 | Polish and glass coating (windscreen only) | from RM100 |
 | Polish and glass coating (all glass) | from RM200 |
@@ -94,7 +94,7 @@ These cost more because they are a different kind of job. Most are "from" prices
 | Anti Bacteria fogging | RM25 onwards |
 | Wash Cushion (seat cleaning) | from RM250 |
 
-Clean carpet is priced by the length, width and thickness of the carpet. Water coating is a water-repellent layer that helps protect your paint from UV damage and keeps your car shiny.
+Home carpet cleaning is priced by the length, width and thickness of the carpet. Water coating is a water-repellent layer that helps protect your paint from UV damage and keeps your car shiny.
 
 ## What does a typical visit cost?
 

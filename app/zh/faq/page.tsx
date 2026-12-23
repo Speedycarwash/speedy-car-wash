@@ -171,10 +171,10 @@ export default async function FaqPageZh() {
           ),
         },
         {
-          q: "有清洗座椅和地毯吗？",
+          q: "有清洗汽车座椅吗？",
           a: (
             <>
-              有。座椅清洗（Wash Cushion）{P("wash-cushion", "RM250 起")}，地毯清洗 {P("clean-carpet", "RM50 起")}。吸尘小型车 {P("vacuum-small-car", "RM9")}，大型车 {P("vacuum-big-car", "RM11")}。
+              有。座椅清洗（Wash Cushion）{P("wash-cushion", "RM250 起")}。吸尘（包括车内地毯）小型车 {P("vacuum-small-car", "RM9")}，大型车 {P("vacuum-big-car", "RM11")}。
             </>
           ),
         },

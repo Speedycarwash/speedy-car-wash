@@ -20,7 +20,7 @@ faq:
   - q: "Speedy baiki enjin atau pendawaian yang rosak kena banjir?"
     a: "Tidak. Pemeriksaan mekanikal dan elektrik ialah kerja bengkel. Speedy bersihkan bahagian luar dan dalam kereta, selepas bengkel sahkan kereta selamat dipandu."
   - q: "Berapa kos bersihkan dalam kereta banjir di Speedy?"
-    a: "Vakum RM9 untuk kereta kecil dan RM11 untuk kereta besar. Cuci tempat duduk Wash Cushion dari RM250, Cuci Karpet dari RM50, fogging Anti Bakteria dari RM25 dan Dr Fresh RM42."
+    a: "Vakum RM9 untuk kereta kecil dan RM11 untuk kereta besar. Cuci tempat duduk Wash Cushion dari RM250, fogging Anti Bakteria dari RM25 dan Dr Fresh RM42."
   - q: "Berapa cepat patut keringkan bahagian dalam kereta?"
     a: "Secepat mungkin bila sudah selamat, makin cepat makin baik. Buka semua pintu, keluarkan alas lantai dan biar angin dan cahaya matahari masuk. Bahagian dalam yang lembap cepat berbau dan berkulat."
   - q: "Lepas dicuci, bau banjir hilang terus ke?"
@@ -119,7 +119,6 @@ Selepas bengkel luluskan kereta, ini yang boleh kami buat. Semua cawangan buka s
 | Vakum | RM9 kereta kecil, RM11 kereta besar |
 | Wash Cushion (cuci tempat duduk) | dari RM250 |
 | Fogging Anti Bakteria | RM25 ke atas |
-| Cuci Karpet | dari RM50 |
 | Dr Fresh | RM42 |
 
 **Cuci luar.** Lumpur dan kelodak di bahagian luar perlu dibuang. Cuci biasa mengambil masa lebih kurang 4 minit dan bermula dari RM9.
@@ -130,15 +129,13 @@ Selepas bengkel luluskan kereta, ini yang boleh kami buat. Semua cawangan buka s
 
 **Fogging Anti Bakteria.** Speedy menerangkan servis ini membunuh 99.9% bakteria sambil membantu menyucikan dan menyegarkan udara kereta. Harga bermula RM25. Ahli bayar RM20 untuk kereta kecil melalui aplikasi Speedy.
 
-**Cuci Karpet.** Harga ditentukan oleh panjang, lebar dan ketebalan karpet, dari RM50.
-
 **Dr Fresh.** Pembunuh serangga dan bakteria, terutamanya lipas. Harganya RM42, atau RM35 untuk ahli. Kereta banjir boleh menarik serangga, jadi ada pemandu yang menambahnya.
 
 Semak harga terkini di [halaman harga](/ms/harga/).
 
 ## Berapa kos kalau dicampur?
 
-Contoh mudah untuk kereta kecil, ikut harga di atas: cuci biasa RM9 dan vakum RM9 jadi RM18. Tambah Cuci Karpet dari RM50 dan fogging Anti Bakteria RM25 ke atas, dan jumlahnya sekitar RM93 ke atas, bergantung pada karpet. Wash Cushion bermula dari RM250 dan paling sesuai bila tempat duduk benar-benar terkena air. Anda tak perlu ambil semua servis. Bahagian yang basah dan berbau ialah yang patut diutamakan.
+Contoh mudah untuk kereta kecil, ikut harga di atas: cuci biasa RM9 dan vakum RM9 jadi RM18. Tambah fogging Anti Bakteria RM25 ke atas, dan jumlahnya sekitar RM43 ke atas. Wash Cushion bermula dari RM250 dan paling sesuai bila tempat duduk benar-benar terkena air. Anda tak perlu ambil semua servis. Bahagian yang basah dan berbau ialah yang patut diutamakan.
 
 ## Apa yang kami tidak boleh buat
 

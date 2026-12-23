@@ -76,7 +76,7 @@ What to do:
 
 If mould is spread over seats and carpet, or if anyone in the car has breathing trouble, it is worth having it professionally cleaned rather than treating it yourself.
 
-For seats, our **Wash Cushion** starts from RM250. Speedy describes it as a seat cleaning method that removes stains, germs and bad odour from the interior. Carpets can be done too: **Clean Carpet** is from RM50 onwards, with the price decided by the length, width and thickness of the carpet.
+For seats, our **Wash Cushion** starts from RM250. Speedy describes it as a seat cleaning method that removes stains, germs and bad odour from the interior.
 
 ## Anti bacteria fogging: RM25 onwards
 
@@ -117,7 +117,6 @@ If the smell stays after that, the system may need servicing by a workshop. A wa
 | Crumbs, dust, light odour | Vacuum | RM9 small, RM11 big |
 | Stained or smelly seats | Wash Cushion | From RM250 |
 | Stale air in the cabin | Anti Bacteria fogging | RM25 onwards |
-| Smelly or dirty floor carpet | Clean Carpet | From RM50 |
 | Cockroaches and insects | Dr Fresh | RM42 (member RM35) |
 | Final freshening | Perfume | RM10 |
 

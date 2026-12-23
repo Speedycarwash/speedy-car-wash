@@ -177,11 +177,11 @@ export default async function FaqPage() {
           ),
         },
         {
-          q: "Do you clean car seats and carpets?",
+          q: "Do you clean car seats?",
           a: (
             <>
-              Yes. Seat cleaning (Wash Cushion) starts from {P("wash-cushion", "RM250")} and carpet cleaning from{" "}
-              {P("clean-carpet", "RM50")}. Vacuum is {P("vacuum-small-car", "RM9")} for a small car and {P("vacuum-big-car", "RM11")} for a big car.
+              Yes. Seat cleaning (Wash Cushion) starts from {P("wash-cushion", "RM250")}, and vacuum, which includes the car carpet, is
+              {P("vacuum-small-car", "RM9")} for a small car and {P("vacuum-big-car", "RM11")} for a big car.
             </>
           ),
         },

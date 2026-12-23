@@ -85,7 +85,7 @@ Servis ini lebih mahal kerana kerjanya lain. Kebanyakannya harga "dari", jadi ha
 
 | Servis tambahan | Harga |
 |---|---|
-| Cuci karpet | dari RM50 |
+| Cuci karpet rumah | dari RM50 |
 | Lilin badan | dari RM90 |
 | Polish dan salutan kaca (cermin depan sahaja) | dari RM100 |
 | Polish dan salutan kaca (semua kaca) | dari RM200 |
@@ -93,7 +93,7 @@ Servis ini lebih mahal kerana kerjanya lain. Kebanyakannya harga "dari", jadi ha
 | Anti Bakteria (fogging) | RM25 ke atas |
 | Wash Cushion (cuci tempat duduk) | dari RM250 |
 
-Harga cuci karpet ditentukan oleh panjang, lebar dan ketebalan karpet. Salutan air ialah lapisan penolak air yang membantu melindungi cat kereta daripada kerosakan UV dan mengekalkan kilat kereta.
+Harga cuci karpet rumah ditentukan oleh panjang, lebar dan ketebalan karpet. Salutan air ialah lapisan penolak air yang membantu melindungi cat kereta daripada kerosakan UV dan mengekalkan kilat kereta.
 
 ## Berapa kos satu lawatan biasa?
 
