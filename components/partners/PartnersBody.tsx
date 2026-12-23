@@ -16,9 +16,9 @@ const MEMBER_SHOPS: { name: string; off: string; note?: Text }[] = [
     name: "Stanton Hotel",
     off: "12%",
     note: {
-      en: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo",
-      ms: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo",
-      zh: "现场入住（walk-in）。Stanton Sadong、Stanton Gaya、Stanton City、Stanton Borneo",
+      en: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo. Show your Speedy app account.",
+      ms: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo. Tunjukkan akaun app Speedy anda.",
+      zh: "现场入住（walk-in）。Stanton Sadong、Stanton Gaya、Stanton City、Stanton Borneo。出示您的 Speedy 应用账户。",
     },
   },
 ];
@@ -42,10 +42,11 @@ const COPY = {
     title: "Speedy partner deals",
     intro: "Speedy app members get discounts at partner shops, and partner members get RM1 off a car wash.",
     washTitle: "RM1 off your car wash",
-    washText: "Show your official membership card or app from any of these partners to the cashier. RM1 off a Normal Shampoo car wash at all Speedy outlets (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
+    washText: "Show your official membership card or app from any of these partners to the cashier.",
+    washDeal: "RM1 off a Normal Shampoo car wash at all Speedy outlets (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (show your room card)"],
     memberTitle: "Discounts for Speedy app members",
-    memberText: "Show the barcode under Member Corner in the Speedy app to the cashier.",
+    memberText: "Show the barcode under Member Corner in the Speedy app to the cashier. At Stanton Hotel, show your Speedy app account.",
     off: "off",
     jhTitle: "JH Bersatu Sdn Bhd, automotive centre",
     jhText: "Show your Speedy app account.",
@@ -65,10 +66,11 @@ const COPY = {
     title: "Tawaran rakan niaga Speedy",
     intro: "Ahli app Speedy dapat diskaun di kedai rakan niaga, dan ahli rakan niaga dapat diskaun RM1 untuk cuci kereta.",
     washTitle: "Diskaun RM1 cuci kereta",
-    washText: "Tunjukkan kad keahlian atau app rasmi daripada rakan niaga berikut kepada juruwang. Diskaun RM1 untuk cuci kereta Shampoo Biasa di semua cawangan Speedy (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
+    washText: "Tunjukkan kad keahlian atau app rasmi daripada rakan niaga berikut kepada juruwang.",
+    washDeal: "Diskaun RM1 untuk cuci kereta Shampoo Biasa di semua cawangan Speedy (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (tunjukkan kad bilik penginapan)"],
     memberTitle: "Diskaun untuk ahli app Speedy",
-    memberText: "Tunjukkan barcode di bahagian Member Corner dalam app Speedy kepada juruwang.",
+    memberText: "Tunjukkan barcode di bahagian Member Corner dalam app Speedy kepada juruwang. Di Stanton Hotel, tunjukkan akaun app Speedy anda.",
     off: "diskaun",
     jhTitle: "JH Bersatu Sdn Bhd, pusat automotif",
     jhText: "Tunjukkan akaun app Speedy anda.",
@@ -88,10 +90,11 @@ const COPY = {
     title: "Speedy 合作优惠",
     intro: "Speedy 应用会员可在合作商家享折扣，合作商家会员洗车可减 RM1。",
     washTitle: "洗车减 RM1",
-    washText: "向收银员出示以下合作商家的正式会员卡或应用，即可在所有 Speedy 分店（Putatan、Kepayan、Penampang、Likas、Telipok、Tuaran）享普通泡沫洗车减 RM1。",
+    washText: "向收银员出示以下合作商家的正式会员卡或应用，即可享优惠。",
+    washDeal: "所有 Speedy 分店（Putatan、Kepayan、Penampang、Likas、Telipok、Tuaran）普通泡沫洗车减 RM1。",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel（出示房卡）"],
     memberTitle: "Speedy 应用会员折扣",
-    memberText: "向收银员出示 Speedy 应用中 Member Corner 的条形码。",
+    memberText: "向收银员出示 Speedy 应用中 Member Corner 的条形码。在 Stanton Hotel 出示您的 Speedy 应用账户即可。",
     off: "折扣",
     jhTitle: "JH Bersatu Sdn Bhd 汽车服务中心",
     jhText: "出示您的 Speedy 应用账户。",
@@ -123,6 +126,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
 
       <Section title={c.washTitle} intro={c.washText}>
+        <p className="mb-8 rounded-(--radius-card) bg-sun p-6 text-lg font-bold text-brand-ink">{c.washDeal}</p>
         <ul className="grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.washList.map((n) => (
             <li key={n} className={`${card} font-bold`}>{n}</li>
