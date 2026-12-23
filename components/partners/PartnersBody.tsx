@@ -114,17 +114,11 @@ const COPY = {
   },
 };
 
-// Headline figures, each linking to its section below.
-const DEALS: { id: string; big: string; tone: string; label: Text }[] = [
-  { id: "rm1", big: "RM1", tone: "bg-sun text-brand-ink", label: { en: "off your car wash for partner members", ms: "diskaun cuci kereta untuk ahli rakan niaga", zh: "合作商家会员洗车优惠" } },
-  { id: "members", big: "12%", tone: "bg-rain-red text-white", label: { en: "highest discount at partner shops for Speedy app members", ms: "diskaun tertinggi di kedai rakan niaga untuk ahli app Speedy", zh: "Speedy 应用会员在合作商家可享的最高折扣" } },
-  { id: "jh", big: "10%", tone: "bg-foam text-brand-ink", label: { en: "off lubricants at JH Bersatu", ms: "diskaun minyak pelincir di JH Bersatu", zh: "JH Bersatu 润滑油折扣" } },
-  { id: "aicha", big: "RM1", tone: "bg-rain-blue text-white", label: { en: "off with a Speedy x Ai-CHA receipt", ms: "diskaun dengan resit Speedy x Ai-CHA", zh: "Speedy x Ai-CHA 收据优惠" } },
-];
+// Call to action at the end of the page.
 const APP = {
-  en: { title: "Not a Speedy app member yet?", text: "Download the app to get member discounts at partner shops.", button: "Get the Speedy app", tap: "Tap a deal to see how to get it" },
-  ms: { title: "Belum jadi ahli app Speedy?", text: "Muat turun app untuk nikmati diskaun ahli di kedai rakan niaga.", button: "Dapatkan app Speedy", tap: "Tekan tawaran untuk lihat cara tebus" },
-  zh: { title: "还不是 Speedy 应用会员？", text: "下载应用，即可在合作商家享会员折扣。", button: "下载 Speedy 应用", tap: "点击优惠查看领取方式" },
+  en: { title: "Not a Speedy app member yet?", text: "Download the app to get member discounts at partner shops.", button: "Get the Speedy app" },
+  ms: { title: "Belum jadi ahli app Speedy?", text: "Muat turun app untuk nikmati diskaun ahli di kedai rakan niaga.", button: "Dapatkan app Speedy" },
+  zh: { title: "还不是 Speedy 应用会员？", text: "下载应用，即可在合作商家享会员折扣。", button: "下载 Speedy 应用" },
 };
 
 const card = "rounded-(--radius-card) border border-brand-line bg-foam p-6 shadow-card";
@@ -139,21 +133,9 @@ export function PartnersBody({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
-        <p className="mt-8 text-sm font-extrabold uppercase tracking-[0.14em] text-sun">{APP[lang].tap}</p>
-        <ul className="mt-3 grid list-none grid-cols-2 gap-3 lg:grid-cols-4">
-          {DEALS.map((d) => (
-            <li key={d.id}>
-              <a href={`#${d.id}`} className={`block h-full rounded-(--radius-card) p-4 shadow-lift transition-transform hover:-translate-y-1 motion-reduce:transition-none ${d.tone}`}>
-                <span className="num block text-4xl font-black italic sm:text-5xl">{d.big}</span>
-                <span className="mt-1 block text-sm font-bold leading-snug">{d.label[lang]}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
 
-      <Section id="rm1" title={c.washTitle} intro={c.washText}>
+      <Section title={c.washTitle} intro={c.washText}>
         <p className="mb-8 rounded-(--radius-card) bg-sun p-6 text-lg font-bold text-brand-ink">{c.washDeal}</p>
         <ul className="grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.washList.map((n) => (
@@ -162,7 +144,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
         </ul>
       </Section>
 
-      <Section id="members" tone="soft" title={c.memberTitle} intro={c.memberText}>
+      <Section tone="soft" title={c.memberTitle} intro={c.memberText}>
         <ul className="grid list-none grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {MEMBER_SHOPS.map((s) => (
             <li key={s.name} className="relative flex flex-col items-center rounded-(--radius-card) border border-brand-line bg-foam p-3 text-center shadow-card sm:p-6">
@@ -181,7 +163,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
-      <Section id="jh" title={c.jhTitle} intro={c.jhText}>
+      <Section title={c.jhTitle} intro={c.jhText}>
         <p className="mb-8 rounded-(--radius-card) bg-sun p-6 text-lg font-bold text-brand-ink">{c.jhCombo}</p>
         <div className="grid items-start gap-8 md:grid-cols-2">
           <ul className="grid list-none gap-3">
@@ -193,7 +175,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
-      <Section id="aicha" tone="soft" title={c.aiTitle}>
+      <Section tone="soft" title={c.aiTitle}>
         <ul className="mb-8 list-disc space-y-2 pl-5 text-lg">
           {c.aiList.map((n) => (
             <li key={n}>{n}</li>
