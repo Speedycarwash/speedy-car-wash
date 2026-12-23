@@ -10,6 +10,7 @@ import { BlogCard, OutletCard, formatDate } from "@/components/seo/BlogCard";
 import { LangSwitch } from "@/components/seo/LangSwitch";
 import { Prose } from "@/components/seo/Prose";
 import { QA } from "@/components/seo/QA";
+import { ServiceLinks } from "@/components/seo/ServiceLinks";
 import { postPath, type Post, type PostMeta } from "@/lib/blog";
 import { img } from "@/lib/images";
 import { ROUTES, t } from "@/lib/i18n";
@@ -76,6 +77,20 @@ const CTA_COPY = {
   },
 } as const;
 
+const SERVICE_TITLE = { en: "Services in this article", ms: "Servis dalam artikel ini", zh: "本文提到的服务" };
+
+const POST_SERVICES: Record<string, string[]> = {
+  "car-bad-smell-mould-cockroach": ["vacuum", "anti-bacteria-fogging"],
+  "car-wash-price-sabah": ["normal-car-wash", "rainbow-wash", "van-and-big-car-wash"],
+  "drive-thru-car-wash-safe-for-paint": ["normal-car-wash", "water-coating"],
+  "flooded-car-what-to-do": ["vacuum", "anti-bacteria-fogging"],
+  "get-rid-of-cockroaches-in-car": ["vacuum", "anti-bacteria-fogging"],
+  "how-often-wash-car-sabah": ["normal-car-wash", "water-coating"],
+  "rainbow-colour-shampoo-car-wash": ["rainbow-wash", "normal-car-wash"],
+  "rainy-season-car-care-kota-kinabalu": ["water-coating", "wax-and-polish"],
+  "water-coating-vs-wax-vs-polish": ["water-coating", "wax-and-polish"],
+};
+
 type ArticleProps = {
   post: Post;
   lang: Lang;
@@ -90,6 +105,7 @@ export function BlogArticle({ post, lang, pairs = [], outlets, whatsappUrl }: Ar
   const L = t(lang);
   const path = postPath(lang, post.slug);
   const cta = CTA_COPY[lang];
+  const services = POST_SERVICES[(lang === "en" ? post.slug : post.pair) ?? ""];
 
   return (
     <article lang={lang === "zh" ? "zh-Hans" : lang}>
@@ -152,6 +168,12 @@ export function BlogArticle({ post, lang, pairs = [], outlets, whatsappUrl }: Ar
           <div className="mx-auto max-w-3xl">
             <QA title={L.questions} items={post.faq.map((f) => ({ q: f.q, a: f.a }))} />
           </div>
+        </Section>
+      )}
+
+      {services && (
+        <Section tone="soft" title={SERVICE_TITLE[lang]} className="!py-12 md:!py-16">
+          <ServiceLinks lang={lang} slugs={services} />
         </Section>
       )}
 

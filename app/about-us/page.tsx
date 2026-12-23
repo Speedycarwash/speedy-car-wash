@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { AboutBody } from "@/components/about/AboutBody";
 import { alternatesFor } from "@/lib/seo";
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutBody lang="en" />;
+  return (
+    <>
+      <Crumbs lang="en" name="About us" path="/about-us/" />
+      <AboutBody lang="en" />
+    </>
+  );
 }

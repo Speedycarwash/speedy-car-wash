@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { AppPage } from "@/components/app/AppPage";
 import { alternatesFor } from "@/lib/seo";
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function MobileAppPageZh() {
-  return <AppPage lang="zh" />;
+  return (
+    <>
+      <Crumbs lang="zh" name="Speedy 应用" path="/zh/mobile-app/" />
+      <AppPage lang="zh" />
+    </>
+  );
 }

@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { AppPage } from "@/components/app/AppPage";
 import { alternatesFor } from "@/lib/seo";
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function MobileAppPage() {
-  return <AppPage lang="en" />;
+  return (
+    <>
+      <Crumbs lang="en" name="Speedy app" path="/mobile-app/" />
+      <AppPage lang="en" />
+    </>
+  );
 }

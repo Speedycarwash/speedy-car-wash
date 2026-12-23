@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { OutletsBody } from "@/components/outlets/OutletsBody";
 import { alternatesFor } from "@/lib/seo";
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function OutletsPage() {
-  return <OutletsBody lang="en" />;
+  return (
+    <>
+      <Crumbs lang="en" name="Outlets" path="/outlets/" />
+      <OutletsBody lang="en" />
+    </>
+  );
 }

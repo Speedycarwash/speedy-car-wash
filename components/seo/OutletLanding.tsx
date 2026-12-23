@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Navigation, Phone, Zap } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ServiceLinks } from "@/components/seo/ServiceLinks";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -364,6 +365,12 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
           ))}
         </div>
         <div className="mt-8">
+          <ServiceLinks
+            lang={lang}
+            slugs={["normal-car-wash", "rainbow-wash", "vacuum", ...(outlet.expressLane ? ["express-lane"] : [])]}
+          />
+        </div>
+        <div className="mt-6">
           <Button href={R.prices} variant="brand">
             {L.seeAllPrices}
           </Button>

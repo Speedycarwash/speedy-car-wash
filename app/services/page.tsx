@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { PriceBody } from "@/components/pricing/PriceBody";
 import { Button } from "@/components/ui/Button";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <Crumbs lang="en" name="Services & Prices" path="/services/" />
       <PageHero
         eyebrow="Services & Prices"
         title="Honest prices. No surprises."

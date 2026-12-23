@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { BlogIndex } from "@/components/seo/BlogArticle";
 import { getAllPosts } from "@/lib/blog";
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPageMs() {
-  return <BlogIndex lang="ms" posts={getAllPosts("ms")} />;
+  return (
+    <>
+      <Crumbs lang="ms" name="Blog" path="/ms/blog/" />
+      <BlogIndex lang="ms" posts={getAllPosts("ms")} />
+    </>
+  );
 }

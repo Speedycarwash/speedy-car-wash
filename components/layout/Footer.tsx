@@ -4,6 +4,7 @@ import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import type { Outlet, Settings } from "@/lib/types";
 import { callLines } from "@/lib/phones";
 import { NAV } from "@/lib/nav";
+import { ROUTES } from "@/lib/i18n";
 import { localHref } from "@/lib/lang-path";
 import { htmlLang, tr, trHours } from "@/lib/ui-text";
 import { useLang } from "@/lib/ui-text/use-lang";
@@ -76,6 +77,16 @@ export function Footer({ settings, outlets }: Props) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={ROUTES[lang].faq} className={link}>
+                {{ en: "FAQ", ms: "Soalan lazim", zh: "常见问题" }[lang]}
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy/" className={link}>
+                {{ en: "Privacy", ms: "Privasi", zh: "隐私政策" }[lang]}
+              </Link>
+            </li>
             <li>
               <a
                 href={settings.facebookUrl}

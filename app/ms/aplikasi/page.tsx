@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { AppPage } from "@/components/app/AppPage";
 import { alternatesFor } from "@/lib/seo";
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function AplikasiPage() {
-  return <AppPage lang="ms" />;
+  return (
+    <>
+      <Crumbs lang="ms" name="App Speedy" path="/ms/aplikasi/" />
+      <AppPage lang="ms" />
+    </>
+  );
 }

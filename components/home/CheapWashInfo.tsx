@@ -2,11 +2,20 @@
 // wording people search for ("cuci kereta murah", "cheap car wash") on the page itself.
 import Link from "next/link";
 import { QA } from "@/components/seo/QA";
+import { ServiceLinks } from "@/components/seo/ServiceLinks";
+import { ROUTES } from "@/lib/i18n";
 import { Section } from "@/components/ui/Section";
 import { localHref } from "@/lib/lang-path";
 import type { Lang } from "@/lib/seo";
 
 type Prices = { small: string; big: string };
+
+const LINK_TITLES = {
+  en: { services: "Our services", outlets: "Our outlets" },
+  ms: { services: "Servis kami", outlets: "Cawangan kami" },
+  zh: { services: "我们的服务", outlets: "我们的分店" },
+};
+const OUTLETS = [["putatan", "Putatan"], ["likas", "Likas"], ["kepayan", "Kepayan"], ["tuaran", "Tuaran"], ["penampang", "Penampang"], ["telipok", "Telipok"]];
 
 const COPY = {
   en: {
@@ -114,6 +123,24 @@ export function CheapWashInfo({ lang, small, big }: { lang: Lang } & Prices) {
           <Link href={FAQ_PATH[lang]} className={`${linkCls} mt-6`}>
             {c.faqLink}
           </Link>
+        </div>
+      </div>
+      <div className="mt-12 space-y-8">
+        <div>
+          <h3 className="mb-4 text-3xl">{LINK_TITLES[lang].services}</h3>
+          <ServiceLinks lang={lang} />
+        </div>
+        <div>
+          <h3 className="mb-4 text-3xl">{LINK_TITLES[lang].outlets}</h3>
+          <ul className="flex flex-wrap gap-x-6">
+            {OUTLETS.map(([slug, name]) => (
+              <li key={slug}>
+                <Link href={ROUTES[lang].outlet(slug)} className={linkCls}>
+                  Speedy Car Wash {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>

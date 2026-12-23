@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { ContactBody } from "@/components/contact/ContactBody";
 import { alternatesFor } from "@/lib/seo";
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactsPage() {
-  return <ContactBody lang="en" />;
+  return (
+    <>
+      <Crumbs lang="en" name="Contact" path="/contacts/" />
+      <ContactBody lang="en" />
+    </>
+  );
 }

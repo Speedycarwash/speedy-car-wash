@@ -528,16 +528,16 @@ export const SERVICE_PAGES: ServicePage[] = [
     rows: [],
     related: ["normal-car-wash", "rainbow-wash"],
     allOutlets: false,
-    name: { en: "Express Lane at Likas", ms: "Lorong Ekspres di Likas", zh: "Likas 快速通道" },
-    metaTitle: { en: "Express Lane Car Wash, Likas", ms: "Lorong Ekspres Cuci Kereta, Likas", zh: "Likas 快速洗车通道" },
+    name: { en: "Express Lane at Likas", ms: "Laluan Ekspres di Likas", zh: "Likas 快速通道" },
+    metaTitle: { en: "Express Lane Car Wash, Likas", ms: "Laluan Ekspres Cuci Kereta, Likas", zh: "Likas 快速洗车通道" },
     metaDescription: {
       en: "The Express Lane is only at Speedy Car Wash Likas. Drive up when you are in a hurry and the car is done within minutes. Open daily 8AM to 8PM.",
-      ms: "Lorong Ekspres hanya ada di Speedy Car Wash Likas. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Buka setiap hari 8 pagi hingga 8 malam.",
+      ms: "Laluan Ekspres hanya ada di Speedy Car Wash Likas. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Buka setiap hari 8 pagi hingga 8 malam.",
       zh: "快速通道仅设于 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。每天早上 8 点至晚上 8 点营业。",
     },
     answer: {
       en: "The Express Lane, RM6 for all car sizes, is only at Speedy Car Wash Likas on Jalan Tuaran. Drive up to it when you are in a hurry and the car is done within minutes. The standard drive-thru wash takes about 4 minutes, and Likas is open daily from 8AM to 8PM.",
-      ms: "Lorong Ekspres, RM6 untuk semua saiz kereta, hanya ada di Speedy Car Wash Likas di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
+      ms: "Laluan Ekspres, RM6 untuk semua saiz kereta, hanya ada di Speedy Car Wash Likas di Jalan Tuaran. Pandu masuk bila anda tergesa-gesa dan kereta siap dalam beberapa minit. Cuci pandu lalu biasa ambil masa lebih kurang 4 minit, dan Likas buka setiap hari dari 8 pagi hingga 8 malam.",
       zh: "快速通道 RM6（不分车型），仅设于 Jalan Tuaran 的 Speedy Car Wash Likas。赶时间时直接驶入，几分钟内即可洗好。标准免下车洗车约 4 分钟，Likas 每天早上 8 点至晚上 8 点营业。",
     },
     who: {
@@ -562,8 +562,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "When is Likas open?", a: "Every day, 8AM to 8PM, including public holidays unless we announce a change." },
       ],
       ms: [
-        { q: "Cawangan Speedy mana yang ada Lorong Ekspres?", a: "Hanya Likas. Cawangan lain ada cuci pandu lalu biasa." },
-        { q: "Berapa harga Lorong Ekspres?", a: "RM6 untuk semua saiz kereta." },
+        { q: "Cawangan Speedy mana yang ada Laluan Ekspres?", a: "Hanya Likas. Cawangan lain ada cuci pandu lalu biasa." },
+        { q: "Berapa harga Laluan Ekspres?", a: "RM6 untuk semua saiz kereta." },
         { q: "Pukul berapa Likas buka?", a: "Setiap hari, 8 pagi hingga 8 malam, termasuk cuti umum kecuali ada makluman pertukaran waktu." },
       ],
       zh: [

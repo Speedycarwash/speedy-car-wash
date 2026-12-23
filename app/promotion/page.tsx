@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { PromotionBody } from "@/components/pricing/PromotionBody";
 import { alternatesFor } from "@/lib/seo";
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function PromotionPage() {
-  return <PromotionBody lang="en" />;
+  return (
+    <>
+      <Crumbs lang="en" name="Member prices" path="/promotion/" />
+      <PromotionBody lang="en" />
+    </>
+  );
 }

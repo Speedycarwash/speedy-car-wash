@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { BlogIndex } from "@/components/seo/BlogArticle";
 import { getAllPosts } from "@/lib/blog";
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPageZh() {
-  return <BlogIndex lang="zh" posts={getAllPosts("zh")} />;
+  return (
+    <>
+      <Crumbs lang="zh" name="博客" path="/zh/blog/" />
+      <BlogIndex lang="zh" posts={getAllPosts("zh")} />
+    </>
+  );
 }

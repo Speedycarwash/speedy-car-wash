@@ -1,3 +1,4 @@
+import { Crumbs } from "@/components/seo/Crumbs";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -54,6 +55,7 @@ const blocks: { heading: string; body: string[] }[] = [
 export default function PrivacyPage() {
   return (
     <>
+      <Crumbs lang="en" name="Privacy" path="/privacy/" />
       <PageHero eyebrow="Legal" title="Privacy notice" intro="Plain English, short and to the point." />
       <Section>
         <div className="mx-auto max-w-3xl space-y-8">
