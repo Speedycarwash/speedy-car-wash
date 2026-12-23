@@ -141,6 +141,13 @@ const SERVICES_ZH: Record<string, [string, string]> = {
   "dr-fresh": ["Dr Fresh", "杀灭昆虫（尤其是蟑螂）与细菌。"],
 };
 
+// Update these only after the owner has re-checked the price list.
+const PRICES_CHECKED = {
+  en: "Prices checked on 23 December 2026.",
+  ms: "Harga disemak pada 23 Disember 2026.",
+  zh: "价格核对日期：2026 年 12 月 23 日。",
+};
+
 const COPY = {
   en: {
     labels: ["Car Wash", "Vacuum", "Motor", "Add-On", "Other", "Retail", "Car Battery"],
@@ -252,6 +259,7 @@ export async function PriceBody({ lang }: { lang: Lang }) {
           </Link>
           {c.noteEnd}
         </p>
+        <p className="mt-3 text-sm text-white/70">{PRICES_CHECKED[lang]}</p>
       </Section>
 
       {infos.length > 0 && (

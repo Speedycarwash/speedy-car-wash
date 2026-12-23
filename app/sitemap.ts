@@ -7,7 +7,7 @@ import { abs, HREFLANG } from "@/lib/seo";
 // Fixed dates (no Date.now under Cache Components). Bump a page's date when its content changes.
 const SITE_UPDATED = "2026-11-12";
 const REDESIGNED = "2026-12-03"; // Malay and Chinese pages rebuilt to match English; FAQ schema
-const PRICES_UPDATED = "2026-12-21"; // wiper removed, pay-later info added
+const PRICES_UPDATED = "2026-12-23"; // wiper removed, pay-later info added
 
 type Entry = MetadataRoute.Sitemap[number];
 
