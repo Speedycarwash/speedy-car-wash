@@ -34,6 +34,13 @@ const nextConfig: NextConfig = {
       { source: "/services/step-four-eco-washing/", destination: "/services/", permanent: true },
       { source: "/services/step-five-free-wi-fi-tv-cafe/", destination: "/services/", permanent: true },
       { source: "/services/step-six-clear-car/", destination: "/services/", permanent: true },
+      // Old test address: send visitors to the live domain, keeping the path.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "speedy-car-wash-sigma.vercel.app" }],
+        destination: "https://speedycarwash.com.my/:path*",
+        permanent: true,
+      },
     ];
   },
   turbopack: {
