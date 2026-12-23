@@ -152,6 +152,17 @@ function findPrice(prices: ServicePrice[], id: string, nameRe: RegExp): string {
   return p?.price ?? "";
 }
 
+// Nearby places from OpenStreetMap, within about 1.2 km of each outlet pin (checked December 2026).
+const LANDMARKS: Record<string, string[]> = {
+  putatan: ["Bataras Hypermarket", "Burger King", "Tamu Putatan"],
+  likas: ["SM Shan Tao", "SRJK St James", "SMK Likas"],
+  kepayan: ["99 Speedmart", "Millennium Centre", "SK Kepayan"],
+  tuaran: ["Shell", "99 Speedmart", "Hospital Tuaran"],
+  penampang: ["SJK Yue Min", "Petronas", "ITCC Mall"],
+  telipok: ["99 Speedmart", "Bataras", "SMK St. Peter Telipok"],
+};
+const NEARBY_LABEL: Record<Lang, string> = { en: "Nearby", ms: "Berdekatan", zh: "附近地标" };
+
 type Props = {
   lang: Lang;
   outlet: Outlet;
@@ -263,6 +274,11 @@ export function OutletLanding({ lang, outlet, outlets, prices, settings }: Props
                 <div>
                   <dt className="text-sm font-bold uppercase tracking-wider text-muted">{L.address}</dt>
                   <dd className="mt-1 text-lg">{outlet.address}</dd>
+                  {LANDMARKS[outlet.slug] && (
+                    <dd className="mt-1 text-base text-muted">
+                      {NEARBY_LABEL[lang]}: {LANDMARKS[outlet.slug].join(", ")}
+                    </dd>
+                  )}
                 </div>
               </div>
               <div className="flex gap-3">
