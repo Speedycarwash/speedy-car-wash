@@ -72,6 +72,7 @@ export function organizationSchema(settings: Settings, outlets: Outlet[] = []): 
     "@type": "Organization",
     "@id": ORG_ID,
     name: BRAND,
+    alternateName: ["Speedy Car Wash KK", "Speedy Car Wash Sabah"],
     legalName: settings.companyName,
     url: `${SITE_URL}/`,
     logo: abs(img("logo-square")),

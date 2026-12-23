@@ -38,6 +38,7 @@ const COPY = {
     faq: [
       { q: "Is the Speedy app free?", a: "Yes. It is free to download from the App Store and Google Play. Huawei phones can use the APK download on this page." },
       { q: "How do I get the free wash?", a: "Download the app and top up at least RM10 for the first time. You get 1 Normal Wash free." },
+      { q: "Where can I top up?", a: "At any Speedy outlet, or online. Online top-up also accepts cards." },
       { q: "Can I pay with the app?", a: "Yes. The Speedy app is one of the ways to pay, along with cash, QR payment and e-wallets such as Shopee and Grab." },
       { q: "What do I get as a member?", a: "Reward points on what you spend, cash back by tier, vouchers and member prices on selected services and products." },
     ],
@@ -107,6 +108,7 @@ const COPY = {
     faq: [
       { q: "App Speedy percuma ke?", a: "Ya. Boleh muat turun percuma dari App Store dan Google Play. Telefon Huawei boleh guna muat turun APK di halaman ini." },
       { q: "Macam mana nak dapat cucian percuma?", a: "Muat turun app dan tambah nilai pertama sekurang-kurangnya RM10. Anda dapat 1 cucian biasa percuma." },
+      { q: "Di mana boleh tambah nilai?", a: "Di semua cawangan Speedy, atau secara online. Tambah nilai online juga menerima kad." },
       { q: "Boleh bayar guna app?", a: "Boleh. App Speedy ialah salah satu cara bayaran, selain tunai, bayaran QR dan e-wallet seperti Shopee dan Grab." },
       { q: "Ahli dapat apa?", a: "Mata ganjaran daripada perbelanjaan, cash back mengikut tier, baucer dan harga ahli untuk servis dan produk terpilih." },
     ],
@@ -178,6 +180,7 @@ const COPY = {
     faq: [
       { q: "Speedy 应用免费吗？", a: "是的。可从 App Store 和 Google Play 免费下载。华为手机可使用本页的 APK 下载。" },
       { q: "如何获得免费洗车？", a: "下载应用，首次充值至少 RM10，即可免费获得 1 次普通洗车。" },
+      { q: "在哪里充值？", a: "可在任何 Speedy 分店充值，也可以网上充值。网上充值也接受银行卡。" },
       { q: "可以用应用付款吗？", a: "可以。Speedy 应用是付款方式之一，另有现金、二维码付款，以及 Shopee、Grab 等电子钱包。" },
       { q: "会员有什么好处？", a: "消费可累积奖励积分，按等级享现金回赠，还有礼券以及部分服务与产品的会员价。" },
     ],
