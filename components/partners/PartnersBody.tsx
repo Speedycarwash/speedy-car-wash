@@ -16,9 +16,9 @@ const MEMBER_SHOPS: { name: string; off: string; note?: Text }[] = [
     name: "Stanton Hotel",
     off: "12%",
     note: {
-      en: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo. Show your Speedy app account.",
-      ms: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo. Tunjukkan akaun app Speedy anda.",
-      zh: "现场入住（walk-in）。Stanton Sadong、Stanton Gaya、Stanton City、Stanton Borneo。出示您的 Speedy 应用账户。",
+      en: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo.",
+      ms: "Walk-in. Stanton Sadong, Stanton Gaya, Stanton City, Stanton Borneo.",
+      zh: "现场入住（walk-in）。Stanton Sadong、Stanton Gaya、Stanton City、Stanton Borneo",
     },
   },
 ];
@@ -46,7 +46,7 @@ const COPY = {
     washDeal: "RM1 off a Normal Shampoo car wash at all Speedy outlets (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (show your room card)"],
     memberTitle: "Discounts for Speedy app members",
-    memberText: "Show the barcode under Member Corner in the Speedy app to the cashier. At Stanton Hotel, show your Speedy app account.",
+    memberText: "Show the barcode under Member Corner in the Speedy app to the cashier. For Stanton Hotel, just show proof of your Speedy app membership when you book at the counter.",
     off: "off",
     jhTitle: "JH Bersatu Sdn Bhd, automotive centre",
     jhText: "Show your Speedy app account.",
@@ -70,7 +70,7 @@ const COPY = {
     washDeal: "Diskaun RM1 untuk cuci kereta Shampoo Biasa di semua cawangan Speedy (Putatan, Kepayan, Penampang, Likas, Telipok, Tuaran).",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel (tunjukkan kad bilik penginapan)"],
     memberTitle: "Diskaun untuk ahli app Speedy",
-    memberText: "Tunjukkan barcode di bahagian Member Corner dalam app Speedy kepada juruwang. Di Stanton Hotel, tunjukkan akaun app Speedy anda.",
+    memberText: "Tunjukkan barcode di bahagian Member Corner dalam app Speedy kepada juruwang. Untuk Stanton Hotel, anda hanya perlu tunjukkan bukti keahlian app Speedy semasa membuat tempahan di kaunter.",
     off: "diskaun",
     jhTitle: "JH Bersatu Sdn Bhd, pusat automotif",
     jhText: "Tunjukkan akaun app Speedy anda.",
@@ -94,7 +94,7 @@ const COPY = {
     washDeal: "所有 Speedy 分店（Putatan、Kepayan、Penampang、Likas、Telipok、Tuaran）普通泡沫洗车减 RM1。",
     washList: ["One Stop Superstore", "Ninso", "Warehouz", "Seven Cloth & Co", "Stanton Hotel（出示房卡）"],
     memberTitle: "Speedy 应用会员折扣",
-    memberText: "向收银员出示 Speedy 应用中 Member Corner 的条形码。在 Stanton Hotel 出示您的 Speedy 应用账户即可。",
+    memberText: "向收银员出示 Speedy 应用中 Member Corner 的条形码。在 Stanton Hotel，只需在柜台订房时出示 Speedy 应用会员证明。",
     off: "折扣",
     jhTitle: "JH Bersatu Sdn Bhd 汽车服务中心",
     jhText: "出示您的 Speedy 应用账户。",
@@ -149,7 +149,7 @@ export function PartnersBody({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <Poster src="/images/partner-member-discounts.webp" alt={`${c.memberTitle} (${c.poster})`} />
+          <Poster src="/images/partner-member-discounts-2.jpg" alt={`${c.memberTitle} (${c.poster})`} />
         </div>
       </Section>
 
