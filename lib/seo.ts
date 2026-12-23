@@ -190,6 +190,20 @@ export function faqSchema(items: { q: string; a: ReactNode }[]): Json {
   };
 }
 
+/** The Speedy customer app (free on both stores). No rating markup on purpose. */
+export function mobileAppSchema(storeUrls: string[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "Speedy Car Wash",
+    operatingSystem: "iOS, Android",
+    applicationCategory: "BusinessApplication",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "MYR" },
+    downloadUrl: storeUrls,
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 /** One service page: a Service offered by the organization in Sabah, with the prices that have a fixed amount. */
 export function serviceSchema(s: {
   name: string;

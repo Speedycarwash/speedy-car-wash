@@ -4,12 +4,14 @@ import Image from "next/image";
 import { Download, Gift } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { img } from "@/lib/images";
-import type { Lang } from "@/lib/seo";
+import { faqSchema, mobileAppSchema, type Lang } from "@/lib/seo";
 import { localHref } from "@/lib/lang-path";
 import { BenefitGrid, type Benefit, type Tier } from "@/components/app/BenefitGrid";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { QA } from "@/components/seo/QA";
 import { Section } from "@/components/ui/Section";
 
 // Same store links as the /app/ redirect. Settings can override them later.
@@ -31,7 +33,14 @@ const COPY = {
     eyebrow: "Speedy Car Wash App 2.0",
     title: "More ways to save.",
     intro:
-      "Collect points, earn cash back, redeem rewards and get a free Normal Wash when you top up RM10 for the first time.",
+      "The Speedy Car Wash app is free for iPhone and Android. It gives you reward points, cash back, vouchers and member prices, plus a free Normal Wash when you top up at least RM10 for the first time. You can also use it to pay.",
+    faqTitle: "Questions about the app",
+    faq: [
+      { q: "Is the Speedy app free?", a: "Yes. It is free to download from the App Store and Google Play. Huawei phones can use the APK download on this page." },
+      { q: "How do I get the free wash?", a: "Download the app and top up at least RM10 for the first time. You get 1 Normal Wash free." },
+      { q: "Can I pay with the app?", a: "Yes. The Speedy app is one of the ways to pay, along with cash, QR payment and e-wallets such as Shopee and Grab." },
+      { q: "What do I get as a member?", a: "Reward points on what you spend, cash back by tier, vouchers and member prices on selected services and products." },
+    ],
     appStore: "Download on the App Store",
     playStore: "Get it on Google Play",
     highlights: { free: "Free!", freeTag: "New user offer", upTo: "Up to", each: "voucher each" },
@@ -93,7 +102,14 @@ const COPY = {
     eyebrow: "App Speedy Car Wash 2.0",
     title: "Lagi banyak cara untuk jimat.",
     intro:
-      "Kumpul points, dapat cash back, tebus rewards dan nikmati cucian biasa percuma untuk tambah nilai pertama RM10.",
+      "App Speedy Car Wash percuma untuk iPhone dan Android. Anda dapat mata ganjaran, cash back, baucer dan harga ahli, serta satu cucian biasa percuma bila tambah nilai pertama sekurang-kurangnya RM10. Anda juga boleh bayar guna app.",
+    faqTitle: "Soalan tentang app",
+    faq: [
+      { q: "App Speedy percuma ke?", a: "Ya. Boleh muat turun percuma dari App Store dan Google Play. Telefon Huawei boleh guna muat turun APK di halaman ini." },
+      { q: "Macam mana nak dapat cucian percuma?", a: "Muat turun app dan tambah nilai pertama sekurang-kurangnya RM10. Anda dapat 1 cucian biasa percuma." },
+      { q: "Boleh bayar guna app?", a: "Boleh. App Speedy ialah salah satu cara bayaran, selain tunai, bayaran QR dan e-wallet seperti Shopee dan Grab." },
+      { q: "Ahli dapat apa?", a: "Mata ganjaran daripada perbelanjaan, cash back mengikut tier, baucer dan harga ahli untuk servis dan produk terpilih." },
+    ],
     appStore: "Muat turun di App Store",
     playStore: "Dapatkan di Google Play",
     highlights: { free: "Percuma!", freeTag: "Tawaran pengguna baharu", upTo: "Sehingga", each: "voucher seorang" },
@@ -157,7 +173,14 @@ const COPY = {
   zh: {
     eyebrow: "Speedy Car Wash 应用 2.0",
     title: "更多省钱方式。",
-    intro: "累积积分、赚取现金回赠、兑换奖励，首次充值 RM10 即送一次免费普通洗车。",
+    intro: "Speedy Car Wash 应用可在 iPhone 和安卓手机免费下载。您可获得奖励积分、现金回赠、礼券和会员价，首次充值至少 RM10 还可获得一次免费普通洗车，也可以用应用付款。",
+    faqTitle: "应用常见问题",
+    faq: [
+      { q: "Speedy 应用免费吗？", a: "是的。可从 App Store 和 Google Play 免费下载。华为手机可使用本页的 APK 下载。" },
+      { q: "如何获得免费洗车？", a: "下载应用，首次充值至少 RM10，即可免费获得 1 次普通洗车。" },
+      { q: "可以用应用付款吗？", a: "可以。Speedy 应用是付款方式之一，另有现金、二维码付款，以及 Shopee、Grab 等电子钱包。" },
+      { q: "会员有什么好处？", a: "消费可累积奖励积分，按等级享现金回赠，还有礼券以及部分服务与产品的会员价。" },
+    ],
     appStore: "在 App Store 下载",
     playStore: "在 Google Play 获取",
     highlights: { free: "免费！", freeTag: "新用户优惠", upTo: "高达", each: "双方各得礼券" },
@@ -225,6 +248,7 @@ export async function AppPage({ lang }: { lang: Lang }) {
 
   return (
     <div lang={lang === "zh" ? "zh-Hans" : undefined}>
+      <JsonLd data={[mobileAppSchema([appStore, playStore]), faqSchema([...c.faq])]} />
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href={appStore} variant="sun" icon={<Download aria-hidden className="size-5" />}>
@@ -303,6 +327,10 @@ export async function AppPage({ lang }: { lang: Lang }) {
             </Button>
           </div>
         </Reveal>
+      </Section>
+
+      <Section tone="white">
+        <QA title={c.faqTitle} items={[...c.faq]} />
       </Section>
 
       <Section id="download" tone="soft" eyebrow={c.downloadEyebrow} title={c.downloadTitle}>
