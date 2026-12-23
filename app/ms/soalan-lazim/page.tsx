@@ -21,7 +21,9 @@ export const metadata: Metadata = {
 export default async function SoalanLazimPage() {
   const { prices, outlets, settings } = await getContent();
   const lines = callLines(outlets);
-  const P = (id: string, d: string) => prices.find((x) => x.id === id)?.price ?? d;
+  // Bare amount: the sentences already say "from", so drop "from" / "onwards".
+  const P = (id: string, d: string) =>
+    (prices.find((x) => x.id === id)?.price ?? d).replace(/\bfrom\b|\bonwards\b/gi, "").trim();
   const wa = (
     <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer">
       WhatsApp {settings.whatsappDisplay}
@@ -82,6 +84,25 @@ export default async function SoalanLazimPage() {
           a: "Boleh. Speedy guna konveyor rata yang sesuai untuk semua jenis kereta, termasuk kereta yang casisnya rendah. Speedy yang pertama membawa masuk konveyor ini di Malaysia.",
         },
         {
+          q: "Selamat tak cuci pandu lalu untuk cat kereta?",
+          a: (
+            <>
+              Untuk kereta harian, ia cara yang biasa dan praktikal untuk jaga cat bersih. Tiada cucian
+              automatik yang bebas risiko sebab berus dan kain menyentuh kereta, jadi cat lama atau rosak
+              boleh nampak kesan. Baca <Link href="/ms/blog/cuci-kereta-pandu-lalu-selamat-untuk-cat/">selamat ke cuci pandu lalu untuk cat</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Cawangan mana paling dekat dengan saya?",
+          a: (
+            <>
+              Speedy ada cawangan di Putatan, Likas, Kepayan, Tuaran, Penampang dan Telipok. Buka{" "}
+              <Link href="/ms/cawangan/">halaman cawangan</Link> dan pilih kawasan anda untuk alamat, nombor telefon dan peta.
+            </>
+          ),
+        },
+        {
           q: "Pukul berapa buka?",
           a: (
             <>
@@ -138,6 +159,45 @@ export default async function SoalanLazimPage() {
           ),
         },
         {
+          q: "Apa itu water coating, dan tahan berapa lama?",
+          a: (
+            <>
+              Water coating ialah lapisan kalis air yang bantu lindungi cat daripada UV dan kekalkan kilat.
+              Kami tidak boleh beri bilangan bulan sebab ia bergantung pada panas, hujan dan kekerapan cuci.
+              Lihat <Link href="/ms/harga/water-coating/">water coating</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Boleh cuci motosikal, van atau 4WD?",
+          a: (
+            <>
+              Boleh. 4WD dikira kereta besar. Motosikal bermula dari {P("wash-motor-normal-shampoo", "RM6")} dan van bumbung tinggi
+              dari {P("high-roof-van-normal-shampoo", "RM12")}. Sila tanya cawangan dahulu sebelum bawa motosikal atau van. Lihat{" "}
+              <Link href="/ms/harga/motorbike-wash/">cuci motosikal</Link> dan <Link href="/ms/harga/van-and-big-car-wash/">cuci van dan kereta besar</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Ada cuci kusyen dan karpet kereta?",
+          a: (
+            <>
+              Ada. Cuci kusyen (Wash Cushion) bermula dari {P("wash-cushion", "RM250")} dan cuci karpet dari{" "}
+              {P("clean-carpet", "RM50")}. Vakum {P("vacuum-small-car", "RM9")} untuk kereta kecil dan {P("vacuum-big-car", "RM11")} untuk kereta besar.
+            </>
+          ),
+        },
+        {
+          q: "Apa perlu buat kalau kereta kena banjir?",
+          a: (
+            <>
+              Jangan hidupkan enjin kalau air sampai ke bahagian dalam atau ruang enjin. Tunda ke bengkel
+              dahulu. Speedy boleh cuci selepas bengkel sahkan selamat. Baca{" "}
+              <Link href="/ms/blog/kereta-banjir-apa-perlu-buat/">apa perlu buat bila kereta banjir</Link>.
+            </>
+          ),
+        },
+        {
           q: "Ada jual bateri kereta?",
           a: (
             <>
@@ -160,6 +220,16 @@ export default async function SoalanLazimPage() {
               Ya. Ahli aplikasi Speedy dapat harga ahli untuk perkhidmatan dan produk tertentu.
               Contohnya, water coating kereta kecil RM10 untuk ahli, bukannya RM12. Lihat senarai
               terkini di <Link href="/ms/promosi/">halaman promosi</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Apa ada dalam app Speedy, dan macam mana dapat cucian percuma?",
+          a: (
+            <>
+              App ada mata ganjaran, cash back, baucer, spin wheel dan harga ahli. Tambah nilai sekurang-kurangnya
+              RM10 buat kali pertama dan anda dapat satu Cuci Biasa percuma. Lihat{" "}
+              <Link href="/ms/aplikasi/">halaman app</Link>.
             </>
           ),
         },

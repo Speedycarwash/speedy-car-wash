@@ -20,7 +20,9 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const { prices, outlets, settings } = await getContent();
   const lines = callLines(outlets);
-  const P = (id: string, d: string) => prices.find((x) => x.id === id)?.price ?? d;
+  // Bare amount: the sentences already say "from", so drop "from" / "onwards".
+  const P = (id: string, d: string) =>
+    (prices.find((x) => x.id === id)?.price ?? d).replace(/\bfrom\b|\bonwards\b/gi, "").trim();
   const wa = (
     <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer">
       WhatsApp {settings.whatsappDisplay}
@@ -80,6 +82,25 @@ export default async function FaqPage() {
           a: "Yes. Speedy uses a flat conveyor, which suits all types of cars including those with a low chassis. Speedy was the first in Malaysia to bring it in.",
         },
         {
+          q: "Is a drive-thru wash safe for my paint?",
+          a: (
+            <>
+              For everyday cars it is a common and practical way to keep paint clean. No automatic wash is
+              risk-free, because brushes and cloth touch the car, so older or damaged paint can show marks.
+              Read <Link href="/blog/drive-thru-car-wash-safe-for-paint/">is a drive-thru wash safe for paint</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Which outlet is nearest to me?",
+          a: (
+            <>
+              Speedy has outlets in Putatan, Likas, Kepayan, Tuaran, Penampang and Telipok. Open the{" "}
+              <Link href="/outlets/">outlets page</Link> and pick your area to see the address, phone number and map.
+            </>
+          ),
+        },
+        {
           q: "What time are you open?",
           a: (
             <>
@@ -136,6 +157,45 @@ export default async function FaqPage() {
           ),
         },
         {
+          q: "What is water coating, and how long does it last?",
+          a: (
+            <>
+              Water coating is a water-repellent layer that helps protect paint from UV damage and keeps
+              the shine. We cannot give a number of months, because it depends on sun, rain and how often
+              you wash. See <Link href="/services/water-coating/">water coating</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Can I wash a motorbike, van or 4WD?",
+          a: (
+            <>
+              Yes. A 4WD is priced as a big car. Motorcycles start from {P("wash-motor-normal-shampoo", "RM6")} and high roof vans
+              from {P("high-roof-van-normal-shampoo", "RM12")}. Please ask your outlet before you bring a motorbike or van. See{" "}
+              <Link href="/services/motorbike-wash/">motorbike wash</Link> and <Link href="/services/van-and-big-car-wash/">van and big car wash</Link>.
+            </>
+          ),
+        },
+        {
+          q: "Do you clean car seats and carpets?",
+          a: (
+            <>
+              Yes. Seat cleaning (Wash Cushion) starts from {P("wash-cushion", "RM250")} and carpet cleaning from{" "}
+              {P("clean-carpet", "RM50")}. Vacuum is {P("vacuum-small-car", "RM9")} for a small car and {P("vacuum-big-car", "RM11")} for a big car.
+            </>
+          ),
+        },
+        {
+          q: "What should I do if my car was in a flood?",
+          a: (
+            <>
+              Do not start the engine if water reached the interior or the engine bay. Have the car towed
+              to a workshop first. Speedy can clean it once the workshop says it is safe. Read{" "}
+              <Link href="/blog/flooded-car-what-to-do/">what to do with a flooded car</Link>.
+            </>
+          ),
+        },
+        {
           q: "Do you sell car batteries?",
           a: (
             <>
@@ -158,6 +218,16 @@ export default async function FaqPage() {
               Yes. Speedy app members get member prices on selected services and products. For
               example, water coating for a small car is RM10 for members instead of RM12. See the
               current list on the <Link href="/promotion/">promotion page</Link>.
+            </>
+          ),
+        },
+        {
+          q: "What is in the Speedy app, and how do I get the free wash?",
+          a: (
+            <>
+              The app has reward points, cash back, vouchers, a spin wheel and member prices. Top up at
+              least RM10 for the first time and you get one Normal Wash free. See the{" "}
+              <Link href="/mobile-app/">app page</Link>.
             </>
           ),
         },

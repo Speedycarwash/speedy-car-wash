@@ -86,6 +86,22 @@ export default async function FaqPageZh() {
           a: "可以。Speedy 使用平板输送带，适合各种车型，包括底盘较低的车。Speedy 是马来西亚第一家引进这种输送带的洗车场。",
         },
         {
+          q: "免下车洗车会伤车漆吗？",
+          a: (
+            <>
+              对日常用车来说，这是常见又实用的清洁方式。任何自动洗车都不是零风险，因为刷子和布料会接触车身，旧漆或已受损的车漆可能出现痕迹。详见<Link href="/zh/blog/drive-thru-car-wash-safe-for-paint/">免下车洗车对车漆安全吗</Link>。
+            </>
+          ),
+        },
+        {
+          q: "哪一家分店离我最近？",
+          a: (
+            <>
+              Speedy 在 Putatan、Likas、Kepayan、Tuaran、Penampang 和 Telipok 设有分店。请到<Link href="/zh/outlets/">分店页面</Link>选择您的地区，查看地址、电话和地图。
+            </>
+          ),
+        },
+        {
           q: "几点营业？",
           a: (
             <>
@@ -140,6 +156,38 @@ export default async function FaqPageZh() {
           ),
         },
         {
+          q: "什么是水镀膜？能维持多久？",
+          a: (
+            <>
+              水镀膜是一层防水涂层，帮助车漆抵挡紫外线并保持光泽。由于受日晒、雨水和洗车频率影响，我们无法给出确切月数。详见<Link href="/zh/prices/water-coating/">水镀膜</Link>。
+            </>
+          ),
+        },
+        {
+          q: "摩托车、厢型车或四驱车可以洗吗？",
+          a: (
+            <>
+              可以。四驱车按大型车收费。摩托车 {P("wash-motor-normal-shampoo", "RM6")} 起，高顶厢型车 {P("high-roof-van-normal-shampoo", "RM12")} 起。摩托车或厢型车请先向分店确认。详见<Link href="/zh/prices/motorbike-wash/">摩托车清洗</Link>和<Link href="/zh/prices/van-and-big-car-wash/">厢型车与大型车清洗</Link>。
+            </>
+          ),
+        },
+        {
+          q: "有清洗座椅和地毯吗？",
+          a: (
+            <>
+              有。座椅清洗（Wash Cushion）{P("wash-cushion", "RM250 起")}，地毯清洗 {P("clean-carpet", "RM50 起")}。吸尘小型车 {P("vacuum-small-car", "RM9")}，大型车 {P("vacuum-big-car", "RM11")}。
+            </>
+          ),
+        },
+        {
+          q: "车子泡水了怎么办？",
+          a: (
+            <>
+              若水已进入车厢或引擎室，请不要启动引擎，先拖到维修厂。维修厂确认安全后，Speedy 可以帮您清洁。详见<Link href="/zh/blog/flooded-car-what-to-do/">泡水车处理方法</Link>。
+            </>
+          ),
+        },
+        {
           q: "有卖汽车电池吗？",
           a: (
             <>
@@ -161,6 +209,14 @@ export default async function FaqPageZh() {
               是的。Speedy 应用会员可享部分服务与产品的会员价。例如，小型车水镀膜会员价 RM10，原价
               RM12。最新列表请见
               <Link href="/zh/promotion/">优惠页面</Link>。
+            </>
+          ),
+        },
+        {
+          q: "Speedy 应用有什么功能？如何获得免费洗车？",
+          a: (
+            <>
+              应用提供奖励积分、现金回赠、优惠券、幸运转盘和会员价。首次充值至少 RM10，即可获得一次免费普通洗车。详见<Link href="/zh/mobile-app/">应用页面</Link>。
             </>
           ),
         },
